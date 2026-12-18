@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Página de downloads das ferramentas portáteis e extensões offline do Carlos: Simulador de TVs e Assistente de Despiste DIGI.">
+  <title>Ferramentas do Carlos — Downloads Portáteis e Extensões</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --bg-subtle: #e2e8f0;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #dbe3ee;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-2: #334155;
+      --muted: #64748b;
+      --accent: #0369a1;
+      --accent-hover: #075985;
+      --accent-soft: #e0f2fe;
+      --accent-border: #bae6fd;
+      --ok-bg: #ecfdf5;
+      --ok-text: #047857;
+      --ok-border: #a7f3d0;
+      --warn-bg: #fffbeb;
+      --warn-text: #92400e;
+      --warn-border: #fde68a;
+      --code-bg: #f1f5f9;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 6px 20px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --bg-subtle: #131c31;
+        --surface: #111a2e;
+        --surface-2: #16223a;
+        --border: #24324d;
+        --border-strong: #334669;
+        --text: #f1f5f9;
+        --text-2: #cbd5e1;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --accent-hover: #7dd3fc;
+        --accent-soft: rgba(56, 189, 248, 0.14);
+        --accent-border: rgba(56, 189, 248, 0.32);
+        --ok-bg: rgba(16, 185, 129, 0.14);
+        --ok-text: #6ee7b7;
+        --ok-border: rgba(16, 185, 129, 0.32);
+        --warn-bg: rgba(245, 158, 11, 0.13);
+        --warn-text: #fcd34d;
+        --warn-border: rgba(245, 158, 11, 0.34);
+        --code-bg: #0c1425;
+        --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-subtle: #131c31;
+      --surface: #111a2e;
+      --surface-2: #16223a;
+      --border: #24324d;
+      --border-strong: #334669;
+      --text: #f1f5f9;
+      --text-2: #cbd5e1;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-border: rgba(56, 189, 248, 0.32);
+      --ok-bg: rgba(16, 185, 129, 0.14);
+      --ok-text: #6ee7b7;
+      --ok-border: rgba(16, 185, 129, 0.32);
+      --warn-bg: rgba(245, 158, 11, 0.13);
+      --warn-text: #fcd34d;
+      --warn-border: rgba(245, 158, 11, 0.34);
+      --code-bg: #0c1425;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand:hover { text-decoration: none; }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    :root[data-theme="dark"] .brand-icon { color: #082f49; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .brand-icon { color: #082f49; }
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 16px;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-2);
+      padding: 6px 11px;
+      border-radius: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav a:hover {
+      background: var(--surface-2);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-2);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .theme-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 34px 0 24px;
+    }
+
+    .hero-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px 28px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 3vw, 29px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--text-2);
+      max-width: 66ch;
+      font-size: 15px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-2);
+    }
+
+    .pill-ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: var(--ok-border);
+    }
+
+    .hero-meta {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--muted);
+      min-width: 210px;
+    }
+    .hero-meta strong {
+      display: block;
+      color: var(--text);
+      font-size: 14px;
+      font-family: var(--mono);
+      margin-top: 2px;
+    }
+    .hero-meta a {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    @media (max-width: 720px) {
+      .hero-meta { text-align: left; }
+    }
+
+    /* Section headings */
+    .section {
+      padding: 12px 0 26px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -0.015em;
+    }
+
+    .section-head p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Tools Grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .tool-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 84px;
+    }
+
+    .tool-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .tool-title-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      max-width: 740px;
+    }
+
+    .tool-badge-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .tool-header h3 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+
+    .tool-desc {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--text-2);
+    }
+
+    .tool-version-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      font-size: 12.5px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .version-tag {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    @media (max-width: 760px) {
+      .tool-version-box { align-items: flex-start; }
+    }
+
+    /* Download cards grid */
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 980px) {
+      .dl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .dl-grid { grid-template-columns: 1fr; }
+    }
+
+    .dl-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .dl-item:hover {
+      border-color: var(--border-strong);
+    }
+
+    .dl-item.featured {
+      border-color: var(--accent-border);
+      background: linear-gradient(180deg, var(--accent-soft) 0%, var(--surface-2) 55%);
+    }
+
+    .dl-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dl-platform {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .dl-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    :root[data-theme="dark"] .dl-tag { color: #082f49; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .dl-tag { color: #082f49; }
+    }
+
+    .dl-note {
+      margin: 6px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .dl-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    .dl-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 13px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      font-family: inherit;
+    }
+    .btn:hover { text-decoration: none; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      flex: 1 1 auto;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+    :root[data-theme="dark"] .btn-primary { color: #082f49; }
+    :root[data-theme="dark"] .btn-primary:hover { color: #082f49; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .btn-primary,
+      :root:not([data-theme="light"]) .btn-primary:hover { color: #082f49; }
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+      flex: 1 1 auto;
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--accent);
+      border-color: var(--accent-border);
+      padding: 9px 11px;
+      font-size: 13px;
+    }
+    .btn-ghost:hover {
+      background: var(--accent-soft);
+    }
+
+    /* Checksums box */
+    details.checksums {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    details.checksums > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      user-select: none;
+    }
+    details.checksums > summary::-webkit-details-marker { display: none; }
+
+    .summary-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chev {
+      display: inline-block;
+      transition: transform 0.16s ease;
+      color: var(--muted);
+    }
+    details.checksums[open] .chev { transform: rotate(90deg); }
+
+    .checksum-table-wrap {
+      border-top: 1px solid var(--border);
+      overflow-x: auto;
+      background: var(--surface);
+    }
+
+    table.hash-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    table.hash-table th,
+    table.hash-table td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    table.hash-table tr:last-child td { border-bottom: 0; }
+
+    table.hash-table th {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--surface-2);
+      font-weight: 600;
+    }
+
+    .file-cell {
+      font-family: var(--mono);
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .mono-muted {
+      font-family: var(--mono);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .hash-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 240px;
+    }
+
+    .hash-code {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      background: var(--code-bg);
+      color: var(--text-2);
+      padding: 4px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      word-break: break-all;
+      flex: 1;
+    }
+
+    .btn-copy {
+      flex-shrink: 0;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-2);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .btn-copy:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .btn-copy.copied {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: var(--ok-border);
+    }
+
+    /* Info grids: Extension install & Notes */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 84px;
+    }
+
+    .panel h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .panel-lead {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    ol.steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      counter-reset: step;
+    }
+
+    ol.steps li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    ol.steps li::before {
+      content: counter(step);
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 13.5px;
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+    }
+
+    .step-body strong {
+      display: block;
+      font-size: 14.5px;
+      margin-bottom: 3px;
+    }
+
+    .step-body p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-2);
+    }
+
+    .inline-code-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .copy-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--code-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--text);
+    }
+
+    .tip-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-2);
+    }
+
+    .note-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .note-card {
+      border-radius: var(--radius-sm);
+      padding: 14px 15px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .note-card.warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+
+    .note-card.ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+    }
+
+    .note-card h3 {
+      margin: 0 0 5px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .note-card.warn h3 { color: var(--warn-text); }
+    .note-card.ok h3 { color: var(--ok-text); }
+
+    .note-card p, .note-card ul {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-2);
+    }
+
+    .note-card ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+    .note-card li + li { margin-top: 4px; }
+
+    .cmd-block {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text);
+      overflow-x: auto;
+    }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.92em;
+    }
+
+    footer {
+      margin-top: 12px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 20px 0 28px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 20px;
+    }
+
+    @media (max-width: 600px) {
+      .hero-box, .tool-card, .panel { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#topo">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Ferramentas do Carlos</strong>
+          <span>Extensões e versões portáteis (offline)</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#simulador-tv">Simulador de TVs</a>
+        <a href="#despiste-digi">Despiste DIGI</a>
+        <a href="#instalar-extensao">Instalar extensão</a>
+        <a href="#notas-seguranca">Notas &amp; SHA-256</a>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Alternar tema claro/escuro">
+          <span id="theme-label">Tema</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo" class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-box">
+        <div>
+          <h1 id="hero-title">Downloads das Ferramentas de Apoio Técnico</h1>
+          <p>
+            Extensões para Chrome/Edge, executáveis portáteis para Windows e Linux, e ficheiros
+            <code>index.html</code> autónomos. Tudo corre localmente no dispositivo, sem instalação e sem Internet.
+          </p>
+          <div class="pill-row">
+            <span class="pill pill-ok">100% Offline</span>
+            <span class="pill">Sem instalação</span>
+            <span class="pill">Sem dados de clientes</span>
+            <span class="pill">Sem analytics</span>
+          </div>
+        </div>
+        <div class="hero-meta">
+          Última atualização do catálogo
+          <strong><!-- AUTO:GLOBAL_UPDATED -->2026-12-18 17:08<!-- /AUTO:GLOBAL_UPDATED --></strong>
+          <a href="downloads/SHA256SUMS.txt" download="SHA256SUMS.txt">Descarregar SHA256SUMS.txt (todos)</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="tools-heading">
+      <div class="section-head">
+        <h2 id="tools-heading">Ferramentas disponíveis</h2>
+        <p>Escolha o formato adequado ao seu posto de trabalho: extensão de browser, portátil Windows/Linux ou HTML único.</p>
+      </div>
+
+      <div class="tools-grid">
+        <!-- ===================== FERRAMENTA 1: SIMULADOR DE TVS ===================== -->
+        <article class="tool-card" id="simulador-tv" aria-labelledby="title-simulador-tv">
+          <div class="tool-header">
+            <div class="tool-title-wrap">
+              <div class="tool-badge-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="14" rx="2"/>
+                  <line x1="8" y1="21" x2="16" y2="21"/>
+                  <line x1="12" y1="18" x2="12" y2="21"/>
+                </svg>
+              </div>
+              <div>
+                <h3 id="title-simulador-tv">Simulador de TVs</h3>
+                <p class="tool-desc">
+                  Simulação offline dos ecrãs, molduras físicas e comandos interativos das principais marcas de TV vendidas em Portugal desde 2000 (Samsung, LG, Hisense, Philips, Sony, TCL, Xiaomi, Panasonic, Toshiba, marcas brancas como Qilive/Kunft/Mitsai/OK. e Box DIGI TV R1A/R2A), com pesquisa por código de modelo, sintonização DVB-C e caminho para a app DIGI TV.
+                </p>
+              </div>
+            </div>
+            <div class="tool-version-box">
+              <span class="version-tag"><!-- AUTO:simulador-tv:VERSION -->v1.0.0<!-- /AUTO:simulador-tv:VERSION --></span>
+              <span>Build: <!-- AUTO:simulador-tv:DATE -->2026-12-18 17:03<!-- /AUTO:simulador-tv:DATE --></span>
+            </div>
+          </div>
+
+          <div class="dl-grid">
+            <div class="dl-item featured">
+              <div>
+                <div class="dl-top">
+                  <span class="dl-platform">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg>
+                    Extensão Chrome / Edge
+                  </span>
+                  <span class="dl-tag">ZIP</span>
+                </div>
+                <p class="dl-note">Atalho fixo na barra do browser. Ver <a href="#instalar-extensao">passos de instalação</a>.</p>
+              </div>
+              <div>
+                <div class="dl-meta">
+                  <span><!-- AUTO:simulador-tv:ext:SIZE -->144 KB<!-- /AUTO:simulador-tv:ext:SIZE --></span>
+                  <span><!-- AUTO:simulador-tv:ext:DATE -->2026-12-18 17:03<!-- /AUTO:simulador-tv:ext:DATE --></span>
+                </div>
+              </div>
+              <div class="dl-actions">
+                <a class="btn btn-primary" href="downloads/simulador-tv/SimuladorTV-extensao-chrome-edge.zip" download="SimuladorTV-extensao-chrome-edge.zip">Descarregar .zip</a>
+              </div>
+            </div>
+
+            <div class="dl-item">
+              <div>
+                <div class="dl-top">
+                  <span class="dl-platform">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>
+                    Windows portátil
+                  </span>
+                </div>
+                <p class="dl-note">Executável autónomo (duplo clique, sem instalar). <a href="#nota-smartscreen">Aviso SmartScreen</a>.</p>
+              </div>
+              <div class="dl-meta">
+                <span><!-- AUTO:simulador-tv:win:SIZE -->643 KB<!-- /AUTO:simulador-tv:win:SIZE --></span>
+                <span><!-- AUTO:simulador-tv:win:DATE -->2026-12-18 17:03<!-- /AUTO:simulador-tv:win:DATE --></span>
+              </div>
+              <div class="dl-actions">
+                <a class="btn btn-secondary" href="downloads/simulador-tv/SimuladorTV.exe" download="SimuladorTV.exe">Descarregar .exe</a>
+              </div>
+            </div>
+
+            <div class="dl-item">
+              <div>
+                <div class="dl-top">
+                  <span class="dl-platform">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                    Linux (x86_64)
+                  </span>
+                </div>
+                <p class="dl-note">Binário portátil sem dependências externas. Requer <code>chmod +x</code>.</p>
+              </div>
+              <div class="dl-meta">
+                <span><!-- AUTO:simulador-tv:linux:SIZE -->611 KB<!-- /AUTO:simulador-tv:linux:SIZE --></span>
+                <span><!-- AUTO:simulador-tv:linux:DATE -->2026-12-18 17:03<!-- /AUTO:simulador-tv:linux:DATE --></span>
+              </div>
+              <div class="dl-actions">
+                <a class="btn btn-secondary" href="downloads/simulador-tv/SimuladorTV-linux-x86_64" download="SimuladorTV-linux-x86_64">Descarregar binário</a>
+              </div>
+            </div>
+
+            <div class="dl-item">
+              <div>
+                <div class="dl-top">
+                  <span class="dl-platform">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    Web autónoma (HTML)
+                  </span>
+                </div>
+                <p class="dl-note">Um só <code>index.html</code>. Ideal se o PC bloquear extensões ou <code>.exe</code>.</p>
+              </div>
+              <div class="dl-meta">
+                <span><!-- AUTO:simulador-tv:html:SIZE -->579 KB<!-- /AUTO:simulador-tv:html:SIZE --></span>
+                <span><!-- AUTO:simulador-tv:html:DATE -->2026-12-18 17:03<!-- /AUTO:simulador-tv:html:DATE --></span>
+              </div>
+              <div class="dl-actions">
+                <a class="btn btn-secondary" href="downloads/simulador-tv/index.html" download="SimuladorTV.html">Descarregar HTML</a>
+                <a class="btn btn-ghost" href="downloads/simulador-tv/index.html" target="_blank" rel="noopener">Abrir</a>
+              </div>
+            </div>
+          </div>
+
+          <details class="checksums" open>
+            <summary>
+              <span class="summary-left">
+                <span class="chev" aria-hidden="true">&#9656;</span>
+                Integridade e checksums SHA-256 — Simulador de TVs
+              </span>
+              <a href="downloads/simulador-tv/SHA256SUMS.txt" download="SimuladorTV-SHA256SUMS.txt" onclick="event.stopPropagation()">SHA256SUMS.txt</a>
+            </summary>
+            <div class="checksum-table-wrap">
+              <table class="hash-table">
+                <thead>
+                  <tr>
+                    <th>Ficheiro</th>
+                    <th>Tamanho</th>
+                    <th>Data</th>
+                    <th>SHA-256</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="file-cell">SimuladorTV-extensao-chrome-edge.zip</td>
+                    <td class="mono-muted"><!-- AUTO:simulador-tv:ext:SIZE -->144 KB<!-- /AUTO:simulador-tv:ext:SIZE --></td>
+                    <td class="mono-muted"><!-- AUTO:simulador-tv:ext:DATE -->2026-12-18 17:03<!-- /AUTO:simulador-tv:ext:DATE --></td>
+                    <td>
+                      <div class="hash-wrap">
+                        <code id="sha-simulador-ext" class="hash-code"><!-- AUTO:simulador-tv:ext:SHA256 -->d24b5229f6d1f52d2944f505933887aa33cf4c74fa3ce082dfc4a1cf7e32cd60<!-- /AUTO:simulador-tv:ext:SHA256 --></code>
+                        <button type="button" class="btn-copy" data-copy-from="sha-simulador-ext">Copiar</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="file-cell">SimuladorTV.exe</td>
+                    <td class="mono-muted"><!-- AUTO:simulador-tv:win:SIZE -->643 KB<!-- /AUTO:simulador-tv:win:SIZE --></td>
+                    <td class="mono-muted"><!-- AUTO:simulador-tv:win:DATE -->2026-12-18 17:03<!-- /AUTO:simulador-tv:win:DATE --></td>
+                    <td>
+                      <div class="hash-wrap">
+                        <code id="sha-simulador-win" class="hash-code"><!-- AUTO:simulador-tv:win:SHA256 -->ed0b092b861793bb4434536b2f7af66859e5faa63986a5a159e48850cbce4c8b<!-- /AUTO:simulador-tv:win:SHA256 --></code>
+                        <button type="button" class="btn-copy" data-copy-from="sha-simulador-win">Copiar</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="file-cell">SimuladorTV-linux-x86_64</td>
+                    <td class="mono-muted"><!-- AUTO:simulador-tv:linux:SIZE -->611 KB<!-- /AUTO:simulador-tv:linux:SIZE --></td>
+                    <td class="mono-muted"><!-- AUTO:simulador-tv:linux:DATE -->2026-12-18 17:03<!-- /AUTO:simulador-tv:linux:DATE --></td>
+                    <td>
+                      <div class="hash-wrap">
+                        <code id="sha-simulador-linux" class="hash-code"><!-- AUTO:simulador-tv:linux:SHA256 -->c3f1ca0fb9c3d4bb72ac30987450818a72ca26264c18ada6711619562c47fb48<!-- /AUTO:simulador-tv:linux:SHA256 --></code>
+                        <button type="button" class="btn-copy" data-copy-from="sha-simulador-linux">Copiar</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="file-cell">index.html</td>
+                    <td class="mono-muted"><!-- AUTO:simulador-tv:html:SIZE -->579 KB<!-- /AUTO:simulador-tv:html:SIZE --></td>
+                    <td class="mono-muted"><!-- AUTO:simulador-tv:html:DATE -->2026-12-18 17:03<!-- /AUTO:simulador-tv:html:DATE --></td>
+                    <td>
+                      <div class="hash-wrap">
+                        <code id="sha-simulador-html" class="hash-code"><!-- AUTO:simulador-tv:html:SHA256 -->1d03735feb9113695f24a8af7202a13cbb48efd0042f971a9778b4911efcd64f<!-- /AUTO:simulador-tv:html:SHA256 --></code>
+                        <button type="button" class="btn-copy" data-copy-from="sha-simulador-html">Copiar</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </article>
+
+        <!-- ===================== FERRAMENTA 2: ASSISTENTE DE DESPISTE DIGI ===================== -->
+        <article class="tool-card" id="despiste-digi" aria-labelledby="title-despiste-digi">
+          <div class="tool-header">
+            <div class="tool-title-wrap">
+              <div class="tool-badge-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4"/>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                </svg>
+              </div>
+              <div>
+                <h3 id="title-despiste-digi">Assistente de Despiste DIGI</h3>
+                <p class="tool-desc">
+                  Assistente interativo passo a passo, 100% offline, para despiste técnico dos 4 serviços DIGI (TV, Net Fixa, Telefone Fixo e Telemóvel). Inclui pesquisa de sintomas, perguntas guiadas, guião curto em pt-PT para ler ao cliente, gerador de nota CST pronta a copiar e modelo de email VPN/CG-NAT.
+                </p>
+              </div>
+            </div>
+            <div class="tool-version-box">
+              <span class="version-tag"><!-- AUTO:despiste-digi:VERSION -->v1.0.0<!-- /AUTO:despiste-digi:VERSION --></span>
+              <span>Build: <!-- AUTO:despiste-digi:DATE -->2026-12-18 16:21<!-- /AUTO:despiste-digi:DATE --></span>
+            </div>
+          </div>
+
+          <div class="dl-grid">
+            <div class="dl-item featured">
+              <div>
+                <div class="dl-top">
+                  <span class="dl-platform">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg>
+                    Extensão Chrome / Edge
+                  </span>
+                  <span class="dl-tag">ZIP</span>
+                </div>
+                <p class="dl-note">Atalho fixo na barra do browser. Ver <a href="#instalar-extensao">passos de instalação</a>.</p>
+              </div>
+              <div class="dl-meta">
+                <span><!-- AUTO:despiste-digi:ext:SIZE -->65 KB<!-- /AUTO:despiste-digi:ext:SIZE --></span>
+                <span><!-- AUTO:despiste-digi:ext:DATE -->2026-12-18 16:21<!-- /AUTO:despiste-digi:ext:DATE --></span>
+              </div>
+              <div class="dl-actions">
+                <a class="btn btn-primary" href="downloads/despiste-digi/AssistenteDespisteDIGI-extensao-chrome-edge.zip" download="AssistenteDespisteDIGI-extensao-chrome-edge.zip">Descarregar .zip</a>
+              </div>
+            </div>
+
+            <div class="dl-item">
+              <div>
+                <div class="dl-top">
+                  <span class="dl-platform">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>
+                    Windows portátil
+                  </span>
+                </div>
+                <p class="dl-note">Executável autónomo (duplo clique, sem instalar). <a href="#nota-smartscreen">Aviso SmartScreen</a>.</p>
+              </div>
+              <div class="dl-meta">
+                <span><!-- AUTO:despiste-digi:win:SIZE -->302 KB<!-- /AUTO:despiste-digi:win:SIZE --></span>
+                <span><!-- AUTO:despiste-digi:win:DATE -->2026-12-18 16:21<!-- /AUTO:despiste-digi:win:DATE --></span>
+              </div>
+              <div class="dl-actions">
+                <a class="btn btn-secondary" href="downloads/despiste-digi/AssistenteDespisteDIGI.exe" download="AssistenteDespisteDIGI.exe">Descarregar .exe</a>
+              </div>
+            </div>
+
+            <div class="dl-item">
+              <div>
+                <div class="dl-top">
+                  <span class="dl-platform">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                    Linux (x86_64)
+                  </span>
+                </div>
+                <p class="dl-note">Binário portátil sem dependências externas. Requer <code>chmod +x</code>.</p>
+              </div>
+              <div class="dl-meta">
+                <span><!-- AUTO:despiste-digi:linux:SIZE -->269 KB<!-- /AUTO:despiste-digi:linux:SIZE --></span>
+                <span><!-- AUTO:despiste-digi:linux:DATE -->2026-12-18 16:21<!-- /AUTO:despiste-digi:linux:DATE --></span>
+              </div>
+              <div class="dl-actions">
+                <a class="btn btn-secondary" href="downloads/despiste-digi/AssistenteDespisteDIGI-linux-x86_64" download="AssistenteDespisteDIGI-linux-x86_64">Descarregar binário</a>
+              </div>
+            </div>
+
+            <div class="dl-item">
+              <div>
+                <div class="dl-top">
+                  <span class="dl-platform">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    Web autónoma (HTML)
+                  </span>
+                </div>
+                <p class="dl-note">Um só <code>index.html</code>. Ideal se o PC bloquear extensões ou <code>.exe</code>.</p>
+              </div>
+              <div class="dl-meta">
+                <span><!-- AUTO:despiste-digi:html:SIZE -->237 KB<!-- /AUTO:despiste-digi:html:SIZE --></span>
+                <span><!-- AUTO:despiste-digi:html:DATE -->2026-12-18 16:21<!-- /AUTO:despiste-digi:html:DATE --></span>
+              </div>
+              <div class="dl-actions">
+                <a class="btn btn-secondary" href="downloads/despiste-digi/index.html" download="AssistenteDespisteDIGI.html">Descarregar HTML</a>
+                <a class="btn btn-ghost" href="downloads/despiste-digi/index.html" target="_blank" rel="noopener">Abrir</a>
+              </div>
+            </div>
+          </div>
+
+          <details class="checksums" open>
+            <summary>
+              <span class="summary-left">
+                <span class="chev" aria-hidden="true">&#9656;</span>
+                Integridade e checksums SHA-256 — Assistente de Despiste DIGI
+              </span>
+              <a href="downloads/despiste-digi/SHA256SUMS.txt" download="AssistenteDespisteDIGI-SHA256SUMS.txt" onclick="event.stopPropagation()">SHA256SUMS.txt</a>
+            </summary>
+            <div class="checksum-table-wrap">
+              <table class="hash-table">
+                <thead>
+                  <tr>
+                    <th>Ficheiro</th>
+                    <th>Tamanho</th>
+                    <th>Data</th>
+                    <th>SHA-256</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="file-cell">AssistenteDespisteDIGI-extensao-chrome-edge.zip</td>
+                    <td class="mono-muted"><!-- AUTO:despiste-digi:ext:SIZE -->65 KB<!-- /AUTO:despiste-digi:ext:SIZE --></td>
+                    <td class="mono-muted"><!-- AUTO:despiste-digi:ext:DATE -->2026-12-18 16:21<!-- /AUTO:despiste-digi:ext:DATE --></td>
+                    <td>
+                      <div class="hash-wrap">
+                        <code id="sha-despiste-ext" class="hash-code"><!-- AUTO:despiste-digi:ext:SHA256 -->72cf23b72675d324f8a8ba6a9eaeba3799454d3cbc8aa025ebf41cb70f5d72db<!-- /AUTO:despiste-digi:ext:SHA256 --></code>
+                        <button type="button" class="btn-copy" data-copy-from="sha-despiste-ext">Copiar</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="file-cell">AssistenteDespisteDIGI.exe</td>
+                    <td class="mono-muted"><!-- AUTO:despiste-digi:win:SIZE -->302 KB<!-- /AUTO:despiste-digi:win:SIZE --></td>
+                    <td class="mono-muted"><!-- AUTO:despiste-digi:win:DATE -->2026-12-18 16:21<!-- /AUTO:despiste-digi:win:DATE --></td>
+                    <td>
+                      <div class="hash-wrap">
+                        <code id="sha-despiste-win" class="hash-code"><!-- AUTO:despiste-digi:win:SHA256 -->6a8a547733d9f1564fbea51ee6dc76836920422a4afa52b5d55dc8796d92b1d4<!-- /AUTO:despiste-digi:win:SHA256 --></code>
+                        <button type="button" class="btn-copy" data-copy-from="sha-despiste-win">Copiar</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="file-cell">AssistenteDespisteDIGI-linux-x86_64</td>
+                    <td class="mono-muted"><!-- AUTO:despiste-digi:linux:SIZE -->269 KB<!-- /AUTO:despiste-digi:linux:SIZE --></td>
+                    <td class="mono-muted"><!-- AUTO:despiste-digi:linux:DATE -->2026-12-18 16:21<!-- /AUTO:despiste-digi:linux:DATE --></td>
+                    <td>
+                      <div class="hash-wrap">
+                        <code id="sha-despiste-linux" class="hash-code"><!-- AUTO:despiste-digi:linux:SHA256 -->f11af09c825c9fae2c0af7b64909dae0b0758662a5f59ae182c51edfd77fdc5e<!-- /AUTO:despiste-digi:linux:SHA256 --></code>
+                        <button type="button" class="btn-copy" data-copy-from="sha-despiste-linux">Copiar</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="file-cell">index.html</td>
+                    <td class="mono-muted"><!-- AUTO:despiste-digi:html:SIZE -->237 KB<!-- /AUTO:despiste-digi:html:SIZE --></td>
+                    <td class="mono-muted"><!-- AUTO:despiste-digi:html:DATE -->2026-12-18 16:21<!-- /AUTO:despiste-digi:html:DATE --></td>
+                    <td>
+                      <div class="hash-wrap">
+                        <code id="sha-despiste-html" class="hash-code"><!-- AUTO:despiste-digi:html:SHA256 -->5d7a66f9df92a6e4a375f4796fe8e6239fdd5ab32e91866c1b53a14724700784<!-- /AUTO:despiste-digi:html:SHA256 --></code>
+                        <button type="button" class="btn-copy" data-copy-from="sha-despiste-html">Copiar</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== INSTRUÇÕES E NOTAS ===================== -->
+    <section class="section">
+      <div class="two-col">
+        <div class="panel" id="instalar-extensao">
+          <h2>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>
+            Como instalar a extensão (Edge / Chrome)
+          </h2>
+          <p class="panel-lead">Instalação local sem loja e sem permissões de administrador (leva menos de 1 minuto).</p>
+
+          <ol class="steps">
+            <li>
+              <div class="step-body">
+                <strong>Descompactar o ficheiro <code>.zip</code> para uma pasta fixa</strong>
+                <p>
+                  Clique com o botão direito no <code>.zip</code> descarregado e escolha <em>Extrair tudo…</em> para uma pasta permanente (ex.: <code>Documentos\SimuladorTV-extensao</code> ou <code>Documentos\DespisteDIGI-extensao</code>). O ficheiro <code>manifest.json</code> está diretamente na raiz do <code>.zip</code>. <strong>Não apague nem mova esta pasta</strong> depois de instalar — o browser lê a extensão a partir dela.
+                </p>
+              </div>
+            </li>
+            <li>
+              <div class="step-body">
+                <strong>Abrir a página de extensões do browser</strong>
+                <p>Copie e cole o endereço abaixo na barra de endereço do browser e prima <strong>Enter</strong>:</p>
+                <div class="inline-code-row">
+                  <span class="copy-chip">
+                    <span id="url-edge">edge://extensions</span>
+                    <button type="button" class="btn-copy" data-copy-from="url-edge">Copiar</button>
+                  </span>
+                  <span class="copy-chip">
+                    <span id="url-chrome">chrome://extensions</span>
+                    <button type="button" class="btn-copy" data-copy-from="url-chrome">Copiar</button>
+                  </span>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="step-body">
+                <strong>Ligar o Modo de programador</strong>
+                <p>
+                  No <strong>Microsoft Edge</strong>, ative o interruptor <em>Modo de programador</em> na barra lateral esquerda. No <strong>Google Chrome</strong>, ative <em>Modo de programador</em> no canto superior direito.
+                </p>
+              </div>
+            </li>
+            <li>
+              <div class="step-body">
+                <strong>Carregar sem compactação</strong>
+                <p>
+                  Clique em <strong>Carregar sem compactação</strong> / <strong>Carregar desempacotada</strong> (ou <em>Carregar expandida</em>) e selecione a pasta que descompactou no passo 1 (a pasta que contém <code>manifest.json</code>).
+                </p>
+              </div>
+            </li>
+            <li>
+              <div class="step-body">
+                <strong>Fixar o ícone na barra do browser</strong>
+                <p>
+                  Clique no ícone das extensões (peça de puzzle) junto à barra de endereços e fixe a ferramenta (ícone do olho/alfinete). A partir daí basta um clique no ícone para abrir a ferramenta num separador novo.
+                </p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="tip-box">
+            <strong>Para atualizar para uma versão nova:</strong> descompacte o novo <code>.zip</code> substituindo os ficheiros na mesma pasta e clique no botão <strong>Recarregar</strong> (&#8635;) em <code>edge://extensions</code> ou <code>chrome://extensions</code>.
+          </div>
+        </div>
+
+        <div class="panel" id="notas-seguranca">
+          <h2>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Notas importantes &amp; Verificação
+          </h2>
+          <p class="panel-lead">O que deve saber antes de executar em postos de trabalho Windows ou Linux.</p>
+
+          <div class="note-stack">
+            <div class="note-card ok">
+              <h3>100% Offline, sem instalar, sem dados de clientes</h3>
+              <p>
+                Ambas as ferramentas funcionam totalmente offline, sem instalador e sem ligação a servidores externos. Não existem analytics, telemetria nem armazenamento remoto de dados de clientes.
+              </p>
+            </div>
+
+            <div class="note-card warn" id="nota-smartscreen">
+              <h3>Executável Windows (.exe) não assinado — Aviso SmartScreen</h3>
+              <p>
+                Os ficheiros <code>.exe</code> são portáteis e <strong>não têm assinatura digital comercial</strong>. Ao abrir pela primeira vez, o Windows Defender SmartScreen pode mostrar <em>«O Windows protegeu o seu PC»</em>:
+              </p>
+              <ul>
+                <li>Verifique opcionalmente o <strong>SHA-256</strong> na tabela da ferramenta.</li>
+                <li>Na janela do SmartScreen, clique em <strong>Mais informações</strong>.</li>
+                <li>Clique em <strong>Executar mesmo assim</strong>.</li>
+              </ul>
+            </div>
+
+            <div class="note-card">
+              <h3>PCs geridos pela empresa (políticas de IT)</h3>
+              <p>
+                Se o <em>Modo de programador</em> no Edge/Chrome ou a execução de ficheiros <code>.exe</code> estiverem bloqueados pela política de IT, descarregue a versão <strong>Web autónoma (<code>index.html</code>)</strong> — basta guardar localmente e abrir com duplo clique no browser.
+              </p>
+            </div>
+
+            <div class="note-card">
+              <h3>Executar em Linux e validar SHA-256</h3>
+              <p>Em Linux, dê permissão de execução ao binário antes de correr:</p>
+              <div class="cmd-block">
+                <span id="cmd-linux">chmod +x SimuladorTV-linux-x86_64 &amp;&amp; ./SimuladorTV-linux-x86_64</span>
+                <button type="button" class="btn-copy" data-copy-from="cmd-linux">Copiar</button>
+              </div>
+              <p style="margin-top:10px">Para verificar o SHA-256 no Windows (PowerShell):</p>
+              <div class="cmd-block">
+                <span id="cmd-ps">Get-FileHash .\SimuladorTV.exe -Algorithm SHA256</span>
+                <button type="button" class="btn-copy" data-copy-from="cmd-ps">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>Ferramentas do Carlos · Site estático autónomo (pt-PT) · Sem analytics nem dados de clientes.</span>
+      <span>Sincronizado em <code><!-- AUTO:GLOBAL_UPDATED -->2026-12-18 17:08<!-- /AUTO:GLOBAL_UPDATED --></code></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Tema claro/escuro com preferência local opcional (sem cookies nem pedidos externos)
+      var root = document.documentElement;
+      var toggle = document.getElementById("theme-toggle");
+      var label = document.getElementById("theme-label");
+
+      function getEffectiveTheme() {
+        var saved = root.getAttribute("data-theme");
+        if (saved === "dark" || saved === "light") return saved;
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+
+      function updateThemeLabel() {
+        var current = getEffectiveTheme();
+        label.textContent = current === "dark" ? "Modo claro" : "Modo escuro";
+      }
+
+      try {
+        var stored = localStorage.getItem("site-ferramentas-tema");
+        if (stored === "dark" || stored === "light") {
+          root.setAttribute("data-theme", stored);
+        }
+      } catch (_) {}
+
+      updateThemeLabel();
+
+      if (toggle) {
+        toggle.addEventListener("click", function () {
+          var next = getEffectiveTheme() === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          try { localStorage.setItem("site-ferramentas-tema", next); } catch (_) {}
+          updateThemeLabel();
+        });
+      }
+
+      // Copiar SHA-256, endereços edge:// e comandos
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          try {
+            var ok = document.execCommand("copy");
+            document.body.removeChild(ta);
+            if (ok) resolve(); else reject();
+          } catch (e) {
+            document.body.removeChild(ta);
+            reject(e);
+          }
+        });
+      }
+
+      document.addEventListener("click", function (ev) {
+        var btn = ev.target.closest(".btn-copy");
+        if (!btn) return;
+        var targetId = btn.getAttribute("data-copy-from");
+        var el = targetId ? document.getElementById(targetId) : null;
+        if (!el) return;
+        var text = (el.textContent || "").trim();
+        if (!text) return;
+
+        copyText(text).then(function () {
+          var prev = btn.textContent;
+          btn.textContent = "Copiado \u2713";
+          btn.classList.add("copied");
+          setTimeout(function () {
+            btn.textContent = prev;
+            btn.classList.remove("copied");
+          }, 1600);
+        }).catch(function () {
+          btn.textContent = "Selecionar";
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
