@@ -1790,7 +1790,7 @@ const GENS_LIST = [
     steps:[
       '<b>Arranque no Android TV:</b> a Box R1A abre no ecrã inicial <b>Android TV</b> com a app <b>DIGI TV</b> lá dentro — selecionar <b>DIGI TV</b> → <code>OK</code> (ou premir diretamente o botão azul <b>DIGI TV</b> no bloco 2×2 em baixo). Premir <code>🏠 Home</code> volta sempre ao Android TV.',
       '<b>Identificar comando R1A (manual p.104):</b> compacto, <b>sem números 0–9</b>, topo Power vermelho (esq.) + <code>⚙️</code> (dir.), <b>anel branco grande</b> com OK preto, <code>←</code> voltar, <code>🏠</code> Home, grelha apps, VOL/Mic/CH e <b>bloco 2×2</b>: <b>DIGI TV azul</b> | vermelho / <b>amarelo (Guia TV)</b> | verde.',
-      '<b>Limpar cache / dados / Forçar paragem (DIGI TV):</b> <code>⚙️</code> (topo dir.) ou <code>🏠 Home</code> → <b>Definições</b> → <b>Apps</b> → <b>Ver todas as aplicações</b> → <b>DIGI TV</b> → <b>Forçar paragem</b> / <b>Limpar cache</b> <i>(mantém login)</i> / <b>Limpar dados</b> <i>(reinicia sessão)</i>.',
+      '<b>Limpar cache / dados / Forçar paragem (DIGI TV):</b> <code>⚙️</code> (topo dir.) ou <code>🏠 Home</code> → <b>Definições</b> → <b>Apps</b> → <b>DIGI TV</b> → <b>Limpar cache</b> <i>(mantém login)</i> / <b>Forçar paragem</b> / <b>Limpar dados</b> <i>(reinicia sessão)</i>.',
       '<b>Imagem, Resolução e HDR:</b> <code>⚙️</code> → <b>Preferências do dispositivo</b> → <b>Ecrã e Som</b> → <b>Resolução da tela</b> (<code>1080p-50Hz</code> / <code>Auto</code>) e <b>Política HDR</b> → <b>Adaptive HDR</b>.',
       '<b>Rede / Wi-Fi e Reposição de fábrica:</b> <code>⚙️</code> → <b>Rede e Internet</b> (Ethernet recomendado ou Wi-Fi) · Repor box: <code>⚙️</code> → <b>Preferências do dispositivo</b> → <b>Acerca de</b> → <b>Reposição de dados de fábrica</b>.',
     ],
@@ -1805,7 +1805,7 @@ const GENS_LIST = [
     steps:[
       '<b>Arranque no Android TV:</b> a Box R2A abre no ecrã inicial <b>Android TV</b> com a app <b>DIGI TV</b> lá dentro — selecionar <b>DIGI TV</b> → <code>OK</code>, ou premir diretamente <b>DIGI TV</b> (azul esq.) / <b>GUIA</b> (azul dir.) acima das setas. <code>🏠 Home</code> volta sempre ao Android TV.',
       '<b>Identificar comando R2A (manual p.105):</b> comprido, topo <code>⏻ TV</code> branco + <code>⏻</code> vermelho, <code>VOL+/− INPUT SET</code>, cores (V/Vd/L/Az), <code>VOD</code>/legendas/<code>i</code>/<code>FAV</code>, media, botões azuis <b>DIGI TV</b> + <b>GUIA</b> acima de <code>↩</code>/<code>🏠</code> e setas, lupa/<code>EXIT</code>, VOL/Mic/Mute/CH e <b>teclado 1–9, *, 0, ⌫ em baixo</b>.',
-      '<b>Limpar cache / dados / Forçar paragem (DIGI TV):</b> <code>🏠 Home</code> → <b>⚙️ Definições</b> → <b>Apps</b> → <b>Ver todas as aplicações</b> → <b>DIGI TV</b> → <b>Forçar paragem</b> / <b>Limpar cache</b> / <b>Limpar dados</b>.',
+      '<b>Limpar cache / dados / Forçar paragem (DIGI TV):</b> <code>🏠 Home</code> → <b>⚙️ Definições</b> → <b>Apps</b> → <b>DIGI TV</b> → <b>Limpar cache</b> <i>(mantém login)</i> / <b>Forçar paragem</b> / <b>Limpar dados</b> <i>(reinicia sessão)</i>.',
       '<b>Imagem, Resolução e HDR:</b> <code>🏠 Home</code> → <b>⚙️ Definições</b> → <b>Preferências do dispositivo</b> → <b>Ecrã e Som</b> → <b>Resolução da tela</b> e <b>Política HDR</b> → <b>Adaptive HDR</b>.',
       '<b>Rede / Wi-Fi e Reposição de fábrica:</b> <code>🏠 Home</code> → <b>⚙️ Definições</b> → <b>Rede e Internet</b> · Repor box: <b>Preferências do dispositivo</b> → <b>Acerca de</b> → <b>Reposição de dados de fábrica</b>.',
     ],
@@ -4211,7 +4211,6 @@ function platformSettingsTree() {
     };
 
     const allAppIds = [...new Set(['digitv', ...S.installed, 'playstore', 'playservices'])];
-    const recentIds = [...new Set((S.recentApps || ['digitv']).filter(id => allAppIds.includes(id)))];
     const totalUsedMB = allAppIds.reduce((acc, id) => { const m = digiAppMeta(id); return acc + m.appMB + m.dataMB + m.cacheMB; }, 4200);
     const totalCacheMB = allAppIds.reduce((acc, id) => acc + (digiAppMeta(id).cacheMB || 0), 0);
     const digiMeta = digiAppMeta('digitv');
@@ -4237,15 +4236,12 @@ function platformSettingsTree() {
         info('Conta Google', 'cliente.digi@gmail.com'),
         act('Conta DIGI TV', () => {
           if (digiMeta.needsLogin) openApp('digitv');
-          else msg('Conta DIGI TV', 'Sessão ativa · Cliente DIGI Portugal (ID 12345678).<br><br>Para reiniciar a sessão, use <code>Apps → Ver todas as aplicações → DIGI TV → Limpar dados</code>.');
+          else msg('Conta DIGI TV', 'Sessão ativa · Cliente DIGI Portugal (ID 12345678).<br><br>Para reiniciar a sessão, use <code>Definições → Apps → DIGI TV → Limpar dados</code>.');
         }, { val:() => digiMeta.needsLogin ? 'Sessão limpa (iniciar)' : 'Ativa · 12345678' }),
         act('Adicionar conta', () => msg('Adicionar conta Google', 'Inicie sessão com uma conta Google para instalar apps na <b>Google Play Store</b>.')),
       ]},
       { id:'apps', label:'Apps', ic:'apps', items:[
-        sub('Apps abertas recentemente', recentIds.map(digiAppSub), { val:() => `${recentIds.length} ›` }),
-        sub('Ver todas as aplicações', allAppIds.map(digiAppSub), { val:() => `${allAppIds.length} apps ›` }),
-        act('Abrir DIGI TV', () => openApp('digitv'), { val:() => digiMeta.needsLogin ? 'Login ›' : 'Abrir ›' }),
-        act('Abrir Google Play Store', openStore, { val:() => 'Loja ›' }),
+        ...allAppIds.map(digiAppSub),
         info('Autorizações de aplicações', 'Armazenamento · Microfone'),
         info('Acesso especial a aplicações', 'Otimização de energia'),
         sub('Segurança e restrições', [
@@ -6923,11 +6919,11 @@ function storeGuideInfo(m = ACTIVE_MODEL) {
     const setOpen = isR1 ? '<code>⚙️</code> (topo dir.) ou <code>🏠 Home</code> → <b>⚙️ Definições</b>' : '<code>🏠 Home</code> → <b>⚙️ Definições</b>';
     return {
       status:'nativa', badgeText:'Nativa (pré-instalada · Android TV)', storeName:'Google Play Store (Android TV)',
-      pathHTML:`App <b>DIGI TV</b> pré-instalada no ecrã inicial <b>Android TV</b> → ícone azul <b>DIGI TV</b> → <code>OK</code> (ou botão azul <code>DIGI TV</code>) · <code>🏠 Home</code> volta ao Android TV · Cache/Dados: ${setOpen} → <b>Apps</b> → <b>Ver todas as aplicações</b> → <b>DIGI TV</b>`,
+      pathHTML:`App <b>DIGI TV</b> pré-instalada no ecrã inicial <b>Android TV</b> → ícone azul <b>DIGI TV</b> → <code>OK</code> (ou botão azul <code>DIGI TV</code>) · <code>🏠 Home</code> volta ao Android TV · Cache/Dados: ${setOpen} → <b>Apps</b> → <b>DIGI TV</b> → <b>Limpar cache</b>`,
       steps:[
         'A Box DIGI arranca no ecrã inicial <b>Android TV</b> com a app <b>DIGI TV</b> pré-instalada lá dentro: selecionar <b>DIGI TV</b> → <code>OK</code> (ou premir diretamente o botão azul <b>DIGI TV</b>)',
         'Premir <code>🏠 Home</code> volta sempre ao <b>Android TV</b> (outras apps na <b>Google Play Store</b>)',
-        `<b>Limpar cache / dados / Forçar paragem (DIGI TV):</b> ${setOpen} → <b>Apps</b> → <b>Ver todas as aplicações</b> → <b>DIGI TV</b>`,
+        `<b>Limpar cache / dados / Forçar paragem (DIGI TV):</b> ${setOpen} → <b>Apps</b> → <b>DIGI TV</b> → <b>Limpar cache</b> / <b>Forçar paragem</b> / <b>Limpar dados</b>`,
         `<b>Resolução da tela / Política HDR (Adaptive HDR) / Reposição:</b> ${setOpen} → <b>Preferências do dispositivo</b> → <b>Ecrã e Som</b> ou <b>Acerca de</b>`,
       ],
       altHTML:'',
@@ -9007,11 +9003,14 @@ async function runSelfTest() {
     check('Fila 6: Política HDR reposta em Adaptive HDR', S.cfg.digiHdr === 'Adaptive HDR');
     press('return'); press('return'); // volta às categorias
 
-    // 15c) Apps: DIGI TV (Limpar cache, Forçar paragem, Limpar dados, app de sistema) + app desinstalável (Prime Video)
-    check('Fila 6: abre categoria Apps', pickSettingByLabel('Apps') && txt().includes('Ver todas as aplicações'));
-    check('Fila 6: Ver todas as aplicações lista DIGI TV, Google Play Store e Prime Video', pickSettingByLabel('Ver todas as aplicações') && txt().includes('DIGI TV') && txt().includes('Prime Video') && txt().includes('Google Play Store'));
-    check('Fila 6: abrir DIGI TV em Apps mostra Forçar paragem, Limpar dados, Limpar cache e Desinstalar atualizações (sistema)',
-      pickSettingByLabel('DIGI TV') && txt().includes('Forçar paragem') && txt().includes('Limpar dados') && txt().includes('Limpar cache') && txt().includes('Desinstalar atualizações'));
+    // 15c) Apps: lista direta em Definições > Apps (sem "Ver todas as aplicações") + DIGI TV + app desinstalável (Prime Video)
+    const r1GuideTxt = $('#guideCard').innerText + ' ' + $('#storeCard').innerText;
+    check('Fila 7 (R1A): textos/guias usam caminho direto Definições → Apps → DIGI TV → Limpar cache sem passo intermédio',
+      r1GuideTxt.includes('Apps → DIGI TV → Limpar cache') && !r1GuideTxt.includes('Ver todas as aplicações'));
+    check('Fila 7 (R1A): Definições > Apps abre logo a lista de apps (DIGI TV incluída) sem Ver todas as aplicações',
+      pickSettingByLabel('Apps') && txt().includes('Definições › Apps') && !txt().includes('Ver todas as aplicações') && txt().includes('DIGI TV') && txt().includes('Prime Video') && txt().includes('Google Play Store'));
+    check('Fila 7 (R1A): abrir DIGI TV em Apps mostra Abrir, Forçar paragem, Limpar dados, Limpar cache e Desinstalar atualizações',
+      pickSettingByLabel('DIGI TV') && txt().includes('Definições › Apps › DIGI TV') && txt().includes('Abrir') && txt().includes('Forçar paragem') && txt().includes('Limpar dados') && txt().includes('Limpar cache') && txt().includes('Desinstalar atualizações'));
 
     // Limpar cache na DIGI TV -> 0 B sem perder login
     const cacheBefore = digiAppMeta('digitv').cacheMB;
@@ -9036,16 +9035,16 @@ async function runSelfTest() {
     press('ok');
     check('Fila 6: iniciar sessão restaura emissão DIGI TV', !digiAppMeta('digitv').needsLogin && !topView() && !S.digiBoxInAndroid && S.digi.mode === 'live');
 
-    // Desinstalar app de utilizador (Prime Video)
+    // Desinstalar app de utilizador (Prime Video) diretamente a partir de Apps
     press('home'); press('qsettings');
-    pickSettingByLabel('Apps'); pickSettingByLabel('Ver todas as aplicações'); pickSettingByLabel('Prime Video');
+    pickSettingByLabel('Apps'); pickSettingByLabel('Prime Video');
     check('Fila 6: app de utilizador (Prime Video) mostra Desinstalar', txt().includes('Desinstalar') && !txt().includes('Desinstalar atualizações'));
     pickSettingByLabel('Desinstalar');
     press('ok');
     check('Fila 6: desinstalar Prime Video remove-a das apps instaladas e do Android TV', !S.installed.includes('prime'));
 
     // 15d) Reposição de dados de fábrica em Preferências do dispositivo -> Acerca de
-    press('return'); press('return'); // volta às categorias
+    press('return'); // volta às categorias (já estava no topo de Apps após desinstalar)
     pickSettingByLabel('Preferências do dispositivo'); pickSettingByLabel('Acerca de'); pickSettingByLabel('Reposição de dados de fábrica');
     check('Fila 6: Reposição de dados de fábrica pede confirmação (passo 1)', topView() && topView().type === 'msg' && txt().includes('Reposição de dados de fábrica'));
     press('ok');
@@ -9053,17 +9052,32 @@ async function runSelfTest() {
     press('ok');
     await sleep(1450);
     check('Fila 6: após Reposição de fábrica a box reinicia para Home Android TV com apps repostas', S.on && S.digiBoxInAndroid && topView() && topView().type === 'phome' && S.installed.includes('prime') && !S.net.connected && digiAppMeta('digitv').needsLogin);
+    $('#storeCard [data-cardact="apps"]').click();
+    check('Fila 7 (R1A): atalho Apps (Cache / Dados) abre logo lista de apps com DIGI TV', topView() && topView().type === 'settings' && txt().includes('Definições › Apps') && txt().includes('DIGI TV') && !txt().includes('Ver todas as aplicações'));
 
-    // 15e) Box DIGI R2A via categoria Boxes: arranca em Android TV, abre Definições via Home, caminhos na ficha telefónica
+    // 15e) Box DIGI R2A via categoria Boxes: arranca em Android TV, Apps direto sem "Ver todas as aplicações", caminhos na ficha telefónica
     $('#eras [data-gen="digi-r2a"]').click();
     check('Fila 6 (R2A): arranca no ecrã inicial Android TV com app DIGI TV', S.digiBoxInAndroid && topView() && topView().type === 'phome' && txt().includes('Android TV · Box DIGI R2A') && txt().includes('DIGI TV'));
     const stepsTxt = $('#guideCard').innerText + ' ' + $('#storeCard').innerText;
     check('Fila 6 (R2A): ficha telefónica inclui caminhos exatos (Limpar cache/dados, Resolução da tela, Política HDR, Reposição)',
       stepsTxt.includes('Limpar cache') && stepsTxt.includes('Limpar dados') && stepsTxt.includes('Resolução da tela') && stepsTxt.includes('Adaptive HDR') && stepsTxt.includes('Reposição de dados de fábrica'));
+    check('Fila 7 (R2A): textos/guias usam caminho direto Definições → Apps → DIGI TV → Limpar cache sem passo intermédio',
+      stepsTxt.includes('Apps → DIGI TV → Limpar cache') && !stepsTxt.includes('Ver todas as aplicações'));
     $('#storeCard [data-cardact="settings"]').click();
     check('Fila 6 (R2A): botão Definições Android TV abre Definições completas da R2A', topView() && topView().type === 'settings' && txt().includes('Box DIGI R2A') && txt().includes('Preferências do dispositivo'));
-    press('return');
+    check('Fila 7 (R2A): Definições > Apps abre logo a lista de apps (DIGI TV incluída) sem Ver todas as aplicações',
+      pickSettingByLabel('Apps') && txt().includes('Definições › Apps') && !txt().includes('Ver todas as aplicações') && txt().includes('DIGI TV') && txt().includes('Prime Video') && txt().includes('Google Play Store'));
+    check('Fila 7 (R2A): Definições > Apps > DIGI TV mostra Abrir, Forçar paragem, Limpar cache e Limpar dados',
+      pickSettingByLabel('DIGI TV') && txt().includes('Definições › Apps › DIGI TV') && txt().includes('Abrir') && txt().includes('Forçar paragem') && txt().includes('Limpar cache') && txt().includes('Limpar dados'));
+    const r2CacheBefore = digiAppMeta('digitv').cacheMB;
+    pickSettingByLabel('Limpar cache'); press('ok');
+    check('Fila 7 (R2A): Limpar cache na DIGI TV reduz cache para 0 B mantendo sessão', r2CacheBefore > 0 && digiAppMeta('digitv').cacheMB === 0 && digiAppMeta('digitv').dataMB > 0 && !digiAppMeta('digitv').needsLogin);
+    pickSettingByLabel('Forçar paragem'); press('ok');
+    check('Fila 7 (R2A): Forçar paragem na DIGI TV funciona', digiAppMeta('digitv').stopped === true && txt().includes('Parada'));
+    press('return'); press('return'); press('return'); // DIGI TV -> Apps -> Categorias -> Home Android TV
     check('Fila 6 (R2A): ↩ Voltar ao sair de Definições regressa ao Home Android TV', S.digiBoxInAndroid && topView() && topView().type === 'phome');
+    $('#storeCard [data-cardact="apps"]').click();
+    check('Fila 7 (R2A): atalho Apps (Cache / Dados) abre logo lista de apps com DIGI TV', topView() && topView().type === 'settings' && txt().includes('Definições › Apps') && txt().includes('DIGI TV') && !txt().includes('Ver todas as aplicações'));
     press('digitv');
     check('Fila 6 (R2A): botão azul DIGI TV abre diretamente a app DIGI TV', !S.digiBoxInAndroid && !topView() && S.digi.mode === 'live');
     press('home');
