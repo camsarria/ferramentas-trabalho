@@ -440,6 +440,41 @@ main.stage{display:flex;gap:26px;padding:14px 18px 18px;align-items:flex-start;j
 .remote-caption{font-size:12px;color:#8b97a5;text-align:center;max-width:240px}
 .panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;padding:0 18px 24px;max-width:1500px;margin:0 auto}
 .card{background:#1a1f26;border:1px solid #2a323c;border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.45}
+/* Vista por tecnologia: cartões, listas, filtros e etiquetas. Segue o tema escuro e as classes .card, .badge e .muted existentes. */
+#techView h2 { margin: 0 0 6px; }
+#techView .tech-nota { margin: 0 0 6px; }
+#techTotal { margin: 0 0 14px; }
+.tech-cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.tech-por-classificar { margin-top: 12px; }
+.tech-cartao { display: block; width: 100%; text-align: left; cursor: pointer; background: #1a1f26; border: 1px solid #2a323c; border-radius: 10px; padding: 14px; color: inherit; font: inherit; }
+.tech-cartao:hover { border-color: var(--acc); }
+.tech-cartao:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.tech-cartao.neutro { background: #34383e; border-color: #4a5058; }
+.tech-cartao.neutro:hover { border-color: #6a7078; }
+.tech-titulo { display: block; font-size: 1.15rem; font-weight: 700; }
+.tech-sub { display: block; margin-top: 4px; }
+.tech-contagem { display: block; margin-top: 10px; font-weight: 700; }
+.tech-anos { display: block; margin-top: 2px; font-size: 12px; }
+.tech-voltar { margin-bottom: 12px; cursor: pointer; background: transparent; border: 1px solid #2a323c; border-radius: 8px; padding: 8px 10px; color: inherit; font: inherit; }
+.tech-voltar:hover { border-color: var(--acc); }
+.tech-filtros { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 12px 0; }
+.tech-filtros label { display: grid; gap: 4px; font-size: 0.9rem; }
+.tech-filtros input, .tech-filtros select { background: var(--fbg, #12161b); color: var(--ffg, inherit); border: 1px solid #2a323c; border-radius: 8px; padding: 8px 10px; font: inherit; }
+.tech-filtros select:disabled { opacity: 0.45; }
+.tech-etiquetas { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.tech-etiqueta { cursor: pointer; background: #232a32; border: 1px solid #2a323c; border-radius: 999px; padding: 5px 10px; color: inherit; font: inherit; }
+.tech-etiqueta:hover { border-color: var(--acc); }
+.tech-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.tech-linha { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; width: 100%; text-align: left; cursor: pointer; background: #1a1f26; border: 1px solid #2a323c; border-radius: 10px; padding: 10px 12px; color: inherit; font: inherit; }
+.tech-linha:hover { border-color: var(--acc); }
+.tech-linha:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.tech-linha-marca { font-weight: 700; }
+.tech-linha-modelo { font-weight: 700; }
+.tech-vazio { margin: 12px 0 0; }
+/* Modelo aberto: sem fila dupla — a lista por tecnologia e a faixa de
+   gerações escondem-se; fica só o simulador com os seus controlos. */
+body.modelo-aberto #techView, body.modelo-aberto #eras { display: none !important; }
+
 .card h2{font-size:14px;margin:0 0 8px;color:#9fc6ff;font-weight:650}
 .card ol,.card ul{margin:0;padding-left:20px}
 .card li{margin:2px 0}
@@ -1252,6 +1287,25 @@ main.stage{display:flex;gap:26px;padding:14px 18px 18px;align-items:flex-start;j
 #tv .pic.has-close .bug{right:max(54px,4.2em)}
 #tv .ttx>div:first-child{padding-right:max(52px,3.6em)}
 #tv .banner,#tv .vol,#tv .mutei,#tv .digits,#tv .toast{pointer-events:none}
+
+/* ===== Simplificação do layout + faixa BETA (publicação 19, pré-visualização) ===== */
+header.top{padding:10px 14px}
+header.top h1{font-size:21px}
+header.top h1 small{display:block;font-size:12.5px;font-weight:400;opacity:.75;margin-top:2px}
+.panels{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:1000px){.panels{grid-template-columns:1fr 1fr}}
+.panels .card{padding:10px 12px}
+.keylog{max-height:84px;overflow:auto}
+.tech-intro{font-size:13.5px}
+
+/* ===== Arranque sem seleção: aguarda escolha de modelo ===== */
+#aguardaSelecao{display:none}
+body.aguarda-selecao #aguardaSelecao{display:block;margin:14px auto;max-width:640px;text-align:center;padding:26px 18px;border:1px dashed #3a4656;border-radius:10px;color:var(--muted,#9fb0c3);font-size:15px}
+body.aguarda-selecao .ctl,
+body.aguarda-selecao #modelCard,
+body.aguarda-selecao main.stage,
+body.aguarda-selecao #eras,
+body.aguarda-selecao .panels{display:none !important}
 </style>
 </head>
 <body>
@@ -1272,7 +1326,7 @@ main.stage{display:flex;gap:26px;padding:14px 18px 18px;align-items:flex-start;j
 </nav>
 <header class="top">
   <div class="top-row">
-    <h1>Simulador de TVs Portugal <small>Treino e apoio telefónico desde 2000 · DIGI Portugal (CRT · Plasma/LCD · Smart TV · DVB-C · App DIGI TV · Boxes: DIGI R1A/R2A/CATV, Xiaomi, Apple TV)</small></h1>
+    <h1>Simulador de TVs Portugal <small>Treino e apoio telefónico · DIGI Portugal</small></h1>
     <div class="parser-bar">
       <div class="find-wrap">
         <input type="text" id="modelSearch" placeholder="Encontrar modelo: código parcial, marca + pol + ano (ex.: Samsung 55 2022, 32LB650)" aria-label="Encontrar modelo da TV ou box" autocomplete="off" aria-autocomplete="list" aria-controls="findDropdown">
@@ -1290,7 +1344,17 @@ main.stage{display:flex;gap:26px;padding:14px 18px 18px;align-items:flex-start;j
     <div class="brands" id="brandsClassic"></div>
     <div class="brands boxes" id="brandsBoxes"></div>
   </div>
-  <div class="eras" id="eras"></div>
+  <!-- Vista por tecnologia: navegação primária. Inserir imediatamente antes de <div class="eras" id="eras"></div>. -->
+<section class="card" id="techView" aria-label="Explorar por tecnologia">
+  <h2>Explorar por tecnologia</h2>
+  <p class="muted">Primeiro a marca, depois a tecnologia. Um modelo aparece num só grupo; os televisores com sistema operativo estão em LED-Smart TV, seja qual for o painel.</p>
+  <p class="muted" id="techTotal"></p>
+  <div id="techInicio"></div>
+  <div id="techOS" hidden></div>
+  <div id="techLista" hidden></div>
+</section>
+
+<div class="eras" id="eras"></div>
   <div class="ctl">
     <label for="variant">Variante:</label><select id="variant"></select>
     <label for="modelSelect">Modelo concreto:</label><select id="modelSelect"></select>
@@ -1301,6 +1365,7 @@ main.stage{display:flex;gap:26px;padding:14px 18px 18px;align-items:flex-start;j
 
 <div class="model-strip" id="modelCard"></div>
 
+<div id="aguardaSelecao">Escolhe uma marca, uma tecnologia ou pesquisa um modelo para começar.</div>
 <main class="stage">
   <section class="tvcol">
     <div class="tvrig skin-led-slim" id="tvrig">
@@ -3022,6 +3087,582 @@ const MODELS_DB = MODELS_RAW.concat(MODELS_EXTRA).map(r => ({
   res: MODEL_RES[`${r[0]}|${r[1]}`] || null,
   norm: r[1].toUpperCase().replace(/[^A-Z0-9]/g, ''),
 }));
+/* ===== Tecnison — linha JF (adicionada 2026-12-20, a pedido do proprietário) =====
+   Fonte única: fichas oficiais em tecnison.pt, lidas em 2026-12-20.
+   Todas LED Full HD com TDT; nenhuma ficha lista sintonizador de cabo,
+   por isso DVB-C = «Não» em toda a linha (regra binária do proprietário).
+   A marca não publica anos de venda: ano «Vários anos» → a ficha lê
+   «não documentado» (anoTexto). Modelos de 2000 em diante apenas.
+   O sistema das Smart não é identificado pela Tecnison (nada confirma
+   Android TV/webOS): segue a convenção das marcas brancas «OS varia por
+   lote» (plat aosp, como a Denver LDS). */
+(function adicionarTecnison() {
+  BRANDS.push({ id: 'tecnison', name: 'Tecnison', group: 'white', sub: 'OSD/Smart', modelBrand: 'Tecnison' });
+  var gens = [
+    mkWhiteGen('tecnison-jf-nonsmart', 'tecnison', '1. Não-Smart (JF)', 'Ano n/d (vários lotes)', 'OSD clássico não-Smart', 'nonsmart', 'nonsmart_ir', ST_NONSMART, 'JF24272, JF24100, JF2070', STEPS_NONSMART,
+      ['Na ficha oficial da Tecnison só consta <b>TDT</b> — sem sintonizador de cabo (DVB-C): canais Digi só com <b>Box DIGI em HDMI</b>.',
+       'Anos de venda não publicados pela marca — ano não documentado.']),
+    mkWhiteGen('tecnison-jf-smart', 'tecnison', '2. Smart TV (JF)', 'Ano n/d (vários lotes)', 'Smart TV (OS varia por lote)', 'aosp', 'aosp_ir', ST_AOSP, 'JF320SW, JF32278, JF39120', STEPS_AOSP,
+      ['Sistema Smart <b>não identificado</b> pela Tecnison (nada confirma Android TV/webOS) e, salvo o JF320SW, <b>sem Wi-Fi</b> na ficha oficial: não prometer apps ao cliente sem confirmar no aparelho.',
+       'Sem DVB-C na ficha oficial: canais Digi por cabo só com <b>Box DIGI em HDMI</b>.']),
+  ];
+  gens.forEach(function (g) { GENS_LIST.push(g); GENS[g.id] = g; });
+
+  function tec(code, pol, genId, os, notaExtra) {
+    var smart = genId === 'tecnison-jf-smart';
+    return {
+      brandName: 'Tecnison', code: code, year: 'Vários anos', os: os, genId: genId,
+      cmd: 'LED ' + pol + '" 16:9 / Comando IR típico',
+      dvbc: 'Não', digi: 'Não',
+      notes: 'LED ' + pol + '" Full HD ' + (smart ? 'Smart' : 'não-Smart') + ' (ficha oficial Tecnison): só TDT (DVB-T) — sem DVB-C; Box DIGI em HDMI (2× HDMI · 2× USB · PVR Ready).' + (notaExtra || ''),
+      res: '1920x1080',
+      norm: code.toUpperCase().replace(/[^A-Z0-9]/g, ''),
+    };
+  }
+  var OS_NS = 'OSD clássico não-Smart', OS_SM = 'Smart TV (OS varia por lote)';
+  [
+    tec('JF2070', 20, 'tecnison-jf-nonsmart', OS_NS),
+    tec('JF22276', 22, 'tecnison-jf-nonsmart', OS_NS),
+    tec('JF24100', 24, 'tecnison-jf-nonsmart', OS_NS),
+    tec('JF24272', 24, 'tecnison-jf-nonsmart', OS_NS),
+    tec('JF32320', 32, 'tecnison-jf-nonsmart', OS_NS),
+    tec('JF320SW', 32, 'tecnison-jf-smart', OS_SM, ' Wi-Fi e Netflix indicados na ficha.'),
+    tec('JF32278', 32, 'tecnison-jf-smart', OS_SM, ' Netflix indicado na ficha; Wi-Fi não.'),
+    tec('JF39120', 39, 'tecnison-jf-smart', OS_SM, ' Netflix indicado na ficha; Wi-Fi não.'),
+    tec('JF43278', 43, 'tecnison-jf-smart', OS_SM, ' Netflix indicado na ficha; Wi-Fi não.'),
+    tec('JF48120', 48, 'tecnison-jf-smart', OS_SM, ' Netflix indicado na ficha; Wi-Fi não.'),
+    tec('JF49278', 49, 'tecnison-jf-smart', OS_SM, ' Netflix indicado na ficha; Wi-Fi não.'),
+    tec('JF50120', 50, 'tecnison-jf-smart', OS_SM, ' Netflix indicado na ficha; Wi-Fi não.'),
+  ].forEach(function (m) { MODELS_DB.push(m); });
+})();
+
+/* ===== Expansão europeia 2026-12-20 — 8 marcas, 80 modelos =====
+   Fontes: pesquisa verificada em 2026-12-20 em páginas oficiais europeias e
+   retalhistas europeus (datasheets sharpconsumer.com, jvctv.eu, strong-eu.com/
+   Alza, tesla.info, cecotec.es, MediaMarkt ES/BE, PcComponentes, Saturn).
+   Cada modelo foi visto numa página real; anos não publicados pela marca =
+   «Vários anos». DVB-C: «Sim» só com sintonizador DVB-T2/C/S2 (ou T/T2/C/S/S2)
+   confirmado na fonte. Cecotec com DVB-C não confirmado nas fichas
+   verificadas = «Não» (regra binária do proprietário) com nota explícita.
+   DIGI TV: «Sim» só em Google TV / Android TV certificado (Play Store);
+   TiVo, VIDAA, webOS, Linux próprio e não-Smart = «Não». */
+(function adicionarMarcasEuropa() {
+  function regBrand(id, name) { BRANDS.push({ id: id, name: name, group: 'white', sub: 'OSD/Smart', modelBrand: name }); }
+  function regGen(g) { GENS_LIST.push(g); GENS[g.id] = g; }
+  function M(brandName, code, pol, year, os, genId, res, resLabel, dvbc, digi, nota) {
+    return {
+      brandName: brandName, code: code, year: year, os: os, genId: genId,
+      cmd: 'LED ' + pol + '" 16:9 / Comando IR típico',
+      dvbc: dvbc, digi: digi,
+      notes: 'LED ' + pol + '" ' + resLabel + ' ' + nota,
+      res: res, norm: code.toUpperCase().replace(/[^A-Z0-9]/g, '')
+    };
+  }
+  var HD = '1366x768', FHD = '1920x1080', UHD = '3840x2160';
+  var FONTE = '(fonte europeia verificada 2026-12-20)';
+  var SEMCABO = 'sintonizador de cabo não confirmado nas fichas verificadas (oficial/retalhista, 2026-12-20) — tratar como Não até confirmação no aparelho; canais Digi por Box HDMI.';
+
+  /* ---------- Sharp ---------- */
+  regBrand('sharp', 'Sharp');
+  regGen(mkWhiteGen('sharp-gtv', 'sharp', '1. Google TV / Android TV', '2021–2026', 'Google TV / Android TV', 'gtv', 'generic_atv', ST_PLAY, '32HF3265E, 50JP7665E, 55JT8765E', STEPS_GTV,
+    ['Modelos europeus Sharp (UME/Sharp Consumer): sintonizador DVB-T/T2/C/S/S2 nas fichas oficiais — sintonia por Cabo Digital.']));
+  regGen(mkWhiteGen('sharp-tivo', 'sharp', '2. TiVo OS', '2023–2026', 'TiVo OS', 'aosp', 'generic_atv', ST_AOSP, '43GK4745E, 43JM5245E, 43JM6245E', STEPS_AOSP,
+    ['TiVo OS: sem Google Play nem app DIGI TV — canais Digi por Box HDMI ou DVB-C.', 'Ecrãs do simulador genéricos (o comando TiVo real é o "peanut").']));
+  [
+    M('Sharp', '32HF3265E', 32, 'Vários anos', 'Google TV', 'sharp-gtv', HD, 'HD Google TV', 'Sim', 'Sim', FONTE + ': DVB-T/T2/C/S/S2.'),
+    M('Sharp', '32HF2265EW', 32, 'Vários anos', 'Google TV', 'sharp-gtv', HD, 'HD Google TV', 'Sim', 'Sim', FONTE + ': DVB-T/T2/C/S/S2.'),
+    M('Sharp', '32GF3465E', 32, 'Vários anos', 'Google TV', 'sharp-gtv', FHD, 'Full HD Google TV', 'Sim', 'Sim', FONTE + ': DVB-T/T2/C/S/S2.'),
+    M('Sharp', '32FH2IA', 32, 'Vários anos', 'Android TV', 'sharp-gtv', HD, 'HD Android TV', 'Sim', 'Sim', FONTE + ': DVB-T/T2/C/S/S2.'),
+    M('Sharp', '50JP7665E', 50, 'Vários anos', 'Google TV', 'sharp-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ': DVB-T/T2/C/S/S2.'),
+    M('Sharp', '55JT8765E', 55, 'Vários anos', 'Google TV', 'sharp-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ': DVB-T/T2/C/S/S2.'),
+    M('Sharp', '55JT8265E', 55, 'Vários anos', 'Google TV', 'sharp-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ': DVB-T/T2/C/S/S2.'),
+    M('Sharp', '65JP7265E', 65, 'Vários anos', 'Google TV', 'sharp-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ': DVB-T/T2/C/S/S2.'),
+    M('Sharp', '65HR7365E', 65, 'Vários anos', 'Google TV', 'sharp-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ': DVB-T/T2/C/S/S2.'),
+    M('Sharp', '75JP7765E', 75, 'Vários anos', 'Google TV', 'sharp-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ': DVB-T/T2/C/S/S2.'),
+    M('Sharp', '43GK4745E', 43, 'Vários anos', 'TiVo OS', 'sharp-tivo', UHD, '4K TiVo', 'Sim', 'Não', FONTE + ': DVB-T/T2/C/S/S2; sem Play Store.'),
+    M('Sharp', '43JM5245E', 43, 'Vários anos', 'TiVo OS', 'sharp-tivo', UHD, '4K TiVo', 'Sim', 'Não', FONTE + ': DVB-T/T2/C/S/S2; sem Play Store.'),
+    M('Sharp', '43JM6245E', 43, 'Vários anos', 'TiVo OS', 'sharp-tivo', UHD, '4K TiVo', 'Sim', 'Não', FONTE + ': DVB-T/T2/C/S/S2; sem Play Store.')
+  ].forEach(function (m) { MODELS_DB.push(m); });
+
+  /* ---------- JVC ---------- */
+  regBrand('jvc', 'JVC');
+  regGen(mkWhiteGen('jvc-atv', 'jvc', '1. Android TV', 'Ano n/d (vários lotes)', 'Android TV (Vestel)', 'atv', 'generic_atv', ST_PLAY, 'LT-43VA8000, LT-50VA8000, LT-32VAF3300', STEPS_GTV,
+    ['JVC europeia (Vestel): fichas oficiais jvctv.eu com sintonizador HD DVB-T2/C/S2 — sintonia por Cabo Digital.']));
+  [
+    M('JVC', 'LT-43VAQ3300', 43, 'Vários anos', 'Android TV', 'jvc-atv', UHD, '4K Android TV', 'Sim', 'Sim', FONTE + ' (jvctv.eu): DVB-T2/C/S2.'),
+    M('JVC', 'LT-43VAQ8200', 43, 'Vários anos', 'Android TV', 'jvc-atv', UHD, '4K Android TV (QLED)', 'Sim', 'Sim', FONTE + ' (jvctv.eu): DVB-T2/C/S2.'),
+    M('JVC', 'LT-43VA7300', 43, 'Vários anos', 'Android TV', 'jvc-atv', UHD, '4K Android TV', 'Sim', 'Sim', FONTE + ' (jvctv.eu): DVB-T2/C/S2.'),
+    M('JVC', 'LT-43VA8000', 43, 'Vários anos', 'Android TV', 'jvc-atv', UHD, '4K Android TV', 'Sim', 'Sim', FONTE + ' (jvctv.eu): DVB-T2/C/S2.'),
+    M('JVC', 'LT-50VA8000', 50, 'Vários anos', 'Android TV', 'jvc-atv', UHD, '4K Android TV', 'Sim', 'Sim', FONTE + ' (jvctv.eu): DVB-T2/C/S2.'),
+    M('JVC', 'LT-58VA8000', 58, 'Vários anos', 'Android TV', 'jvc-atv', UHD, '4K Android TV', 'Sim', 'Sim', FONTE + ' (jvctv.eu): DVB-T2/C/S2.'),
+    M('JVC', 'LT-58VA6100', 58, 'Vários anos', 'Android TV', 'jvc-atv', UHD, '4K Android TV', 'Sim', 'Sim', FONTE + ' (jvctv.eu): DVB-T2/C/S2.'),
+    M('JVC', 'LT-65VA6900', 65, 'Vários anos', 'Android TV', 'jvc-atv', UHD, '4K Android TV', 'Sim', 'Sim', FONTE + ' (jvctv.eu): DVB-T2/C/S2.'),
+    M('JVC', 'LT-32VAF3300', 32, 'Vários anos', 'Android TV', 'jvc-atv', FHD, 'Full HD Android TV', 'Sim', 'Sim', FONTE + ' (jvctv.eu): DVB-T2/C/S2.'),
+    M('JVC', 'LT-24VAH3300', 24, 'Vários anos', 'Android TV', 'jvc-atv', HD, 'HD Android TV', 'Sim', 'Sim', FONTE + ' (jvctv.eu): DVB-T2/C/S2.')
+  ].forEach(function (m) { MODELS_DB.push(m); });
+
+  /* ---------- Hitachi ---------- */
+  regBrand('hitachi', 'Hitachi');
+  regGen(mkWhiteGen('hitachi-atv', 'hitachi', '1. Android TV', '2021–2026', 'Android TV (Vestel)', 'atv', 'generic_atv', ST_PLAY, '43HAK5350, 50HAQ7351, 50HK5601', STEPS_GTV,
+    ['Hitachi europeia (Vestel): sintonizador DVB-T2/C/S2 nas fichas de retalhistas europeus — sintonia por Cabo Digital.']));
+  regGen(mkWhiteGen('hitachi-vestel', 'hitachi', '2. Não-Smart / Vestel Linux', '2021–2026', 'Linux Vestel (sem loja de apps)', 'nonsmart', 'nonsmart_ir', ST_VESTEL, '32HE2300, 24HE2101', STEPS_VESTEL,
+    ['Sem Android nem loja de apps: canais Digi por DVB-C ou Box HDMI.']));
+  [
+    M('Hitachi', '43HAK5350', 43, '2021', 'Android TV', 'hitachi-atv', UHD, '4K Android TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Hitachi', '55HAK5350', 55, '2021', 'Android TV', 'hitachi-atv', UHD, '4K Android TV', 'Sim', 'Sim', FONTE + ': DVB-T2/C/S2.'),
+    M('Hitachi', '50HAQ7351', 50, '2021', 'Android TV', 'hitachi-atv', UHD, '4K Android TV (QLED)', 'Sim', 'Sim', FONTE + ': DVB-T2/C/S2.'),
+    M('Hitachi', '43HAE4350', 43, 'Vários anos', 'Android TV', 'hitachi-atv', FHD, 'Full HD Android TV', 'Sim', 'Sim', FONTE + ': DVB-T2/C/S2.'),
+    M('Hitachi', 'HA32E2250', 32, 'Vários anos', 'Android TV', 'hitachi-atv', HD, 'HD Android TV', 'Sim', 'Sim', FONTE + ' (Saturn): DVB-T2/C/S2.'),
+    M('Hitachi', '50HK5601', 50, 'Vários anos', 'Android TV', 'hitachi-atv', UHD, '4K Android TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Hitachi', '32HE2300', 32, '2021', 'Linux Vestel (sem Smart)', 'hitachi-vestel', HD, 'HD não-Smart', 'Sim', 'Não', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Hitachi', '24HE2101', 24, 'Vários anos', 'Linux Vestel (sem Smart)', 'hitachi-vestel', HD, 'HD não-Smart', 'Sim', 'Não', FONTE + ' (ficha Vestel): DVB-T2/C/S2.')
+  ].forEach(function (m) { MODELS_DB.push(m); });
+
+  /* ---------- Blaupunkt ---------- */
+  regBrand('blaupunkt', 'Blaupunkt');
+  regGen(mkWhiteGen('blaupunkt-atv', 'blaupunkt', '1. Android TV (séries BA/BS)', '2020–2026', 'Android TV', 'atv', 'generic_atv', ST_PLAY, 'BA32H4382QEB, BA43F4382QEB, BS43U3012OEB', STEPS_GTV,
+    ['Fichas oficiais europeias (datasheets da marca): sintonizador DVB-T/T2/C/S/S2.']));
+  regGen(mkWhiteGen('blaupunkt-gtv', 'blaupunkt', '2. Google TV (UBG/UGC/QBG)', '2023–2026', 'Google TV', 'gtv', 'generic_atv', ST_PLAY, '43UBG6010S, 50UGC5501S, 85QBG8000S', STEPS_GTV,
+    ['Gama Google TV europeia (Alza): sintonizador DVB-T2/C/S2.']));
+  [
+    M('Blaupunkt', 'BA24H4382QKB', 24, 'Vários anos', 'Android TV 11', 'blaupunkt-atv', HD, 'HD Android TV', 'Sim', 'Sim', FONTE + ': DVB-T/T2/C/S/S2.'),
+    M('Blaupunkt', 'BA32H4382QEB', 32, 'Vários anos', 'Android TV', 'blaupunkt-atv', HD, 'HD Android TV', 'Sim', 'Sim', FONTE + ': DVB-T/T2/C/S/S2.'),
+    M('Blaupunkt', 'BA43F4382QEB', 43, 'Vários anos', 'Android TV 11', 'blaupunkt-atv', FHD, 'Full HD Android TV', 'Sim', 'Sim', FONTE + ': DVB-T/T2/C/S/S2.'),
+    M('Blaupunkt', 'BS43U3012OEB', 43, 'Vários anos', 'Android TV 9', 'blaupunkt-atv', UHD, '4K Android TV', 'Sim', 'Sim', FONTE + ': DVB-T/T2/C/S/S2.'),
+    M('Blaupunkt', '43UBG6010S', 43, '2023', 'Google TV', 'blaupunkt-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Blaupunkt', '50UGC5501S', 50, '2025', 'Google TV', 'blaupunkt-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Blaupunkt', '58UGC5500S', 58, '2025', 'Google TV', 'blaupunkt-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Blaupunkt', '86UGC5500S', 86, '2025', 'Google TV', 'blaupunkt-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Blaupunkt', '85QBG8000S', 85, 'Vários anos', 'Google TV', 'blaupunkt-gtv', UHD, '4K QLED Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.')
+  ].forEach(function (m) { MODELS_DB.push(m); });
+
+  /* ---------- Cecotec ---------- */
+  regBrand('cecotec', 'Cecotec');
+  regGen(mkWhiteGen('cecotec-nonsmart', 'cecotec', '1. Não-Smart (Série 0)', 'Ano n/d (vários lotes)', 'OSD clássico não-Smart', 'nonsmart', 'nonsmart_ir', ST_NONSMART, '0032S', STEPS_NONSMART,
+    ['Série 0 (ref. 02613): ficha MediaMarkt ES com DVB-T/T2/C/S/S2 — sintonia por Cabo Digital.']));
+  regGen(mkWhiteGen('cecotec-vidaa', 'cecotec', '2. VIDAA (Série A5)', 'Ano n/d (vários lotes)', 'VIDAA OS', 'vidaa', 'hisense_vidaa', ST_VIDAA_3P, 'ALH50024, ALH50032, ALF50040', STEPS_VIDAA,
+    ['VIDAA: sem app DIGI TV confirmada — canais Digi por DVB-C ou Box HDMI. Fichas MediaMarkt ES: DVB-T/T2/C/S/S2.']));
+  regGen(mkWhiteGen('cecotec-atv', 'cecotec', '3. Android TV (A2/A3/V2/V3+)', 'Ano n/d (vários lotes)', 'Android TV 11', 'atv', 'generic_atv', ST_PLAY, 'ALU30043, ALU20050, VQU20043S', STEPS_GTV,
+    ['Android TV certificado (Play Store). Atenção: em vários modelos o sintonizador de cabo não vem confirmado nas fichas — ver a nota de cada modelo.']));
+  [
+    M('Cecotec', '0032S', 32, 'Vários anos', 'OSD clássico não-Smart', 'cecotec-nonsmart', HD, 'HD não-Smart (TV Cecotec Série 0, ref. 02613)', 'Sim', 'Não', FONTE + ' (MediaMarkt ES): DVB-T/T2/C/S/S2.'),
+    M('Cecotec', 'ALH50024', 24, 'Vários anos', 'VIDAA OS', 'cecotec-vidaa', HD, 'HD VIDAA (TV Cecotec A5 Series)', 'Sim', 'Não', FONTE + ' (MediaMarkt ES): DVB-T/T2/C/S/S2.'),
+    M('Cecotec', 'ALH50032', 32, 'Vários anos', 'VIDAA OS', 'cecotec-vidaa', HD, 'HD VIDAA (TV Cecotec A5 Series)', 'Sim', 'Não', FONTE + ' (MediaMarkt ES): DVB-T/T2/C/S/S2.'),
+    M('Cecotec', 'ALF50040', 40, 'Vários anos', 'VIDAA OS', 'cecotec-vidaa', FHD, 'Full HD VIDAA (TV Cecotec A5 Series)', 'Sim', 'Não', FONTE + ' (MediaMarkt ES): DVB-T/T2/C/S/S2.'),
+    M('Cecotec', 'ALU30043', 43, 'Vários anos', 'Android TV 11', 'cecotec-atv', UHD, '4K Android TV (TV Cecotec A3 Series)', 'Sim', 'Sim', FONTE + ' (MediaMarkt ES): DVB-T/T2/C/S/S2.'),
+    M('Cecotec', 'ALU30075', 75, 'Vários anos', 'Android TV 11', 'cecotec-atv', UHD, '4K Android TV (TV Cecotec A3 Series)', 'Não', 'Sim', FONTE + ' (MediaMarkt ES); ' + SEMCABO),
+    M('Cecotec', 'VQU20043S', 43, 'Vários anos', 'Android TV 11', 'cecotec-atv', UHD, '4K QLED Android TV (TV Cecotec V2 Series, ref. 03623)', 'Não', 'Sim', FONTE + ' (PcComponentes); ' + SEMCABO),
+    M('Cecotec', 'ALU20050', 50, 'Vários anos', 'Android TV 11', 'cecotec-atv', UHD, '4K Android TV (TV Cecotec A2 Series, ref. 02614)', 'Não', 'Sim', FONTE + ' (cecotec.es); ' + SEMCABO),
+    M('Cecotec', 'VQU20075', 75, 'Vários anos', 'Android TV 11', 'cecotec-atv', UHD, '4K QLED Android TV (TV Cecotec V2 Series, ref. 02629)', 'Não', 'Sim', FONTE + ' (cecotec.es); ' + SEMCABO),
+    M('Cecotec', 'VQU30085+S', 85, 'Vários anos', 'Android TV 11', 'cecotec-atv', UHD, '4K QLED Android TV (TV Cecotec V3+ Series, ref. 03626)', 'Não', 'Sim', FONTE + ' (cecotec.es); ' + SEMCABO)
+  ].forEach(function (m) { MODELS_DB.push(m); });
+
+  /* ---------- CHiQ ---------- */
+  regBrand('chiq', 'CHiQ');
+  regGen(mkWhiteGen('chiq-gtv', 'chiq', '1. Google TV / Android TV', '2021–2026', 'Google TV / Android TV', 'gtv', 'generic_atv', ST_PLAY, 'U43QM9G, U55QM8V, L32G7L', STEPS_GTV,
+    ['CHiQ (Changhong Europa): fichas MediaMarkt BE/Alza com sintonizador DVB-T2/C/S2 — sintonia por Cabo Digital.']));
+  regGen(mkWhiteGen('chiq-linux', 'chiq', '2. Sistema próprio (Linux)', '2021–2026', 'Sistema próprio Changhong (Linux)', 'aosp', 'generic_atv', ST_AOSP, 'U55H7LX', STEPS_AOSP,
+    ['Sistema próprio sem Play Store: sem app DIGI TV — canais Digi por DVB-C ou Box HDMI. Ecrãs genéricos.']));
+  [
+    M('CHiQ', 'U43QM9G', 43, '2025', 'Google TV', 'chiq-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ' (MediaMarkt BE): DVB-T2/C/S2.'),
+    M('CHiQ', 'M65QN9G', 65, '2025', 'Google TV', 'chiq-gtv', UHD, '4K Mini-QLED Google TV', 'Sim', 'Sim', FONTE + ' (MediaMarkt BE): DVB-T2/C/S2.'),
+    M('CHiQ', 'U43QM8V', 43, '2023', 'Google TV', 'chiq-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('CHiQ', 'U50QM8V', 50, '2024', 'Google TV', 'chiq-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('CHiQ', 'U55QM8V', 55, '2024', 'Google TV', 'chiq-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('CHiQ', 'U55H7C', 55, '2022', 'Android TV', 'chiq-gtv', UHD, '4K Android TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('CHiQ', 'L32G7L', 32, '2022', 'Android TV', 'chiq-gtv', HD, 'HD Android TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('CHiQ', 'U55H7LX', 55, '2021', 'Sistema próprio (Linux)', 'chiq-linux', UHD, '4K sistema próprio', 'Sim', 'Não', FONTE + ' (Alza): DVB-T2/C/S2; sem Play Store.')
+  ].forEach(function (m) { MODELS_DB.push(m); });
+
+  /* ---------- Tesla (Comtrade) ---------- */
+  regBrand('tesla', 'Tesla');
+  regGen(mkWhiteGen('tesla-gtv', 'tesla', '1. Google TV', 'Ano n/d (vários lotes)', 'Google TV', 'gtv', 'generic_atv', ST_PLAY, 'Q55E655GUS, 55E655BUS, 43E655BFS', STEPS_GTV,
+    ['Tesla = marca da Comtrade (Sérvia), NÃO a dos carros. Fichas oficiais tesla.info: sintonizador DVB-T/T2/C/S/S2.']));
+  regGen(mkWhiteGen('tesla-webos', 'tesla', '2. webOS', 'Ano n/d (vários lotes)', 'webOS (licenciado)', 'webos23', 'lg_mr23', ST_WEBOS_3P, '55E645BUW, 32E645BHW', STEPS_GTV,
+    ['webOS licenciado: loja de apps própria; app DIGI TV não confirmada — canais Digi por DVB-C ou Box HDMI. Ecrãs genéricos tipo webOS Hub.']));
+  regGen(mkWhiteGen('tesla-vidaa', 'tesla', '3. VIDAA', 'Ano n/d (vários lotes)', 'VIDAA OS', 'vidaa', 'hisense_vidaa', ST_VIDAA_3P, '43M335BFS', STEPS_VIDAA,
+    ['VIDAA: sem app DIGI TV confirmada — canais Digi por DVB-C ou Box HDMI.']));
+  [
+    M('Tesla', 'Q85E969GUS', 85, 'Vários anos', 'Google TV', 'tesla-gtv', UHD, '4K QLED Google TV', 'Sim', 'Sim', FONTE + ' (tesla.info): DVB-T/T2/C/S/S2.'),
+    M('Tesla', 'O55S949GUS', 55, 'Vários anos', 'Google TV', 'tesla-gtv', UHD, '4K OLED Google TV', 'Sim', 'Sim', FONTE + ' (tesla.info): DVB-T/T2/C/S/S2.'),
+    M('Tesla', 'Q55E655GUS', 55, 'Vários anos', 'Google TV', 'tesla-gtv', UHD, '4K QLED Google TV', 'Sim', 'Sim', FONTE + ' (tesla.info): DVB-T/T2/C/S/S2.'),
+    M('Tesla', '55E655BUS', 55, 'Vários anos', 'Google TV', 'tesla-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ' (tesla.info): DVB-T/T2/C/S/S2.'),
+    M('Tesla', '50E655BUS', 50, 'Vários anos', 'Google TV', 'tesla-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ' (tesla.info): DVB-T/T2/C/S/S2.'),
+    M('Tesla', '43E655BFS', 43, 'Vários anos', 'Google TV', 'tesla-gtv', FHD, 'Full HD Google TV', 'Sim', 'Sim', FONTE + ' (tesla.info): DVB-T/T2/C/S/S2.'),
+    M('Tesla', '55E645BUW', 55, 'Vários anos', 'webOS', 'tesla-webos', UHD, '4K webOS', 'Sim', 'Não', FONTE + ' (tesla.info): DVB-T/T2/C/S/S2.'),
+    M('Tesla', '32E645BHW', 32, 'Vários anos', 'webOS', 'tesla-webos', HD, 'HD webOS', 'Sim', 'Não', FONTE + ' (tesla.info): DVB-T/T2/C/S/S2.'),
+    M('Tesla', '43M335BFS', 43, 'Vários anos', 'VIDAA OS', 'tesla-vidaa', FHD, 'Full HD VIDAA', 'Sim', 'Não', FONTE + ' (retalhista HU): DVB-T/T2/C/S/S2.')
+  ].forEach(function (m) { MODELS_DB.push(m); });
+
+  /* ---------- Strong ---------- */
+  regBrand('strong', 'Strong');
+  regGen(mkWhiteGen('strong-gtv', 'strong', '1. Google TV', '2024–2026', 'Google TV', 'gtv', 'generic_atv', ST_PLAY, 'SRT32HG6733C, SRT50UG7773C, SRT65UG8773C', STEPS_GTV,
+    ['Strong (strong-eu.com/Alza): sintonizador triplo DVB-T2/C/S2 — sintonia por Cabo Digital.']));
+  regGen(mkWhiteGen('strong-atv', 'strong', '2. Android TV (série 5553)', 'Ano n/d (vários lotes)', 'Android TV', 'atv', 'generic_atv', ST_PLAY, 'SRT32HD5553, SRT40FD5553', STEPS_GTV,
+    ['Série 5553 Android TV: sintonizador DVB-T2/C/S2 (Alza).']));
+  regGen(mkWhiteGen('strong-nonsmart', 'strong', '3. Não-Smart', 'Ano n/d (vários lotes)', 'OSD clássico não-Smart', 'nonsmart', 'nonsmart_ir', ST_NONSMART, 'SRT32HF2003C', STEPS_NONSMART,
+    ['Não-Smart com sintonizador DVB-T2/C/S2: canais Digi por Cabo Digital ou Box HDMI.']));
+  [
+    M('Strong', 'SRT24HG4723C', 24, 'Vários anos', 'Google TV', 'strong-gtv', HD, 'HD Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Strong', 'SRT32HG4723C', 32, 'Vários anos', 'Google TV', 'strong-gtv', HD, 'HD Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Strong', 'SRT32HG6733C', 32, '2024', 'Google TV', 'strong-gtv', HD, 'HD Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Strong', 'SRT40FG6733C', 40, 'Vários anos', 'Google TV', 'strong-gtv', FHD, 'Full HD Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Strong', 'SRT43UH7773', 43, 'Vários anos', 'Google TV', 'strong-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Strong', 'SRT50UG7773C', 50, '2025', 'Google TV', 'strong-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Strong', 'SRT55UG7773C', 55, '2025', 'Google TV', 'strong-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Strong', 'SRT50UG8773C', 50, '2025', 'Google TV', 'strong-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ' (fonte oficial Strong): DVB-T2/C/S2.'),
+    M('Strong', 'SRT55UG8773C', 55, '2025', 'Google TV', 'strong-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Strong', 'SRT65UG8773C', 65, '2025', 'Google TV', 'strong-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Strong', 'SRT32HD5553', 32, 'Vários anos', 'Android TV', 'strong-atv', HD, 'HD Android TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Strong', 'SRT40FD5553', 40, 'Vários anos', 'Android TV', 'strong-atv', FHD, 'Full HD Android TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Strong', 'SRT32HF2003C', 32, 'Vários anos', 'OSD clássico não-Smart', 'strong-nonsmart', HD, 'HD não-Smart', 'Sim', 'Não', FONTE + ': DVB-T2/C/S2.')
+  ].forEach(function (m) { MODELS_DB.push(m); });
+})();
+
+/* ============================================================================
+   CLASSIFICAÇÃO POR TECNOLOGIA E SO — simulador de TV
+   Colar imediatamente DEPOIS de:
+     const MODELS_DB = MODELS_RAW.concat(MODELS_EXTRA).map(...)
+   Corre no carregamento da página. Não renderiza nada (só dados).
+   Para cada modelo de MODELS_DB, anexa:
+     tecnologia_grupo, os_grupo, tecnologia_original, os_original,
+     fonte_decisao, conflito, motivo_por_classificar
+   Campos extra de rastreio: tecnologia_painel, fonte_tecnologia, fonte_os,
+   motivo_conflito.
+   Expõe: window.CLASSIFICACAO_TV = { versao, totalModelos, totalTV,
+     totalBoxExcluidos, contagensTecnologia, contagensSO, revisaoManual }.
+   Regras aplicadas: Smart=Sim -> "Smart TV" (a tecnologia do painel fica
+   só em tecnologia_painel); Smart=Não -> tecnologia pelos campos.
+   Prioridade da tecnologia: nota -> descrição (cmd) -> nome da geração.
+   Prioridade do SO: nota -> descrição (cmd) -> nome da geração ->
+   SO da geração -> rótulo menu/OSD (m.os). "Em vez de X": vence o SO
+   realmente usado. OLED, QLED, Mini LED e QD-OLED contam como LED.
+   Marca, ano, código do modelo e DVB-C NUNCA classificam (só ordenam
+   a lista de revisão). Comparação por termo inteiro, sem maiúsculas/
+   minúsculas nem acentos. Dois termos de tecnologia diferentes no campo
+   decisivo -> passa ao campo seguinte; sem resolução -> Por classificar.
+   Nomes de geração híbridos (ex.: "LCD / Plasma inicial") nunca
+   classificam por si sós (dois termos -> conflito nesse campo).
+   ========================================================================== */
+(function () {
+  'use strict';
+  if (typeof MODELS_DB === 'undefined' || typeof GENS === 'undefined') { return; }
+
+  var GRUPOS_TECNOLOGIA = ['CRT', 'Plasma', 'LCD', 'LED', 'Smart TV', 'Por classificar'];
+  var GRUPOS_SO = ['Tizen', 'Android TV / Google TV', 'WebOS', 'VIDAA', 'Fire TV',
+    'Orsay', 'Saphi', 'Roku TV', 'Outros', 'Por classificar', 'Não aplicável'];
+
+  /* ---------- normalização: termo inteiro, sem acentos nem maiúsculas ----- */
+  function normalizar(s) {
+    return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  }
+  function espacado(s) {
+    return normalizar(s).replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function escaparRegex(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  /* Termo exato como surge no texto (ex.: "OLED", "Mini LED", "webOS 3.5"). */
+  function extrairOriginal(texto, termoNorm, comVersao) {
+    var padrao = termoNorm.split(' ').map(escaparRegex).join('[\\s\\-]+');
+    var sufixo = comVersao
+      ? '(?:\\s*[A-Za-z]?\\d+(?:[.,]\\d+)?(?:\\s*[\\-–—]\\s*\\d+(?:[.,]\\d+)?)?)?' : '';
+    var m = String(texto || '').match(new RegExp('\\b' + padrao + '\\b' + sufixo, 'i'));
+    return m ? m[0].trim() : termoNorm;
+  }
+
+  /* ---------- tecnologia -------------------------------------------------- */
+  /* Decisão do proprietário: OLED, QLED, Mini LED e QD-OLED contam como LED. */
+  var TERMOS_TECNOLOGIA = [
+    { termo: 'mini led', grupo: 'LED' },
+    { termo: 'qd oled', grupo: 'LED' },
+    { termo: 'crt', grupo: 'CRT' },
+    { termo: 'plasma', grupo: 'Plasma' },
+    { termo: 'lcd', grupo: 'LCD' },
+    { termo: 'led', grupo: 'LED' },
+    { termo: 'oled', grupo: 'LED' },
+    { termo: 'qled', grupo: 'LED' }
+  ];
+  function detetarTecnologia(texto) {
+    var esp = ' ' + espacado(texto) + ' ';
+    var porGrupo = {}, ordem = [];
+    TERMOS_TECNOLOGIA.forEach(function (t) {
+      if (esp.indexOf(' ' + t.termo + ' ') !== -1 && !porGrupo[t.grupo]) {
+        porGrupo[t.grupo] = extrairOriginal(texto, t.termo, false);
+        ordem.push(t.grupo);
+      }
+    });
+    return { grupos: ordem, porGrupo: porGrupo };
+  }
+
+  /* ---------- SO ---------------------------------------------------------- */
+  /* "Android" simples (AOSP / SMA / só versão, sem "TV") é um SO nomeado
+     fora da lista principal -> Outros; nunca "Android TV / Google TV". */
+  var PADROES_SO = [
+    { grupo: 'Tizen', termos: ['one ui tizen', 'tizen'] },
+    { grupo: 'Android TV / Google TV', termos: ['android tv', 'google tv'] },
+    { grupo: 'WebOS', termos: ['webos', 'web os'] },
+    { grupo: 'VIDAA', termos: ['vidaa'] },
+    { grupo: 'Fire TV', termos: ['fire tv', 'fire os'] },
+    { grupo: 'Orsay', termos: ['orsay'] },
+    { grupo: 'Saphi', termos: ['saphi'] },
+    { grupo: 'Roku TV', termos: ['roku tv', 'roku os', 'roku'] },
+    { grupo: 'Outros', termos: ['titan os', 'titan', 'my home screen', 'netcast',
+      'net tv', 'viera cast', 'viera connect', 'life screen',
+      'sony entertainment network', 'bravia internet video', 'toshiba places',
+      'cloud tv', 'tcl smart tv', 'tivo os', 'tivo', 'firefox os',
+      'vestel linux', 'bravia linux', 'smart portal'] }
+  ];
+  function detetarSO(texto, aplicarRejeicao) {
+    var esp = ' ' + espacado(texto) + ' ';
+    /* "pré-Tizen" / "pré-Android" / "pré-webOS" NÃO contam como o SO. */
+    PADROES_SO.forEach(function (p) {
+      p.termos.forEach(function (t) { esp = esp.split(' pre ' + t + ' ').join(' '); });
+    });
+    esp = esp.split(' pre android ').join(' ');
+    var rejeitados = {};
+    if (aplicarRejeicao !== false) {
+      /* "Em vez de X": o SO a seguir a "em vez de/do/da" é rejeitado no campo. */
+      var re = /em vez d[aeo]\s+([^.;\n]{0,30})/g, m;
+      while ((m = re.exec(espacado(texto))) !== null) {
+        detetarSO(m[1], false).grupos.forEach(function (g) { rejeitados[g] = true; });
+      }
+    }
+    var porGrupo = {}, ordem = [];
+    PADROES_SO.forEach(function (p) {
+      if (rejeitados[p.grupo]) { return; }
+      for (var i = 0; i < p.termos.length; i++) {
+        if (esp.indexOf(' ' + p.termos[i] + ' ') !== -1) {
+          if (!porGrupo[p.grupo]) {
+            porGrupo[p.grupo] = extrairOriginal(texto, p.termos[i], true);
+            ordem.push(p.grupo);
+          }
+          break;
+        }
+      }
+    });
+    if (!porGrupo['Android TV / Google TV'] && !rejeitados['Outros'] &&
+        esp.indexOf(' android ') !== -1 && !porGrupo['Outros']) {
+      porGrupo['Outros'] = extrairOriginal(texto, 'android', true);
+      ordem.push('Outros');
+    }
+    return { grupos: ordem, porGrupo: porGrupo };
+  }
+
+  /* Primeiro campo com um só grupo distinto decide; com dois ou mais grupos
+     distintos, o campo fica por resolver e passa-se ao seguinte. */
+  function resolverPorCampos(campos, detetar) {
+    var houveConflito = false;
+    for (var i = 0; i < campos.length; i++) {
+      if (!campos[i].texto) { continue; }
+      var det = detetar(campos[i].texto);
+      if (det.grupos.length === 1) {
+        return { grupo: det.grupos[0], original: det.porGrupo[det.grupos[0]] || '',
+          fonte: campos[i].fonte, houveConflito: houveConflito };
+      }
+      if (det.grupos.length > 1) { houveConflito = true; }
+    }
+    return { grupo: null, original: '', fonte: 'nenhuma', houveConflito: houveConflito };
+  }
+
+  /* ---------- Smart por modelo (equivalente a isModelNonSmart) ------------ */
+  /* Regex literal do ficheiro, aplicado a m.os; a plat é a da geração do
+     próprio modelo (GENS[m.genId].plat), não a da geração selecionada. */
+  var REGEX_NAO_SMART_OS = /sem smart|não-smart|analógico pal|osd clássico|osd viera|osd regza|osd intuiva|osd cineos|osd grundig|osd inicial|osd wega|osd bravia|osd philips|osd sony|loewe assist\+|beovision osd/i;
+  function ehSmart(m) {
+    var gen = GENS[m.genId] || null;
+    var plat = gen ? gen.plat : null;
+    if (plat === 'nonsmart' || plat === 'crt' || plat === 'earlyflat') { return false; }
+    if (REGEX_NAO_SMART_OS.test(m.os || '')) { return false; }
+    return true;
+  }
+
+  /* ---------- boxes: fora da vista, das contagens e da revisão ----------- */
+  var PREFIXOS_BOX = ['digi-', 'xbox-', 'appletv-', 'chromecast-'];
+  var GENIDS_BOX = { 'gtv-streamer': true, 'firetv-old': true, 'firetv-stick': true };
+  function ehBox(m) {
+    var gen = GENS[m.genId] || null;
+    if (gen && (gen.plat === 'digibox' || gen.plat === 'digicatv')) { return true; }
+    if (GENIDS_BOX[m.genId]) { return true; }
+    for (var i = 0; i < PREFIXOS_BOX.length; i++) {
+      if (String(m.genId || '').indexOf(PREFIXOS_BOX[i]) === 0) { return true; }
+    }
+    return false;
+  }
+
+  /* ---------- classificação de todos os modelos -------------------------- */
+  var contagensTecnologia = {}, contagensSO = {};
+  GRUPOS_TECNOLOGIA.forEach(function (g) { contagensTecnologia[g] = 0; });
+  GRUPOS_SO.forEach(function (g) { contagensSO[g] = 0; });
+  var revisaoManual = [], totalTV = 0, totalBox = 0;
+
+  MODELS_DB.forEach(function (m) {
+    var gen = GENS[m.genId] || {};
+    var box = ehBox(m);
+    if (box) { totalBox++; } else { totalTV++; }
+    var smart = ehSmart(m);
+    /* nota = m.notes | descrição = m.cmd | geração = GENS[genId].name/.os */
+    /* NOTA (correção 2026-12-20, aprovada pelo proprietário): o nome da
+       geração samsung-era1 ("Plasma / pré-Tizen") NÃO decide tecnologia —
+       a Era 1 mistura Plasma (PS), LCD (LE) e LED (UE/T/LT). Sem fonte na
+       nota/descrição, esses modelos ficam Por classificar. */
+    var camposTec = [
+      { texto: m.notes || '', fonte: 'nota' },
+      { texto: m.cmd || '', fonte: 'descricao' },
+      { texto: m.genId === 'samsung-era1' ? '' : (gen.name || ''), fonte: 'geracao' }
+    ];
+    var camposSO = [
+      { texto: m.notes || '', fonte: 'nota' },
+      { texto: m.cmd || '', fonte: 'descricao' },
+      { texto: gen.name || '', fonte: 'geracao' },
+      { texto: gen.os || '', fonte: 'geracao' },
+      { texto: m.os || '', fonte: 'menu_osd' }
+    ];
+    var painel = resolverPorCampos(camposTec, detetarTecnologia);
+    var so = resolverPorCampos(camposSO, function (t) { return detetarSO(t, true); });
+    /* SO referido em qualquer campo (para o conflito do não-Smart). */
+    var soEmQualquerCampo = null, fonteSOQualquer = 'nenhuma';
+    var soEmCampoProprio = null;
+    for (var i = 0; i < camposSO.length; i++) {
+      var d = detetarSO(camposSO[i].texto || '', false);
+      if (d.grupos.length > 0) {
+        if (!soEmQualquerCampo) {
+          soEmQualquerCampo = { grupo: d.grupos[0], original: d.porGrupo[d.grupos[0]] || '' };
+          fonteSOQualquer = camposSO[i].fonte;
+        }
+        if (!soEmCampoProprio && camposSO[i].fonte !== 'geracao') {
+          soEmCampoProprio = { grupo: d.grupos[0], original: d.porGrupo[d.grupos[0]] || '' };
+        }
+        if (soEmQualquerCampo && soEmCampoProprio) break;
+      }
+    }
+    var osReferido = so.grupo
+      ? { grupo: so.grupo, original: so.original }
+      : soEmQualquerCampo;
+    /* «Não-Smart» entre parênteses a falar de OUTRAS séries (ex.: Infiniton
+       INTV-43GS: «séries BA/CS/N são Não-Smart») não é o modelo a dizer-se
+       não-Smart — essas cláusulas são retiradas antes do teste. */
+    var textoNaoSmart = ((m.notes || '') + ' ' + (m.cmd || ''))
+      .replace(/\([^)]*s[ée]rie[^)]*\)/gi, '');
+    var refereNaoSmart = /sem[-\s]?smart|não[-\s]?smart|nao[-\s]?smart/i
+      .test(textoNaoSmart);
+    var conflito = false, motivoConflito = '', motivo = '';
+
+    if (smart) {
+      m.tecnologia_grupo = 'Smart TV';
+      m.tecnologia_original = painel.original || '';
+      m.fonte_decisao = 'smart_flag';
+      m.tecnologia_painel = painel.grupo || null;
+      m.fonte_tecnologia = painel.fonte;
+      m.os_grupo = so.grupo || 'Por classificar';
+      m.os_original = so.original || '';
+      m.fonte_os = so.fonte;
+      if (!so.grupo) {
+        motivo = so.houveConflito ? 'SO em conflito entre campos.'
+          : 'SO não identificado em nenhum campo.';
+      }
+      if (refereNaoSmart) {
+        conflito = true;
+        motivoConflito = 'Classificado como Smart, mas a nota/descrição refere «não-Smart».';
+      }
+    } else {
+      m.tecnologia_grupo = painel.grupo || 'Por classificar';
+      m.tecnologia_original = painel.original || '';
+      m.fonte_decisao = painel.fonte;
+      m.tecnologia_painel = painel.grupo || null;
+      m.fonte_tecnologia = painel.fonte;
+      m.os_grupo = 'Não aplicável';
+      m.os_original = osReferido ? osReferido.original : '';
+      m.fonte_os = so.grupo ? so.fonte : (soEmQualquerCampo ? fonteSOQualquer : 'nenhuma');
+      if (!painel.grupo) {
+        motivo = painel.houveConflito ? 'Tecnologia em conflito entre campos.'
+          : 'Tecnologia não referida em nenhum campo.';
+      }
+      if (soEmCampoProprio) {
+        /* Só é conflito se o SO for referido num campo do próprio modelo.
+           A menção vir só da geração (nome/SO partilhados da geração, ex.:
+           «Orsay») não marca conflito: o SO final do modelo está decidido. */
+        conflito = true;
+        motivoConflito = 'Modelo não-Smart refere um SO: ' +
+          soEmCampoProprio.original + '.';
+      }
+    }
+    m.conflito = conflito;
+    m.motivo_conflito = motivoConflito;
+    m.motivo_por_classificar = motivo;
+
+    if (!box) {
+      contagensTecnologia[m.tecnologia_grupo]++;
+      contagensSO[m.os_grupo]++;
+      if (m.tecnologia_grupo === 'Por classificar' ||
+          m.os_grupo === 'Por classificar' || conflito) {
+        revisaoManual.push({
+          brandName: m.brandName, code: m.code, year: m.year, genId: m.genId,
+          tecnologia_grupo: m.tecnologia_grupo, os_grupo: m.os_grupo,
+          tecnologia_original: m.tecnologia_original, os_original: m.os_original,
+          fonte_decisao: m.fonte_decisao, conflito: conflito,
+          motivo_por_classificar: motivo, motivo_conflito: motivoConflito
+        });
+      }
+    }
+  });
+
+  revisaoManual.sort(function (a, b) {
+    var c = String(a.brandName).localeCompare(String(b.brandName), 'pt-PT');
+    return c !== 0 ? c
+      : String(a.code).localeCompare(String(b.code), 'pt-PT', { numeric: true });
+  });
+
+  var CLASSIFICACAO_TV = {
+    versao: '1.0',
+    totalModelos: MODELS_DB.length,
+    totalTV: totalTV,
+    totalBoxExcluidos: totalBox,
+    revisaoManual: revisaoManual,
+    contagensTecnologia: contagensTecnologia,
+    contagensSO: contagensSO
+  };
+  if (typeof window !== 'undefined') { window.CLASSIFICACAO_TV = CLASSIFICACAO_TV; }
+})();
+
+// patch-classifica42.js — classificacao verificada dos 42 modelos "Por classificar"
+// Decisao de Shodan 2026-12-20, modelo a modelo, a partir dos dados do catalogo
+// (serie/ano/nota de cada modelo). A frota local (8B+4B) deu votos; a decisao
+// final e a fundamentacao estao em classificacao-42-verificada.md (hidden_files).
+// LCD = CCFL (series Samsung LE 2009-2010, Philips PFL5405, Toshiba REGZA RV);
+// LED = retroiluminacao LED sem Smart (toda a producao Vestel/marcas brancas
+// pos-2012, Samsung UE e Monitor-TV, Philips PHS e PFL4606, Toshiba EL/SL/VL, DLED).
+(function () {
+  var MAPA = {
+    // LCD (CCFL) — 15
+    'LE32B450C4W': 'LCD', 'LE19B450C4H': 'LCD', 'LE22B450C4H': 'LCD',
+    'LE32B530P7W': 'LCD', 'LE37B530P7W': 'LCD', 'LE40B530P7W': 'LCD',
+    'LE37B650T2W': 'LCD', 'LE46B650T2W': 'LCD', 'LE55B650T2W': 'LCD',
+    'LE19C450': 'LCD', 'LE22C350D1W': 'LCD', 'LE26C457C6HXXC': 'LCD',
+    '37PFL5405H/12': 'LCD', '37RV753G': 'LCD', '40RV733': 'LCD',
+    // LED (sem Smart) — 27
+    '32PHS5505/12': 'LED', '24PHS5537/12': 'LED', '47PFL4606H/12': 'LED',
+    '32W2863DG': 'LED', 'K10052H32H': 'LED', 'K4117H32H': 'LED',
+    '32S400': 'LED', 'ODL 32650H-TB': 'LED', 'ODL 32750H-TB': 'LED',
+    'LE2491T2': 'LED',
+    'NVR-7710-24RD2-N': 'LED', 'NVR-7711-24RD2-N': 'LED', 'NVR-7710-32RD2-N': 'LED',
+    'NVR-7805BC-32RD2SN': 'LED', 'NVR-7806BC-32RD2SN': 'LED', 'NVR-7802-50FHD-2W-N': 'LED',
+    'Selecline 32S221B': 'LED',
+    'T24B300EW': 'LED', 'LT24D390EW': 'LED', 'LT24E310EW': 'LED',
+    'UE28H4000AW': 'LED', 'UE28J4100AW': 'LED',
+    '26EL933': 'LED', '40SL733': 'LED', '40VL733': 'LED',
+    'LE5055': 'LED', 'Q40H241B': 'LED'
+  };
+  var n = 0;
+  MODELS_DB.forEach(function (m) {
+    var g = MAPA[m.code];
+    if (g && m.tecnologia_grupo === 'Por classificar') {
+      m.tecnologia_grupo = g;
+      m.tecnologia_fonte = 'verificado-2026-12-20';
+      n++;
+    }
+  });
+  window.__CLASSIFICA42__ = n;
+})();
+
 
 /* =================================================================
    Parser de Código de Modelo (precedência exata da pesquisa)
@@ -3030,7 +3671,7 @@ function parseModelCode(raw) {
   const clean = String(raw || '').trim();
   if (!clean) return { status:'empty' };
   const up = clean.toUpperCase().replace(/\s+/g, ' ');
-  const strippedBrand = up.replace(/^(SAMSUNG|LG|HISENSE|PHILIPS|SONY|TCL|XIAOMI|PANASONIC|TOSHIBA|QILIVE|KUNFT|MITSAI|OK\.?|SILVER|DENVER|ENGEL|NEVIR|TD\s*SYSTEMS|BOX\s*DIGI|DIGI|GRUNDIG|TELEFUNKEN|THOMSON|LOEWE|BANG\s*&?\s*OLUFSEN|B&O|SANYO|JVC|BLUESKY|CROWN|FIRSTLINE)\s+/, '');
+  const strippedBrand = up.replace(/^(SAMSUNG|LG|HISENSE|PHILIPS|SONY|TCL|XIAOMI|PANASONIC|TOSHIBA|QILIVE|KUNFT|MITSAI|OK\.?|SILVER|DENVER|ENGEL|NEVIR|TD\s*SYSTEMS|BOX\s*DIGI|DIGI|GRUNDIG|TELEFUNKEN|THOMSON|LOEWE|BANG\s*&?\s*OLUFSEN|B&O|SANYO|JVC|BLUESKY|CROWN|FIRSTLINE|TECNISON)\s+/, '');
   const norm = strippedBrand.replace(/[^A-Z0-9]/g, '');
   const normFull = up.replace(/[^A-Z0-9]/g, '');
 
@@ -10450,14 +11091,15 @@ function renderModelCard() {
   el.className = 'model-strip show';
   const chSpec = tvChassisSpec();
   el.innerHTML = `<span class="mcode">${esc(m.brandName)} ${esc(m.code)}</span>
-    <span class="badge info">Ano: ${esc(m.year)}</span>
+    <span class="badge info">Ano: ${esc(anoTexto(m))}</span>
     <span class="badge info">Sistema: ${esc(m.os)}</span>
     ${!isAnyBox() && m.res ? `<span class="badge info">Resolução máxima: ${esc(m.res)}</span>` : ''}
+    ${!isAnyBox() && tamanhoCmTexto(m) ? `<span class="badge info">Tamanho: ${tamanhoCmTexto(m)}</span>` : ''}
     ${badgeHTML('DVB-C', m.dvbc)}
     ${badgeHTML('App DIGI TV', m.digi)}
     <span class="badge info">Moldura: ${esc(chSpec.pill)} (${esc(chSpec.aspect)})</span>
     <span class="muted">Comando: <b>${esc(m.cmd)}</b></span>
-    <span style="flex-basis:100%;color:#cfd8e2">${esc(m.notes)}</span>
+    <span style="flex-basis:100%;color:#cfd8e2">${esc(notasComAntena(m))}</span>
     ${noDvbcHTML}
     <div class="model-store st-${sg.status}">
       <span class="badge ${stBadgeCls}">Loja / DIGI TV: ${esc(sg.badgeText)}</span>
@@ -10587,7 +11229,7 @@ function modelsForGen(genId = GEN_OBJ.id) {
 }
 
 function buildHeader() {
-  const mkBtn = b => `<button data-brand="${b.id}" class="${b.id === BRAND.id ? 'on' : ''} ${b.digi ? 'digi-b' : ''}">${esc(b.name)}<small>${esc(b.sub)}</small></button>`;
+  const mkBtn = b => `<button data-brand="${b.id}" class="${b.id === BRAND.id || (window.__marcaFluxoTec && (b.modelBrand || b.name) === window.__marcaFluxoTec) ? 'on' : ''} ${b.digi ? 'digi-b' : ''}">${esc(b.name)}<small>${esc(b.sub)}</small></button>`;
   $('#brandsMain').innerHTML = `<span class="glbl">Marcas:</span>` + BRANDS.filter(b => b.group === 'main').map(mkBtn).join('');
   $('#brandsWhite').innerHTML = `<span class="glbl">Marcas Brancas PT:</span>` + BRANDS.filter(b => b.group === 'white').map(mkBtn).join('');
   $('#brandsClassic').innerHTML = `<span class="glbl">Clássicas 2000+:</span>` + BRANDS.filter(b => b.group === 'classic').map(mkBtn).join('');
@@ -10979,7 +11621,9 @@ function goToSimulatorHome() {
   ACTIVE_MODEL = null;
   SCEN = 'normal';
   KEYLOG.length = 0;
-  selectEra(1, '1a');
+  document.body.classList.add('aguarda-selecao');
+  if (typeof mudarMarcaTecnologia === 'function') mudarMarcaTecnologia();
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   try { window.scrollTo(0, 0); } catch (e) {}
 }
 
@@ -11170,7 +11814,560 @@ $('#suggTexto').addEventListener('input', () => {
 });
 
 const SELFTEST = /(^#|&)teste\b/.test(location.hash);
-(function init() {
+/* Vista por tecnologia — navegação primária.
+   Consome m.tecnologia_grupo (CRT|Plasma|LCD|LED|Smart TV|Por classificar)
+   e m.os_grupo (Tizen|Android TV / Google TV|WebOS|VIDAA|Fire TV|Orsay|Saphi|Roku TV|Outros|Por classificar),
+   criados pelo módulo de classificação separado. O adaptador abaixo só preenche
+   os campos em falta ou inválidos, a partir de m.os, m.cmd e m.notes; nunca
+   substitui uma classificação já fornecida por esse módulo. */
+const GRUPOS_TECNOLOGIA = [
+  { id: "CRT", titulo: "CRT", sub: "Televisores de tubo" },
+  { id: "Plasma", titulo: "Plasma", sub: "Televisores de plasma" },
+  { id: "LCD", titulo: "LCD", sub: "sem retroiluminação LED" },
+  { id: "LED", titulo: "LED", sub: "com retroiluminação LED" },
+  { id: "Smart TV", titulo: "LED-Smart TV", sub: "com sistema operativo e aplicações" }
+];
+const GRUPO_POR_CLASSIFICAR = { id: "Por classificar", titulo: "Por classificar", sub: "Tecnologia por identificar" };
+const GRUPOS_OS = ["Tizen", "Android TV / Google TV", "WebOS", "VIDAA", "Fire TV", "Orsay", "Saphi", "Roku TV", "Outros", "Por classificar"];
+const estadoTecnologia = { vista: "inicio", grupo: "", os: "", marca: "", geracao: "", pesquisa: "" };
+let cacheModelosTV = null;
+let listaBaseTecnologia = [];
+
+function normalizarTextoTecnologia(valor) {
+  return String(valor || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+}
+function escaparHtmlTecnologia(valor) {
+  return String(valor ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function eCaixaTecnologia(m) {
+  /* Boxes fora da vista de tecnologias (alinhado com o classificador):
+     DIGI (digi-*), Xbox, Apple TV, Chromecast e sticks/streamers. */
+  return /^digi-/i.test(m.genId || "") ||
+    /^(xbox-|appletv-|chromecast-)/i.test(m.genId || "") ||
+    ["gtv-streamer", "firetv-old", "firetv-stick"].indexOf(m.genId) !== -1 ||
+    normalizarTextoTecnologia(m.brandName) === "digibox";
+}
+function modelosTVTecnologia() {
+  if (!cacheModelosTV) cacheModelosTV = MODELS_DB.filter(function (m) { return !eCaixaTecnologia(m); });
+  return cacheModelosTV;
+}
+function painelDoModelo(m) {
+  const texto = normalizarTextoTecnologia([m.cmd, m.notes, m.os, m.code].join(" "));
+  if (texto.includes("plasma")) return "Plasma";
+  if (texto.includes("crt") || texto.includes("tubo") || texto.includes("4:3 classico")) return "CRT";
+  if (texto.includes("led")) return "LED";
+  if (texto.includes("lcd")) return "LCD";
+  return "Por classificar";
+}
+function eSmartTecnologia(m) {
+  /* Fonte única de verdade: o módulo de classificação. (A heurística antiga
+     marcava "Smart TV" em modelos não-Smart: o os_grupo "Não aplicável" e
+     rótulos como "Smart Hub" faziam disparar a etiqueta errada.) */
+  return m.tecnologia_grupo === "Smart TV";
+}
+function osDoModelo(m) {
+  if (m.os_grupo) return m.os_grupo;
+  if (!eSmartTecnologia(m)) return "Por classificar";
+  const os = normalizarTextoTecnologia(m.os || "");
+  if (os.includes("tizen")) return "Tizen";
+  if (os.includes("android") || os.includes("google tv")) return "Android TV / Google TV";
+  if (os.includes("webos")) return "WebOS";
+  if (os.includes("vidaa")) return "VIDAA";
+  if (os.includes("fire tv") || os.includes("fire os")) return "Fire TV";
+  if (os.includes("orsay")) return "Orsay";
+  if (os.includes("saphi")) return "Saphi";
+  if (os.includes("roku")) return "Roku TV";
+  if (!os || os.includes("analogico") || os.includes("osd classico")) return "Por classificar";
+  return "Outros";
+}
+function adaptarClassificacao(m) {
+  const validos = ["CRT", "Plasma", "LCD", "LED", "Smart TV", "Por classificar"];
+  if (!validos.includes(m.tecnologia_grupo)) {
+    m.tecnologia_grupo = eSmartTecnologia(m) ? "Smart TV" : painelDoModelo(m);
+  }
+  if (m.tecnologia_grupo === "Smart TV" && !GRUPOS_OS.includes(m.os_grupo)) {
+    m.os_grupo = osDoModelo(m);
+  }
+  return m;
+}
+function rotuloGeracao(m) {
+  const g = (typeof GENS !== "undefined" && GENS) ? GENS[m.genId] : null;
+  if (!g) return m.genId || "Geração por identificar";
+  return g.label || g.nome || g.name || g.titulo || g.title || m.genId;
+}
+function rotuloOSTecnologia(os) {
+  return os === "Por classificar" ? "SO por identificar" : os;
+}
+function subOSTecnologia(os) {
+  if (os === "Por classificar") return "LED-Smart TV sem sistema operativo documentado";
+  if (os === "Outros") return "Outros sistemas operativos";
+  return "";
+}
+function contagensTecnologia(marca) {
+  const c = { "CRT": 0, "Plasma": 0, "LCD": 0, "LED": 0, "Smart TV": 0, "Por classificar": 0 };
+  modelosTVTecnologia().forEach(function (m) { if (marca && m.brandName !== marca) return; adaptarClassificacao(m); c[m.tecnologia_grupo] = (c[m.tecnologia_grupo] || 0) + 1; });
+  return c;
+}
+function intervaloAnosTecnologia(lista) {
+  let min = null, max = null;
+  lista.forEach(function (m) {
+    const anos = String(m.year || "").match(/(?:19|20)\d{2}/g) || [];
+    anos.forEach(function (a) {
+      const y = parseInt(a, 10);
+      if (min === null || y < min) min = y;
+      if (max === null || y > max) max = y;
+    });
+  });
+  if (min === null) return "";
+  return min === max ? String(min) : (min + " – " + max);
+}
+function anosSpanTecnologia(lista) {
+  const txt = intervaloAnosTecnologia(lista);
+  return txt ? '<span class="tech-anos muted">' + txt + '</span>' : "";
+}
+function ordenarModelosTecnologia(lista) {
+  return lista.slice().sort(function (a, b) {
+    return String(a.brandName).localeCompare(String(b.brandName), "pt-PT", { numeric: true })
+      || String(a.code).localeCompare(String(b.code), "pt-PT", { numeric: true });
+  });
+}
+function mostrarVistaTecnologia(inicio, os, lista) {
+  /* Qualquer vista de navegação (cartões/lista) volta ao estado de espera:
+     esconde o simulador e a faixa de eras que um modelo aberto tenha deixado. */
+  document.body.classList.add("aguarda-selecao");
+  document.body.classList.remove("modelo-aberto");
+  const elInicio = document.getElementById("techInicio");
+  const elOS = document.getElementById("techOS");
+  const elLista = document.getElementById("techLista");
+  if (!elInicio || !elOS || !elLista) return;
+  elInicio.hidden = !inicio;
+  elOS.hidden = !os;
+  elLista.hidden = !lista;
+}
+/* Fluxo do proprietário (2026-12-20): 1.º marca, 2.º tecnologia, 3.º modelo. */
+let marcaFluxoTecnologia = "";
+function definirMarcaFluxo(nome) {
+  marcaFluxoTecnologia = nome || "";
+  window.__marcaFluxoTec = marcaFluxoTecnologia;
+}
+function travarVarianteNoModelo() {
+  /* Decisão do Carlos (2026-12-20): a variante segue SEMPRE o modelo
+     escolhido — o select fica bloqueado para não desencontrar o par
+     variante/modelo. A página já coloca a variante certa ao aplicar
+     um modelo; aqui só se impede a troca manual independente. */
+  const v = document.querySelector("#variant");
+  if (!v) return;
+  v.disabled = true;
+  v.title = "A variante segue o modelo escolhido";
+}
+travarVarianteNoModelo();
+document.addEventListener("DOMContentLoaded", travarVarianteNoModelo);
+(function observarVariante() {
+  const v = document.querySelector("#variant");
+  if (v && typeof MutationObserver === "function") {
+    new MutationObserver(travarVarianteNoModelo).observe(v, { childList: true });
+  }
+})();
+const TAMANHOS_POR_CODIGO = {
+  /* Tamanhos evidentes no código/nota que o sizeOf() não reconhece
+     (sweep 2026-12-20, incongruência n.º 2). Só estes seis. */
+  "115X955 Max": 115, "BeoVision 10-40": 40, "Xelos A32": 32,
+  "ODL 43950U-TFB": 43, "Infiniton INTV-43GS": 43, "JVC LT-43VA3200": 43,
+  /* Tecnison JF (2026-12-20): diagonais das fichas oficiais tecnison.pt */
+  "JF2070": 20, "JF22276": 22, "JF24100": 24, "JF24272": 24,
+  "JF320SW": 32, "JF32278": 32, "JF32320": 32, "JF39120": 39,
+  "JF43278": 43, "JF48120": 48, "JF49278": 49, "JF50120": 50
+};
+function tamanhoCmTexto(m) {
+  /* Tamanho do ecrã: polegadas, diagonal em cm e altura/largura do painel
+     em cm (↕ altura, ↔ largura), conforme o formato (16:9 ou 4:3).
+     Altura/largura calculadas da diagonal em cm JÁ arredondada, para o
+     badge bater certo com a diagonal que ele próprio mostra (sweep
+     2026-12-20, incongruência n.º 1). */
+  let pol = (typeof sizeOf === "function") ? sizeOf(m) : null;
+  if (!pol && m && TAMANHOS_POR_CODIGO[m.code]) pol = TAMANHOS_POR_CODIGO[m.code];
+  if (!pol) return "";
+  const diagCm = Math.round(pol * 2.54);
+  let asp = "16:9";
+  try { asp = tvChassisSpec().aspect || "16:9"; } catch (e) {}
+  const kw = asp === "4:3" ? 0.8 : 0.8716;
+  const kh = asp === "4:3" ? 0.6 : 0.4903;
+  return pol + "\" (" + diagCm + " cm) · ↕ " + Math.round(diagCm * kh) + " cm ↔ " + Math.round(diagCm * kw) + " cm";
+}
+function anoTexto(m) {
+  /* Anos não numéricos nos dados («Antigo», «Vários anos») leem-se
+     «não documentado» na ficha (sweep 2026-12-20, incongruência n.º 3). */
+  const y = String((m && m.year) || "").trim();
+  return /^\d{4}/.test(y) ? y : "não documentado";
+}
+function normalizarDadosTecnologia() {
+  /* Correcções de dados aprovadas pelo Carlos (2026-12-20, pós-sweep):
+     - as gerações DIGI Android (r1a/r2a) ganham a flag box, como as
+       restantes boxes (a coaxial catv fica de fora de propósito — ver
+       abaixo; incongruência n.º 5 resolvida onde era seguro);
+     - o campo «App DIGI TV» fica binário: os estados intermédios
+       («Por confirmar», «Incerto», «Não documentada») contam como Não,
+       a mesma regra do DVB-C — sem inventar nenhum Sim (n.º 7). */
+  try {
+    if (typeof GENS !== "undefined" && GENS) {
+      /* Só r1a/r2a: na digi-catv a flag NÃO pode existir — isAnyBox()
+         tem de ficar falso nela (a box coaxial trata-se via plat
+         'digicatv' em isBoxGen; a suite da página também o exige). */
+      ["digi-r1a", "digi-r2a"].forEach(function (id) {
+        if (GENS[id] && !GENS[id].box) GENS[id].box = true;
+      });
+    }
+    if (typeof MODELS_DB !== "undefined" && MODELS_DB) {
+      MODELS_DB.forEach(function (m) {
+        if (m.digi === "Por confirmar" || m.digi === "Incerto" || m.digi === "Não documentada") m.digi = "Não";
+      });
+    }
+  } catch (e) {}
+}
+normalizarDadosTecnologia();
+function notasComAntena(m) {
+  /* Pedido do proprietário: nas fichas, ao lado das fichas SCART/HDMI,
+     indicar também a ficha de antena (coaxial RF) — universal em TVs.
+     Só na apresentação; os dados não são alterados. Boxes excluídas. */
+  let n = String((m && m.notes) || "");
+  const gid = (m && m.genId) || "";
+  const eBox = /^digi-/.test(gid) || /^(xbox|appletv|chromecast|gtv-streamer|firetv)/.test(gid);
+  if (!eBox && /(HDMI|SCART)/i.test(n) && !/(antena|coaxial|\bRF\b)/i.test(n)) n += " + Antena (coaxial RF)";
+  return n;
+}
+function marcarMarcaSelecionada(brandId) {
+  document.querySelectorAll("#brandsMain [data-brand], #brandsWhite [data-brand], #brandsClassic [data-brand], #brandsBoxes [data-brand]").forEach(function (el) {
+    el.classList.toggle("on", el.getAttribute("data-brand") === brandId);
+  });
+}
+function mudarMarcaTecnologia() {
+  definirMarcaFluxo("");
+  marcarMarcaSelecionada("");
+  const vista = document.getElementById("techView");
+  if (vista) vista.style.display = "";
+  mostrarInicioTecnologia();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function mostrarInicioTecnologia() {
+  estadoTecnologia.vista = "inicio";
+  estadoTecnologia.grupo = ""; estadoTecnologia.os = "";
+  estadoTecnologia.marca = ""; estadoTecnologia.geracao = ""; estadoTecnologia.pesquisa = "";
+  mostrarVistaTecnologia(true, false, false);
+  const totalEl = document.getElementById("techTotal");
+  const inicioEl = document.getElementById("techInicio");
+  if (!marcaFluxoTecnologia) {
+    if (totalEl) totalEl.textContent = "Primeiro escolhe uma marca acima — depois a tecnologia (CRT, Plasma, LCD, LED ou LED-Smart TV).";
+    if (inicioEl) inicioEl.innerHTML = "";
+    return;
+  }
+  const contagens = contagensTecnologia(marcaFluxoTecnologia);
+  const total = modelosTVTecnologia().filter(function (m) { return m.brandName === marcaFluxoTecnologia; }).length;
+  if (totalEl) {
+    totalEl.textContent = marcaFluxoTecnologia + ": " + total + " televisores. Escolhe a tecnologia:";
+  }
+  const daMarcaTec = modelosTVTecnologia().filter(function (m) { adaptarClassificacao(m); return m.brandName === marcaFluxoTecnologia; });
+  const cartoes = GRUPOS_TECNOLOGIA.filter(function (g) { return contagens[g.id] > 0; }).map(function (g) {
+    return '<button type="button" class="tech-cartao" onclick="irParaGrupoTecnologia(\'' + g.id + '\')">'
+      + '<span class="tech-titulo">' + escaparHtmlTecnologia(g.titulo) + '</span>'
+      + '<span class="tech-sub muted">' + escaparHtmlTecnologia(g.sub) + '</span>'
+      + '<span class="tech-contagem">' + contagens[g.id] + ' modelos</span>'
+      + anosSpanTecnologia(daMarcaTec.filter(function (m) { return m.tecnologia_grupo === g.id; }))
+      + '</button>';
+  }).join("");
+  if (inicioEl) inicioEl.innerHTML = '<button type="button" class="tech-voltar" onclick="mudarMarcaTecnologia()">← Mudar de marca</button>'
+    + '<div class="tech-cartoes">' + cartoes + '</div>'
+    + (contagens["Por classificar"] > 0 ? '<div class="tech-por-classificar"><button type="button" class="tech-cartao neutro" onclick="irParaGrupoTecnologia(\'Por classificar\')">'
+    + '<span class="tech-titulo">' + escaparHtmlTecnologia(GRUPO_POR_CLASSIFICAR.titulo) + '</span>'
+    + '<span class="tech-sub muted">' + escaparHtmlTecnologia(GRUPO_POR_CLASSIFICAR.sub) + '</span>'
+    + '<span class="tech-contagem">' + contagens["Por classificar"] + ' modelos</span>'
+    + anosSpanTecnologia(daMarcaTec.filter(function (m) { return m.tecnologia_grupo === "Por classificar"; }))
+    + '</button></div>' : '');
+}
+function irParaGrupoTecnologia(grupo) {
+  if (grupo === "Smart TV") { mostrarCartoesOSTecnologia(); return; }
+  mostrarListaTecnologia(grupo, "");
+}
+function mostrarCartoesOSTecnologia() {
+  estadoTecnologia.vista = "os";
+  estadoTecnologia.grupo = "Smart TV"; estadoTecnologia.os = "";
+  estadoTecnologia.marca = ""; estadoTecnologia.geracao = ""; estadoTecnologia.pesquisa = "";
+  mostrarVistaTecnologia(false, true, false);
+  const smart = modelosTVTecnologia().filter(function (m) { adaptarClassificacao(m); return m.tecnologia_grupo === "Smart TV" && (!marcaFluxoTecnologia || m.brandName === marcaFluxoTecnologia); });
+  const contagens = {};
+  GRUPOS_OS.forEach(function (os) { contagens[os] = 0; });
+  smart.forEach(function (m) { contagens[m.os_grupo] = (contagens[m.os_grupo] || 0) + 1; });
+  const cartoes = GRUPOS_OS.filter(function (os) { return contagens[os] > 0; }).map(function (os) {
+    const sub = subOSTecnologia(os);
+    return '<button type="button" class="tech-cartao" onclick="mostrarListaTecnologia(\'Smart TV\', \'' + escaparHtmlTecnologia(os) + '\')">'
+      + '<span class="tech-titulo">' + escaparHtmlTecnologia(rotuloOSTecnologia(os)) + '</span>'
+      + (sub ? '<span class="tech-sub muted">' + escaparHtmlTecnologia(sub) + '</span>' : "")
+      + '<span class="tech-contagem">' + contagens[os] + ' modelos</span>'
+      + anosSpanTecnologia(smart.filter(function (m) { return m.os_grupo === os; }))
+      + '</button>';
+  }).join("");
+  document.getElementById("techOS").innerHTML = '<button type="button" class="tech-voltar" onclick="mostrarInicioTecnologia()">← Voltar a Explorar por tecnologia</button>'
+    + '<h3>LED-Smart TV por sistema operativo</h3>'
+    + '<p class="muted">Total: ' + smart.length + ' modelos LED-Smart TV' + (marcaFluxoTecnologia ? ' da marca ' + escaparHtmlTecnologia(marcaFluxoTecnologia) : '') + '.</p>'
+    + '<div class="tech-cartoes">' + cartoes + '</div>';
+}
+function mostrarListaTecnologia(grupo, os) {
+  estadoTecnologia.vista = "lista";
+  estadoTecnologia.grupo = grupo; estadoTecnologia.os = os || "";
+  estadoTecnologia.marca = ""; estadoTecnologia.geracao = ""; estadoTecnologia.pesquisa = "";
+  listaBaseTecnologia = ordenarModelosTecnologia(modelosTVTecnologia().filter(function (m) {
+    adaptarClassificacao(m);
+    if (marcaFluxoTecnologia && m.brandName !== marcaFluxoTecnologia) return false;
+    if (m.tecnologia_grupo !== grupo) return false;
+    if (grupo === "Smart TV" && os) return m.os_grupo === os;
+    return true;
+  }));
+  mostrarVistaTecnologia(false, false, true);
+  const titulo = grupo === "Smart TV" && os ? rotuloOSTecnologia(os) : (grupo === "Smart TV" ? "LED-Smart TV" : grupo);
+  const voltar = grupo === "Smart TV" ? "mostrarCartoesOSTecnologia()" : "mostrarInicioTecnologia()";
+  const marcas = Array.from(new Set(listaBaseTecnologia.map(function (m) { return m.brandName; }))).sort(function (a, b) { return String(a).localeCompare(String(b), "pt-PT"); });
+  const opcoesMarca = marcas.map(function (marca) { return '<option value="' + escaparHtmlTecnologia(marca) + '">' + escaparHtmlTecnologia(marca) + '</option>'; }).join("");
+  document.getElementById("techLista").innerHTML = '<button type="button" class="tech-voltar" onclick="' + voltar + '">← Voltar</button>'
+    + '<h3>' + escaparHtmlTecnologia(titulo) + '</h3>'
+    + '<p class="muted" id="techContagemLista"></p>'
+    + '<div class="tech-filtros">'
+    + '<label>Pesquisar<input type="search" id="techPesquisa" placeholder="Pesquisar por marca ou modelo…" value="" oninput="aoPesquisarTecnologia(this.value)"></label>'
+    + '<label>Marca<select id="techMarca" onchange="aoMudarMarcaTecnologia(this.value)"><option value="">Todas as marcas</option>' + opcoesMarca + '</select></label>'
+    + '<label>Geração<select id="techGeracao" disabled onchange="aoMudarGeracaoTecnologia(this.value)"><option value="">Escolha primeiro uma marca</option></select></label>'
+    + '</div>'
+    + '<div class="tech-etiquetas" id="techEtiquetas"></div>'
+    + '<ul class="tech-lista" id="techResultados"></ul>';
+  aplicarFiltrosTecnologia();
+}
+function atualizarGeracoesTecnologia() {
+  const sel = document.getElementById("techGeracao");
+  if (!sel) return;
+  const marca = estadoTecnologia.marca;
+  sel.disabled = !marca;
+  if (!marca) {
+    sel.innerHTML = '<option value="">Escolha primeiro uma marca</option>';
+    return;
+  }
+  const mapa = new Map();
+  listaBaseTecnologia.filter(function (m) { return m.brandName === marca; }).forEach(function (m) { mapa.set(m.genId, rotuloGeracao(m)); });
+  const opcoes = Array.from(mapa.entries()).sort(function (a, b) { return String(a[1]).localeCompare(String(b[1]), "pt-PT"); })
+    .map(function (par) { return '<option value="' + escaparHtmlTecnologia(par[0]) + '"' + (estadoTecnologia.geracao === par[0] ? " selected" : "") + '>' + escaparHtmlTecnologia(par[1]) + '</option>'; }).join("");
+  sel.innerHTML = '<option value="">Todas as gerações</option>' + opcoes;
+}
+function aplicarFiltrosTecnologia() {
+  const pesquisa = normalizarTextoTecnologia(estadoTecnologia.pesquisa);
+  const filtrados = listaBaseTecnologia.filter(function (m) {
+    if (estadoTecnologia.marca && m.brandName !== estadoTecnologia.marca) return false;
+    if (estadoTecnologia.geracao && m.genId !== estadoTecnologia.geracao) return false;
+    if (pesquisa && !normalizarTextoTecnologia(m.brandName + " " + m.code + " " + rotuloGeracao(m)).includes(pesquisa)) return false;
+    return true;
+  });
+  const contagem = document.getElementById("techContagemLista");
+  if (contagem) contagem.textContent = "A mostrar " + filtrados.length + " de " + listaBaseTecnologia.length + " modelos.";
+  const etiquetas = document.getElementById("techEtiquetas");
+  if (etiquetas) {
+    let html = "";
+    if (estadoTecnologia.marca) html += '<button type="button" class="tech-etiqueta" onclick="limparMarcaTecnologia()">Marca: ' + escaparHtmlTecnologia(estadoTecnologia.marca) + ' ×</button>';
+    if (estadoTecnologia.geracao) html += '<button type="button" class="tech-etiqueta" onclick="limparGeracaoTecnologia()">Geração: ' + escaparHtmlTecnologia(rotuloGeracao({ genId: estadoTecnologia.geracao })) + ' ×</button>';
+    etiquetas.innerHTML = html;
+  }
+  const resultados = document.getElementById("techResultados");
+  if (!resultados) return;
+  if (!filtrados.length) {
+    resultados.innerHTML = '<li><p class="tech-vazio muted">Nenhum modelo corresponde aos filtros.</p>'
+      + '<button type="button" class="tech-voltar" onclick="limparFiltrosTecnologia()">Limpar filtros</button></li>';
+    return;
+  }
+  const eListaOS = estadoTecnologia.grupo === "Smart TV";
+  resultados.innerHTML = filtrados.map(function (m) {
+    const indice = MODELS_DB.indexOf(m);
+    const smart = eSmartTecnologia(m);
+    return '<li><button type="button" class="tech-linha" onclick="abrirModeloTecnologia(' + indice + ')">'
+      + '<span class="tech-linha-marca">' + escaparHtmlTecnologia(m.brandName) + '</span>'
+      + '<span class="tech-linha-modelo">' + escaparHtmlTecnologia(m.code) + '</span>'
+      + '<span class="muted">Geração: ' + escaparHtmlTecnologia(rotuloGeracao(m)) + '</span>'
+      + (eListaOS ? '<span class="muted">Painel: ' + escaparHtmlTecnologia(painelDoModelo(m)) + '</span>' : '')
+      + (smart ? '<span class="badge yes">LED-Smart TV</span>' : '')
+      + '</button></li>';
+  }).join("");
+}
+function aoPesquisarTecnologia(valor) { estadoTecnologia.pesquisa = valor; aplicarFiltrosTecnologia(); }
+function aoMudarMarcaTecnologia(valor) {
+  estadoTecnologia.marca = valor;
+  estadoTecnologia.geracao = "";
+  atualizarGeracoesTecnologia();
+  aplicarFiltrosTecnologia();
+}
+function aoMudarGeracaoTecnologia(valor) { estadoTecnologia.geracao = valor; aplicarFiltrosTecnologia(); }
+function limparMarcaTecnologia() {
+  estadoTecnologia.marca = ""; estadoTecnologia.geracao = "";
+  const selMarca = document.getElementById("techMarca"); if (selMarca) selMarca.value = "";
+  atualizarGeracoesTecnologia(); aplicarFiltrosTecnologia();
+}
+function limparGeracaoTecnologia() {
+  estadoTecnologia.geracao = "";
+  const sel = document.getElementById("techGeracao"); if (sel) sel.value = "";
+  aplicarFiltrosTecnologia();
+}
+function limparFiltrosTecnologia() {
+  estadoTecnologia.marca = ""; estadoTecnologia.geracao = "";
+  const selMarca = document.getElementById("techMarca"); if (selMarca) selMarca.value = "";
+  atualizarGeracoesTecnologia(); aplicarFiltrosTecnologia();
+}
+function idMarcaTecnologia(nome) {
+  return normalizarTextoTecnologia(nome).replace(/[^a-z0-9]+/g, "");
+}
+function varianteRealDoModelo(m) {
+  /* A variante que applyConcreteModel aplica ao abrir o modelo — a cadeia
+     de regras é a da própria página (extraída a 2026-12-20), para os
+     deep-links gerados trazerem a variante certa em vez da primeira da
+     geração (sweep 2026-12-20, incongruência n.º 4: 188 divergências). */
+  const g = (typeof GENS !== "undefined" && GENS) ? GENS[m.genId] : null;
+  if (!g || !g.variants || !g.variants.length) return "";
+  let vid = g.variants[0].id;
+  if (g.id === 'lg-webos-bar') {
+    if (m.digi === 'Não') vid = 'lg-wb-old';
+    else if (/IR/.test(m.cmd) && !/Magic/.test(m.cmd)) vid = 'lg-wb-ir';
+    else vid = 'lg-wb-new';
+  } else if (g.id === 'lg-webos-6') {
+    if (/IR/.test(m.cmd) && !/Magic/.test(m.cmd)) vid = 'lg-w6-ir';
+  } else if (g.id === 'samsung-era1') {
+    vid = (Number(m.year) >= 2013 || /F|H/.test(m.code.slice(4, 6))) ? '1b' : '1a';
+  } else if (g.id === 'samsung-era2') {
+    vid = (m.year === '2015' || /J/.test(m.code.slice(4, 5))) ? '2a' : /Smart Control/.test(m.cmd) ? (m.year === '2016' ? '2d' : '2c') : '2b';
+  } else if (g.id === 'samsung-era3') {
+    vid = /IR clássico/.test(m.cmd) ? '3b' : '3a';
+  } else if (g.id === 'samsung-era4') {
+    vid = m.year === '2021' ? '4a' : m.year === '2022' ? '4b' : '4c';
+  } else if (g.id === 'samsung-era5') {
+    vid = Number(m.year) >= 2025 ? '5b' : '5a';
+  } else if (g.id === 'lg-webos-23') {
+    if (/MR25/.test(m.cmd)) vid = 'lg-w25-ai';
+    else if (/IR/.test(m.cmd) && !/Magic/.test(m.cmd)) vid = 'lg-w23-ir';
+  } else if (g.id === 'philips-android') {
+    vid = /Android TV/.test(m.os) ? 'phi-atv' : 'phi-gtv';
+  } else if (g.id === 'sony-googletv') {
+    vid = m.year === '2021' ? 'son-gj' : 'son-gt';
+  } else if (g.id === 'xiaomi-android') {
+    vid = /0–9|XMRM-19/.test(m.cmd + ' ' + m.notes) ? 'xia-at2' : 'xia-at1';
+  } else if (g.id === 'samsung-crt') {
+    vid = /16:9|WS-?32/.test(m.code + ' ' + m.os) ? 'sam-crt169' : 'sam-crt43';
+  } else if (g.id === 'samsung-lcd2005') {
+    vid = /^PS-?\d{2}[DSPV][56]/i.test(m.code) ? 'sam-pla05' : /^PS|Plasma/i.test(m.code + ' ' + m.cmd) ? 'sam-pla07' : /^LE\d{2}R5\d/i.test(m.code) ? 'sam-lcd05' : 'sam-lcd06';
+  } else if (g.id === 'lg-lcd2005') {
+    vid = /42P[CQ]|Plasma/i.test(m.code + ' ' + m.cmd) ? 'lg-pla07' : 'lg-lcd08';
+  } else if (g.id === 'sony-crt') {
+    vid = /16:9|FX66|FX68/.test(m.code + ' ' + m.os) ? 'son-crt169' : 'son-crt43';
+  } else if (g.id === 'philips-crt') {
+    vid = /16:9|PW/.test(m.code + ' ' + m.os) ? 'phi-crt169' : 'phi-crt43';
+  } else if (g.id === 'loewe-crt') {
+    vid = /ACONDA|XELOS|16:9/.test(m.code + ' ' + m.os) ? 'loewe-crt169' : 'loewe-crt43';
+  } else if (g.id === 'bo-crt') {
+    vid = /MX/.test(m.code) ? 'bo-mx4200' : 'bo-avant';
+  }
+  return vid;
+}
+function variantePorOmissaoTecnologia(m) {
+  return varianteRealDoModelo(m);
+}
+function abrirModeloPorHashTecnologia(m) {
+  const params = new URLSearchParams();
+  params.set("marca", idMarcaTecnologia(m.brandName));
+  params.set("gen", m.genId);
+  const v = variantePorOmissaoTecnologia(m);
+  if (v) params.set("v", v);
+  params.set("model", m.code);
+  location.hash = params.toString();
+}
+function ativarVistaModelo() {
+  /* Modelo aberto = vista do simulador apenas: esconde a lista por
+     tecnologia e a faixa de gerações (a "fila dupla" que o Carlos
+     assinalou a 2026-12-20). A classe sai em mostrarVistaTecnologia,
+     por onde passam todas as vistas de navegação e o Início. */
+  document.body.classList.add("modelo-aberto");
+}
+if (typeof applyConcreteModel === "function") {
+  const _applyConcreteOriginal = applyConcreteModel;
+  applyConcreteModel = function (m) {
+    const r = _applyConcreteOriginal(m);
+    ativarVistaModelo();
+    return r;
+  };
+}
+function abrirModeloTecnologia(indice) {
+  const m = MODELS_DB[indice];
+  if (!m) return;
+  /* Reutiliza o mecanismo existente: a variante é escolhida dentro da página
+     do modelo (select #variant), nunca como passo desta navegação. */
+  if (typeof applyConcreteModel === "function") {
+    try {
+      if (m.genId && typeof selectGen === "function") selectGen(m.genId);
+      applyConcreteModel(m);
+    } catch (e) { abrirModeloPorHashTecnologia(m); }
+  } else {
+    abrirModeloPorHashTecnologia(m);
+  }
+  const cartao = document.getElementById("modelCard");
+  if (cartao) cartao.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+/* Clicar numa marca de TV abre o passo da tecnologia dessa marca e volta ao
+   modo de navegação (simulador escondido até escolher um modelo).
+   As marcas de boxes (grupo "box") abrem o simulador diretamente e escondem
+   a vista de tecnologias, que é só para TVs — sem isto, os cartões da marca
+   anterior ficavam visíveis por baixo da box e o fluxo parecia preso. */
+const _selectBrandFluxo = selectBrand;
+selectBrand = function (brandId) {
+  const b = (typeof BRANDS !== "undefined" && BRANDS) ? BRANDS.find(function (x) { return x.id === brandId; }) : null;
+  const vista = document.getElementById("techView");
+  if (!b || b.group === "box") {
+    definirMarcaFluxo("");
+    mostrarInicioTecnologia();
+    if (vista) vista.style.display = "none";
+    _selectBrandFluxo(brandId);
+    marcarMarcaSelecionada(brandId);
+    return;
+  }
+  if (vista) vista.style.display = "";
+  definirMarcaFluxo(b.modelBrand || b.name);
+  marcarMarcaSelecionada(brandId);
+  mostrarInicioTecnologia();
+  document.body.classList.add("aguarda-selecao");
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  if (vista) vista.scrollIntoView({ behavior: "smooth", block: "start" });
+};
+/* Sem seleção inicial, o buildHeader() da base nunca corre e as marcas não
+   eram desenhadas. Desenha só os botões de marca (sem eras/variantes);
+   quando um modelo é escolhido, o buildHeader() normal volta a correr. */
+function desenharMarcasInicio() {
+  const mk = function (b) {
+    return '<button data-brand="' + b.id + '">' + escaparHtmlTecnologia(b.name) + '<small>' + escaparHtmlTecnologia(b.sub || "") + '</small></button>';
+  };
+  const set = function (id, rotulo, grupo) {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = '<span class="glbl">' + rotulo + '</span>' + BRANDS.filter(function (b) { return b.group === grupo; }).map(mk).join("");
+  };
+  set("brandsMain", "Marcas:", "main");
+  set("brandsWhite", "Marcas Brancas PT:", "white");
+  set("brandsClassic", "Clássicas 2000+:", "classic");
+  set("brandsBoxes", "Boxes (HDMI):", "box");
+}
+function iniciarVistaTecnologia() {
+  if (!document.getElementById("techView")) return;
+  desenharMarcasInicio();
+  /* Decisão do proprietário (2026-12-20): marcas primeiro (navegação clássica
+     visível) e a vista por tecnologia logo a seguir — nada é escondido. */
+  mostrarInicioTecnologia();
+  /* Deep-link por hash já com modelo aplicado: entra direto na vista
+     do simulador, sem a fila dupla. */
+  try { if (typeof ACTIVE_MODEL !== "undefined" && ACTIVE_MODEL) ativarVistaModelo(); } catch (e) {}
+}
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", iniciarVistaTecnologia);
+} else {
+  iniciarVistaTecnologia();
+}
+
+  document.body.classList.add('aguarda-selecao');
+  (function init() {
   const p = new URLSearchParams(location.hash.slice(1));
   const cen = p.get('cen');
   if (cen && SCENARIOS.some(s => s.id === cen)) SCEN = cen;
@@ -11180,11 +12377,11 @@ const SELFTEST = /(^#|&)teste\b/.test(location.hash);
   if (p.get('model')) { const r = parseModelCode(p.get('model')); if (r.model) applyConcreteModel(r.model); else selectEra(1); }
   else if (p.get('gen') && GENS[p.get('gen')]) selectGen(p.get('gen'), p.get('v'));
   else if (p.get('marca')) { const g0 = defaultGenOf(p.get('marca')); selectGen(g0 ? g0.id : 'samsung-era1', p.get('v')); }
-  else selectEra(+p.get('era') || 1, p.get('v'));
+  else if (p.get('era')) selectEra(+p.get('era'), p.get('v'));
 })();
 
 const _render = render;
-render = function () { _render(); if (S) renderPanels(); };
+render = function () { _render(); if (S) { document.body.classList.remove('aguarda-selecao'); renderPanels(); } };
 window.SIM = {
   press, get S() { return S; }, selectEra, selectBrand, selectGen, applyConcreteModel, parseModelCode, findModels, resolveFind, scoreQuiz, openQuiz, closeQuiz, goToSimulatorHome, openSuggModal, closeSuggModal, FORMSUBMIT_ALIAS, FORMSUBMIT_URL, storePathForGen, storeGuideInfo, hasDVBC, effectiveDvbc, tvChassisSpec, modelsForGen, coverage, sizeOf,
   setScenario(s) { SCEN = s; restart(); }, text:() => $('#tv').innerText, render:() => render(),
@@ -11370,7 +12567,7 @@ async function runSelfTest() {
       ['Qilive Q32H251B', 'qilive-nonsmart', 'Não'],
       ['K32DLG12HS', 'td-aosp', 'Não'],
       ['PRIME32K21GLE', 'td-googletv', 'Sim'],
-      ['NVR-8840-40FHWBT', 'nevir-webos', 'Por confirmar'],
+      ['NVR-8840-40FHWBT', 'nevir-webos', 'Não'],
       ['DIGI R1A', 'digi-r1a', 'Nativa'],
       ['DIGI R2A', 'digi-r2a', 'Nativa'],
     ];
@@ -11386,7 +12583,7 @@ async function runSelfTest() {
 
   // 8) Seletor de modelos concretos: filtragem estrita por era/geração em todas as marcas + DVB-C binário (0 Incerto!)
   await guard('Filtragem por era e DVB-C binário na lista de modelos', async () => {
-    check(`Base de modelos concretos tem ${MODELS_DB.length} entradas (2000–2026)`, MODELS_DB.length === 1015, `total=${MODELS_DB.length}`);
+    check(`Base de modelos concretos tem ${MODELS_DB.length} entradas (2000–2026)`, MODELS_DB.length === 1107, `total=${MODELS_DB.length}`);
     const incertos = MODELS_DB.filter(m => m.dvbc !== 'Sim' && m.dvbc !== 'Não' && m.dvbc !== 'Não (IPTV)');
     check('ZERO modelos com DVB-C "Incerto" na base', incertos.length === 0, incertos.map(x => `${x.code}:${x.dvbc}`).join(','));
     let totalOpts = 0, okOpts = 0, crossLeak = 0, emptyGens = 0, badSample = '', hasIncertoOpt = false;
@@ -12975,7 +14172,7 @@ async function runSelfTest() {
     const pct = (100 * tvsWithRes.length / tvModels.length).toFixed(1);
 
     check(`Cobertura resolução máxima do painel: ${tvsWithRes.length}/${tvModels.length} TVs (${pct}%) com fonte verificada (${tvsWithoutRes.length} sem fonte)`,
-      tvModels.length === 975 && tvsWithRes.length === 939 && tvsWithoutRes.length === 36,
+      tvModels.length === 1067 && tvsWithRes.length === 1031 && tvsWithoutRes.length === 36,
       `com=${tvsWithRes.length} sem=${tvsWithoutRes.length} total=${tvModels.length}`);
     check('Formato de resolução válido em 100% das TVs com campo preenchido',
       badResFmt.length === 0, badResFmt.slice(0, 5).map(m => `${m.code}:${m.res}`).join(', '));
@@ -13488,7 +14685,7 @@ async function runSelfTest() {
     }
     const invalidDvbcAll = MODELS_DB.filter(m => m.dvbc !== 'Sim' && m.dvbc !== 'Não' && m.dvbc !== 'Não (IPTV)');
     check(`Base completa (${MODELS_DB.length} modelos): 0 DVB-C em branco/desconhecido/incerto`,
-      MODELS_DB.length === 1015 && invalidDvbcAll.length === 0,
+      MODELS_DB.length === 1107 && invalidDvbcAll.length === 0,
       `total=${MODELS_DB.length} invalid=${invalidDvbcAll.length}`);
   });
 
