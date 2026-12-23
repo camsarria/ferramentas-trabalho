@@ -4935,6 +4935,7 @@ let VAR = ERA.variants[0];
 let ACTIVE_MODEL = null;
 let SCEN = 'normal';
 const KEYLOG = [];
+const KEYLOG_N = [];
 
 const isSamsung = () => BRAND.id === 'samsung' && GEN_OBJ.plat === 'samsung';
 const isDigiBox = () => GEN_OBJ.plat === 'digibox';
@@ -11538,9 +11539,10 @@ function logKey(k) {
     if (k === 'digiguide') lbl = GEN_OBJ.id === 'digi-r1a' ? 'Amarelo (Guia TV)' : 'GUÍA (azul)';
     else if (k === 'return') lbl = GEN_OBJ.id === 'digi-r1a' ? '← Voltar' : '↩ Voltar';
   }
-  KEYLOG.push(lbl);
-  if (KEYLOG.length > 18) KEYLOG.shift();
-  $('#keylog').innerHTML = KEYLOG.map(x => `<span>${esc(x)}</span>`).join('');
+  if (KEYLOG.length && KEYLOG[KEYLOG.length - 1] === lbl) KEYLOG_N[KEYLOG_N.length - 1]++;
+  else { KEYLOG.push(lbl); KEYLOG_N.push(1); }
+  while (KEYLOG.length > 60) { KEYLOG.shift(); KEYLOG_N.shift(); }
+  $('#keylog').innerHTML = KEYLOG.map((x, i) => `<span>${esc(x)}${KEYLOG_N[i] > 1 ? ' ×' + KEYLOG_N[i] : ''}</span>`).join('');
   const b = document.querySelector(`#remote [data-k="${CSS.escape(k)}"]`);
   if (b) { b.classList.add('hl'); setTimeout(() => b.classList.remove('hl'), 180); }
 }
@@ -11981,6 +11983,7 @@ function goToSimulatorHome() {
   ACTIVE_MODEL = null;
   SCEN = 'normal';
   KEYLOG.length = 0;
+  KEYLOG_N.length = 0;
   document.body.classList.add('aguarda-selecao');
   if (typeof mudarMarcaTecnologia === 'function') mudarMarcaTecnologia();
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
