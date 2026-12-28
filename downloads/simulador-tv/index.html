@@ -1538,6 +1538,7 @@ html[data-tema="claro"] option:disabled{color:#44586c}
       <button class="btn" id="modelFindBtn" type="button">Encontrar modelo</button>
       <button class="btn sec" id="modelClearBtn" type="button" title="Limpar pesquisa">Limpar</button>
       <button class="btn quiz-btn" id="quizOpenBtn" type="button" title="Assistente por perguntas quando o cliente não sabe o código">🧭 Identificar TV (Quiz)</button>
+      <button class="btn quiz-btn" id="digiTvBtn" type="button" title="Simulador da box DIGI TV: entra direto na Box DIGI R2A; clicar outra vez alterna para a R1A">📺 Simulador DIGI TV</button>
       <button class="btn sec" id="temaBtn" type="button" title="Tema claro/escuro: automático pela hora (claro 07:00–19:00) ou manual">🌗 Tema: Automático</button>
     </div>
   </div>
@@ -11905,6 +11906,11 @@ $('#resetBtn').addEventListener('click', restart);
 $('#modelFindBtn').addEventListener('click', runFindModel);
 $('#modelClearBtn').addEventListener('click', () => { $('#modelSearch').value = ''; closeFindDropdown(); $('#parserMsg').className = 'parser-msg'; $('#parserMsg').innerHTML = ''; ACTIVE_MODEL = null; buildHeader(); renderPanels(); });
 $('#quizOpenBtn').addEventListener('click', openQuiz);
+$('#digiTvBtn').addEventListener('click', () => {
+  selectGen(GEN_OBJ && GEN_OBJ.id === 'digi-r2a' ? 'digi-r1a' : 'digi-r2a');
+  const tb = $('#tvbox'); if (tb) tb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const tv = $('#tv'); if (tv) tv.focus();
+});
 $('#modelSearch').addEventListener('input', e => renderFindDropdown(e.target.value));
 $('#modelSearch').addEventListener('focus', e => { if (e.target.value.trim().length >= 2) renderFindDropdown(e.target.value); });
 $('#modelSearch').addEventListener('keydown', e => {
