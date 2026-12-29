@@ -70,7 +70,6 @@
         margin: 0 auto;
         padding: 14px 16px 40px;
       }
-
       /* ---------- Two panels side by side on wide screens ---------- */
       .cols { display: block; }
       @media (min-width: 900px) {
@@ -168,6 +167,7 @@
         color: var(--ink-soft);
         text-transform: capitalize;
       }
+
       /* ---------- Language picker (pills) ---------- */
       .langbar {
         display: flex;
@@ -215,7 +215,6 @@
         outline: 3px solid var(--cyan);
         outline-offset: 2px;
       }
-
       /* ---------- Panels ---------- */
       .panel {
         background: var(--panel);
@@ -304,6 +303,7 @@
         border-radius: 999px;
       }
       .clear-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
       .arrow {
         display: flex;
         align-items: center;
@@ -335,7 +335,6 @@
       }
       .status.busy { color: var(--cyan); }
       .status.error { color: var(--err); }
-
       .actions {
         display: flex;
         flex-wrap: wrap;
@@ -428,7 +427,6 @@
           </button>
         </div>
       </section>
-
       <!-- Step 2: reply in Portuguese -> client language -->
       <section class="panel panel-main" aria-labelledby="h-out">
         <div class="panel-head">
@@ -459,6 +457,7 @@
 
       <footer>Tradução automática — revê nomes, números e datas antes de enviares a resposta ao cliente.</footer>
     </main>
+
     <script>
       (function () {
         "use strict";
@@ -496,9 +495,9 @@
         };
         var clientLang = "es";
         var API = "https://translate.googleapis.com/translate_a/single";
+        var MM_API = "https://api.mymemory.translated.net/get";
 
         function $(id) { return document.getElementById(id); }
-
         /* Split long text into chunks the API accepts, at sentence/line breaks. */
         function chunkText(text, max) {
           var chunks = [], rest = text;
@@ -518,12 +517,29 @@
           if (rest) chunks.push(rest);
           return chunks.filter(function (c) { return c.length > 0; });
         }
+        /* Corre uma função de bloco sobre o texto inteiro e junta as partes. */
+        function runChunks(text, max, chunkFn, signal) {
+          var chunks = chunkText(text, max);
+          var detected = null;
+          var jobs = chunks.map(function (c) {
+            return chunkFn(c, signal).then(function (r) {
+              if (!detected && r.detected) detected = r.detected;
+              return r.text;
+            });
+          });
+          return Promise.all(jobs).then(function (parts) {
+            var joined = parts.join(" ");
+            if (!joined.trim()) throw new Error("empty result");
+            return { text: joined, detected: detected };
+          });
+        }
 
-        function translateChunk(text, sl, tl, signal) {
+        /* ---- Motor 1: Google (endpoint web gratuito, client=gtx) ---- */
+        function translateChunkGoogle(text, sl, tl, signal) {
           var url = API + "?client=gtx&sl=" + encodeURIComponent(sl) +
                     "&tl=" + encodeURIComponent(tl) + "&dt=t&q=" + encodeURIComponent(text);
           return fetch(url, { signal: signal }).then(function (r) {
-            if (!r.ok) throw new Error("http " + r.status);
+            if (!r.ok) throw new Error("google http " + r.status);
             return r.json();
           }).then(function (data) {
             var out = "";
@@ -532,22 +548,207 @@
                 if (data[0][i] && data[0][i][0]) out += data[0][i][0];
               }
             }
+            if (!out) throw new Error("google empty");
             return { text: out, detected: data && data[2] ? data[2] : null };
           });
         }
 
-        function translate(text, sl, tl, signal) {
-          var chunks = chunkText(text, 1200);
-          var detected = null;
-          var jobs = chunks.map(function (c) {
-            return translateChunk(c, sl, tl, signal).then(function (r) {
-              if (!detected && r.detected) detected = r.detected;
-              return r.text;
+        function translateGoogle(text, sl, tl, signal) {
+          return runChunks(text, 1200, function (c, sig) {
+            return translateChunkGoogle(c, sl, tl, sig);
+          }, signal);
+        }
+        /* ---- Motor 2: Google alternativo (clients5, dict-chrome-ex) ----
+           Resposta real: array com a tradução em [0] (string ou segmentos),
+           ou objecto com campo sentences[].trans e língua em .src. */
+        var API_ALT = "https://clients5.google.com/translate_a/t";
+        function translateChunkGoogleAlt(text, sl, tl, signal) {
+          var url = API_ALT + "?client=dict-chrome-ex&sl=" + encodeURIComponent(sl) +
+                    "&tl=" + encodeURIComponent(tl) + "&q=" + encodeURIComponent(text);
+          return fetch(url, { signal: signal }).then(function (r) {
+            if (!r.ok) throw new Error("google-alt http " + r.status);
+            return r.json();
+          }).then(function (data) {
+            var out = "", detected = null, i;
+            if (Array.isArray(data)) {
+              if (typeof data[0] === "string") {
+                out = data[0];
+              } else if (Array.isArray(data[0])) {
+                for (i = 0; i < data[0].length; i++) {
+                  var seg = data[0][i];
+                  if (typeof seg === "string") out += seg;
+                  else if (Array.isArray(seg) && seg[0]) out += seg[0];
+                }
+              }
+              if (typeof data[2] === "string") detected = data[2];
+            } else if (data && Array.isArray(data.sentences)) {
+              for (i = 0; i < data.sentences.length; i++) {
+                if (data.sentences[i] && data.sentences[i].trans) out += data.sentences[i].trans;
+              }
+              if (typeof data.src === "string") detected = data.src;
+            }
+            if (!out) throw new Error("google-alt empty");
+            return { text: out, detected: detected };
+          });
+        }
+
+        function translateGoogleAlt(text, sl, tl, signal) {
+          return runChunks(text, 1200, function (c, sig) {
+            return translateChunkGoogleAlt(c, sl, tl, sig);
+          }, signal);
+        }
+        /* ---- Motor 3: Microsoft (o do Edge, sem chave) ----
+           Token JWT de edge.microsoft.com/translate/auth, guardado em
+           memória e renovado quando expira ou a API responde 401.
+           Sem origem ("auto") omite o parâmetro from e a API deteta. */
+        var MS_AUTH = "https://edge.microsoft.com/translate/auth";
+        var MS_API = "https://api.cognitive.microsofttranslator.com/translate";
+        var msToken = null, msTokenExp = 0;
+
+        function msDecodeExp(token) {
+          try {
+            var part = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+            while (part.length % 4) part += "=";
+            var payload = JSON.parse(atob(part));
+            return payload && payload.exp ? payload.exp * 1000 : 0;
+          } catch (e) { return 0; }
+        }
+        function getMsToken(signal, force) {
+          if (!force && msToken && msTokenExp && Date.now() < msTokenExp - 30000) {
+            return Promise.resolve(msToken);
+          }
+          return fetch(MS_AUTH, { signal: signal }).then(function (r) {
+            if (!r.ok) throw new Error("ms auth http " + r.status);
+            return r.text();
+          }).then(function (t) {
+            t = (t || "").trim();
+            if (!t) throw new Error("ms auth empty");
+            msToken = t;
+            msTokenExp = msDecodeExp(t) || (Date.now() + 8 * 60 * 1000);
+            return msToken;
+          });
+        }
+        function msPost(text, sl, tl, token, signal) {
+          var url = MS_API + "?api-version=3.0&to=" + encodeURIComponent(tl);
+          if (sl && sl !== "auto") url += "&from=" + encodeURIComponent(sl);
+          return fetch(url, {
+            method: "POST",
+            signal: signal,
+            headers: {
+              "Authorization": "Bearer " + token,
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify([{ "Text": text }])
+          });
+        }
+        function translateChunkMicrosoft(text, sl, tl, signal) {
+          return getMsToken(signal, false).then(function (token) {
+            return msPost(text, sl, tl, token, signal).then(function (r) {
+              if (r.status === 401) {
+                return getMsToken(signal, true).then(function (fresh) {
+                  return msPost(text, sl, tl, fresh, signal);
+                });
+              }
+              return r;
             });
+          }).then(function (r) {
+            if (!r.ok) throw new Error("ms http " + r.status);
+            return r.json();
+          }).then(function (data) {
+            var item = data && data[0];
+            var out = item && item.translations && item.translations[0]
+              ? item.translations[0].text : "";
+            if (!out) throw new Error("ms empty");
+            var det = item.detectedLanguage && item.detectedLanguage.language
+              ? item.detectedLanguage.language : null;
+            return { text: out, detected: det };
           });
-          return Promise.all(jobs).then(function (parts) {
-            return { text: parts.join(" "), detected: detected };
+        }
+
+        function translateMicrosoft(text, sl, tl, signal) {
+          return runChunks(text, 1200, function (c, sig) {
+            return translateChunkMicrosoft(c, sl, tl, sig);
+          }, signal);
+        }
+        /* ---- Motor 4: MyMemory ----
+           Sem deteção automática: quando a origem é "auto" (mensagem do
+           cliente), usa a língua escolhida nos botões como origem provável
+           e aceita o resultado tal como vem. Sem email nos parâmetros. */
+        function translateChunkMyMemory(text, sl, tl, signal) {
+          var src = (sl === "auto" || !sl) ? clientLang : sl;
+          var url = MM_API + "?q=" + encodeURIComponent(text) +
+                    "&langpair=" + encodeURIComponent(src) + "|" + encodeURIComponent(tl);
+          return fetch(url, { signal: signal }).then(function (r) {
+            if (!r.ok) throw new Error("mymemory http " + r.status);
+            return r.json();
+          }).then(function (data) {
+            var out = data && data.responseData ? data.responseData.translatedText : "";
+            var status = data && data.responseStatus != null ? String(data.responseStatus) : "";
+            var upper = out ? out.toUpperCase() : "";
+            var bad = !out ||
+              status === "403" || status === "429" ||
+              upper.indexOf("MYMEMORY WARNING") !== -1 ||
+              upper.indexOf("YOU USED ALL AVAILABLE FREE TRANSLATIONS") !== -1 ||
+              upper.indexOf("QUERY LENGTH LIMIT EXCEEDED") !== -1 ||
+              upper.indexOf("NO QUERY SPECIFIED") !== -1 ||
+              upper.indexOf("INVALID EMAIL") !== -1 ||
+              upper.indexOf("INVALID SOURCE") !== -1 ||
+              upper.indexOf("INVALID TARGET") !== -1 ||
+              upper.indexOf("INVALID LANGPAIR") !== -1;
+            if (bad) throw new Error("mymemory unavailable");
+            return { text: out, detected: src };
           });
+        }
+
+        function translateMyMemory(text, sl, tl, signal) {
+          return runChunks(text, 400, function (c, sig) {
+            return translateChunkMyMemory(c, sl, tl, sig);
+          }, signal);
+        }
+        /* ---- Motor 5: Lingva (instâncias públicas, por ordem) ----
+           Tal como o MyMemory, sem deteção: origem "auto" usa a língua
+           escolhida nos botões como origem provável. */
+        var LINGVA_HOSTS = ["https://lingva.ml", "https://translate.plausibility.cloud"];
+        function translateChunkLingvaAt(host, text, sl, tl, signal) {
+          var src = (sl === "auto" || !sl) ? clientLang : sl;
+          var url = host + "/api/v1/" + encodeURIComponent(src) + "/" +
+                    encodeURIComponent(tl) + "/" + encodeURIComponent(text);
+          return fetch(url, { signal: signal }).then(function (r) {
+            if (!r.ok) throw new Error("lingva http " + r.status);
+            return r.json();
+          }).then(function (data) {
+            var out = data && !data.error ? data.translation : "";
+            if (!out) throw new Error("lingva empty");
+            return { text: out, detected: src };
+          });
+        }
+        function translateChunkLingva(text, sl, tl, signal) {
+          return translateChunkLingvaAt(LINGVA_HOSTS[0], text, sl, tl, signal)
+            .catch(function (err) {
+              if (err && err.name === "AbortError") throw err;
+              return translateChunkLingvaAt(LINGVA_HOSTS[1], text, sl, tl, signal);
+            });
+        }
+
+        function translateLingva(text, sl, tl, signal) {
+          return runChunks(text, 400, function (c, sig) {
+            return translateChunkLingva(c, sl, tl, sig);
+          }, signal);
+        }
+
+        /* Cadeia de motores, por ordem: usa o primeiro que responder.
+           Só rejeita (e o painel mostra o erro) se TODOS falharem. */
+        var ENGINES = [translateGoogle, translateGoogleAlt, translateMicrosoft,
+                       translateMyMemory, translateLingva];
+        function translate(text, sl, tl, signal) {
+          function attempt(i) {
+            return ENGINES[i](text, sl, tl, signal).catch(function (err) {
+              if (err && err.name === "AbortError") throw err;
+              if (i + 1 < ENGINES.length) return attempt(i + 1);
+              throw err;
+            });
+          }
+          return attempt(0);
         }
         /* One live-translation controller per panel. */
         function makePanel(cfg) {
@@ -621,7 +822,6 @@
           });
           return { run: run, refresh: schedule };
         }
-
         function copyText(text, btn) {
           function done() {
             var span = btn.querySelector("span");
@@ -647,6 +847,7 @@
             document.body.removeChild(ta);
           }
         }
+
         var detectedEl = $("detected");
         makePanel({
           input: $("in-text"), out: $("in-out"), status: $("in-status"),
