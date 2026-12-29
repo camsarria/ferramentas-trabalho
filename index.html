@@ -1085,32 +1085,134 @@ body.modelo-aberto #techView, body.modelo-aberto #eras { display: none !importan
 .ph.roku-lay .rgrid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:.7em;align-content:start;padding-top:1em}
 .ph.roku-lay .rgrid .t{width:auto;height:5.4em}
 
-/* App DIGI TV & Box DIGI R1A/R2A (menu lateral + barra horizontal fixa + Guia TV / Canais / Flashback) */
-.digiapp{position:absolute;inset:0;z-index:14;background:radial-gradient(ellipse at 70% 0%,#122b57,#071124 65%);display:flex;flex-direction:column;color:#fff}
-.digi-bar{display:flex;align-items:center;gap:.45em;padding:.75em 1.5em;background:rgba(4,12,30,.92);border-bottom:1px solid rgba(47,111,255,.35)}
-.digi-bar .dlogo{font-size:1.35em;font-weight:900;color:#4da6ff;letter-spacing:.06em;margin-right:.7em}
-.digi-bar .dlogo b{color:#ffd200}
-.digi-bar .dtab{padding:.32em .85em;border-radius:.4em;font-weight:600;opacity:.78;font-size:.9em}
-.digi-bar .dtab.sel{opacity:1;box-shadow:inset 0 -.2em 0 #ffd200}
-.digi-bar .dtab.foc{background:#ffd200;color:#06122e;opacity:1}
-.digi-bar .dsearch-ico{margin-left:.4em;padding:.26em .58em;border-radius:.38em;background:rgba(255,255,255,.09);font-size:.82em;font-weight:600;opacity:.82}
-.digi-bar .dsearch-ico.sel{opacity:1;border:1px solid #ffd200}
-.digi-shell{flex:1;display:flex;min-height:0;overflow:hidden}
-.digi-side{width:9.4em;flex-shrink:0;background:rgba(3,10,25,.9);border-right:1px solid rgba(47,111,255,.28);padding:.7em .55em;display:flex;flex-direction:column;gap:.3em}
-.digi-side .ds-hd{font-size:.68em;letter-spacing:.08em;opacity:.55;padding:.15em .55em .3em;text-transform:uppercase}
-.digi-side .ds-it{padding:.48em .65em;border-radius:.38em;font-size:.79em;font-weight:700;letter-spacing:.03em;opacity:.76;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.digi-side .ds-it.sel{opacity:1;background:rgba(0,114,206,.34);border-left:.22em solid #ffd200;color:#fff}
-.digi-side .ds-it.foc{background:#ffd200;color:#06122e;opacity:1;border-left-color:#fff}
-.digi-body{flex:1;display:flex;flex-direction:column;min-height:0;padding:.75em 1.2em;gap:.6em;overflow:hidden}
+/* App DIGI TV & Box DIGI R1A/R2A — fiel às fotos do manual pp. 123–125
+   (fundo azul-marinho escuro, pills no topo, grelha temporal, cartões-logótipo, cartazes Flashback, Definições em 3 colunas) */
+.digiapp{position:absolute;inset:0;z-index:14;background:radial-gradient(ellipse at 50% -10%,#16204a 0%,#0a1128 45%,#060b1a 100%);display:flex;flex-direction:column;color:#fff;font-family:inherit}
+.digi-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:.7em 1.6em .35em;gap:.6em}
+.digi-bar .dlogo{font-size:1.45em;font-weight:900;letter-spacing:.02em;color:#f2f4fa;font-style:italic;justify-self:start;line-height:1}
+.digi-bar .dlogo sup{font-size:.48em;color:#4d8dff;font-style:normal;font-weight:800;margin-left:.08em;vertical-align:super}
+.digi-bar .dpills{display:flex;gap:.7em;justify-self:center;padding-top:1.1em}
+.digi-bar .dtab{padding:.28em 1.05em;border-radius:2em;border:1.5px solid rgba(235,240,255,.75);font-weight:700;font-size:.8em;color:#f2f4fa;background:rgba(10,16,38,.4)}
+.digi-bar .dtab.sel{border-color:#7fd3ff;color:#bfe9ff;box-shadow:0 0 0 1px rgba(127,211,255,.35)}
+.digi-bar .dtab.foc{background:#eaf6ff;color:#0a1530;border-color:#fff}
+.digi-bar .dtitle{justify-self:center;font-weight:800;font-size:1em;letter-spacing:.01em}
+.digi-bar .pclock{justify-self:end;margin-left:0;opacity:1;font-weight:800;font-size:.86em;white-space:nowrap}
+.digi-bar .pclock i{font-style:normal;opacity:.7;margin:0 .2em}
+.digi-shell{flex:1;display:flex;min-height:0;overflow:hidden;position:relative}
+.digi-side{width:9.2em;flex-shrink:0;padding:1.6em .4em .9em 1.1em;display:flex;flex-direction:column;gap:.55em}
+.digi-side.overlay{position:absolute;left:0;top:0;bottom:0;z-index:6;background:linear-gradient(90deg,rgba(5,9,22,.97) 70%,rgba(5,9,22,0));width:11em}
+.digi-side .ds-it{padding:.3em .7em;border-radius:2em;font-size:.72em;font-weight:800;letter-spacing:.03em;opacity:.86;white-space:nowrap;border:1.5px solid transparent;align-self:flex-start}
+.digi-side .ds-it.last{margin-top:auto}
+.digi-side .ds-it.sel{opacity:1;border-color:rgba(127,211,255,.85);color:#dff3ff}
+.digi-side .ds-it.foc{background:#eaf6ff;color:#0a1530;opacity:1;border-color:#fff}
+.digi-body{flex:1;display:flex;flex-direction:column;min-height:0;padding:.35em 1.4em .7em;gap:.5em;overflow:hidden}
 .digi-l2{flex:1;background:rgba(255,255,255,.04);border-radius:.5em;padding:.65em .95em;overflow:hidden;display:flex;flex-direction:column;min-height:0}
-.digi-l2 .it.foc{background:#ffd200;color:#06122e;font-weight:700}
-.digi-card .ch-logo{display:inline-flex;align-items:center;justify-content:center;padding:.15em .45em;border-radius:.3em;font-size:.72em;font-weight:900;letter-spacing:.04em;background:hsla(var(--lh,210),72%,42%,.9);color:#fff;margin-bottom:.25em;border:1px solid rgba(255,255,255,.25)}
-.digi-card.foc .ch-logo{background:#06122e;color:#ffd200;border-color:#06122e}
-.digi-infobar .ib-bot{display:flex;align-items:center;justify-content:space-between;gap:.7em;margin-top:.65em;flex-wrap:wrap}
-.digi-infobar .ib-acts{display:flex;gap:.45em;flex-wrap:wrap}
-.digi-infobar .ib-media-icons{display:flex;gap:.4em;align-items:center;margin-left:auto}
-.digi-infobar .ib-ic{padding:.28em .68em;border-radius:.35em;background:rgba(0,160,227,.24);border:1px solid rgba(77,166,255,.48);font-size:.8em;font-weight:700;color:#dff3ff}
-.digi-infobar .ib-ic:hover{background:#ffd200;color:#06122e}
+.digi-l2 .it{border-radius:2em}
+.digi-l2 .it.foc{background:#eaf6ff;color:#0a1530;font-weight:700}
+.digi-note{font-size:.68em;opacity:.6;padding:.1em .2em;flex-shrink:0}
+/* Logótipos em texto estilizado */
+.chlg{display:inline-flex;align-items:baseline;gap:.08em;font-weight:900;letter-spacing:.02em;line-height:1;white-space:nowrap;color:#fff}
+.chlg sub{font-size:.5em;font-weight:700;vertical-align:baseline;margin-left:.2em;letter-spacing:.04em;opacity:.92}
+.chlg i{font-style:normal;color:#6aa8ff;margin-right:.1em}
+.chlg-rtp{color:#e9f0ff}.chlg-rtp2 i{color:#ffd23f}
+.chlg-sic{background:linear-gradient(90deg,#ff4fa3,#ffb13d,#3fd0f0);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic}
+.chlg-sicn{font-weight:600;font-size:.82em;letter-spacing:0;color:#e8ebf5}
+.chlg-tvi{font-size:1.35em;letter-spacing:-.04em;text-transform:lowercase}
+.chlg-cnn,.chlg-bbc,.chlg-bola{background:#d71920;padding:.18em .3em;border-radius:.12em;flex-direction:column;align-items:center}
+.chlg-cnn sub,.chlg-bbc sub{margin:0;font-size:.42em}
+.chlg-bbc{background:#b80000}
+.chlg-bola{flex-direction:row}
+.chlg-rec{color:#e8ebf5;font-size:.8em}
+.chlg-euro{font-style:italic;font-size:.72em;letter-spacing:.04em}
+.chlg-wsp{color:#ffd400;font-size:1.3em}.chlg-wsp sub{color:#fff;font-size:.45em}
+.chlg-ffb{color:#fff;font-size:.8em}.chlg-ffb sub{color:#ff8a1f;font-size:.8em}
+.chlg-cm{color:#ffcf00}
+.chlg-gen{color:hsl(var(--lh,210),80%,80%);font-size:.78em;letter-spacing:.01em}
+/* Guia TV (foto p. 124) */
+.digi-body.guia{padding-top:.15em;gap:.35em}
+.epg-days{display:flex;justify-content:space-around;align-items:center;padding:.15em 0;flex-shrink:0}
+.epg-day{padding:.22em 1.1em;border-radius:2em;font-size:.76em;font-weight:700;opacity:.9;white-space:nowrap}
+.epg-day.sel{opacity:1;background:#8c84c6;color:#fff;font-size:.9em}
+.epg-day.foc{background:#eaf6ff;color:#0a1530;opacity:1}
+.epg-grid{display:flex;flex-direction:column;gap:3px;flex:1;min-height:0}
+.epg-ruler{display:flex;height:1.05em;flex-shrink:0;background:rgba(150,160,205,.32)}
+.epg-ruler .epg-chh{width:7.2em;margin-right:3px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700;opacity:.85;font-size:.62em;box-sizing:border-box}
+.epg-ruler .epg-chh{width:calc(7.2em / .62)}
+.epg-area{flex:1;position:relative;min-width:0}
+.epg-tick{position:absolute;top:0;bottom:0;padding-left:.45em;display:flex;align-items:center;border-left:2px solid rgba(10,16,40,.7);font-weight:700;font-size:.64em}
+.epg-nowmark{position:absolute;bottom:-.1em;width:0;height:0;border-left:.38em solid transparent;border-right:.38em solid transparent;border-top:.5em solid #e8eefc;transform:translateX(-50%)}
+.epg-r{display:flex;flex:1;min-height:1.9em;max-height:3.1em}
+.epg-ch{width:7.2em;box-sizing:border-box;flex-shrink:0;display:flex;align-items:center;gap:.5em;padding:0 .4em;background:rgba(40,70,150,.45);margin-right:3px;overflow:hidden}
+.epg-ch .chlg{font-size:.8em}
+.epg-ch .en{opacity:.8;font-weight:700;min-width:1.6em;text-align:right;font-size:.62em}
+.epg-ch.sel{background:rgba(70,110,210,.7)}
+.epg-c{position:absolute;top:0;bottom:0;padding:.22em .4em;background:#2b62c8;border-radius:1px;font-size:.66em;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box}
+.epg-c b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.epg-c b em{font-style:normal;font-weight:600;opacity:.92}
+.epg-c small{opacity:.9;font-size:.92em}
+.epg-c u{position:absolute;right:.3em;bottom:.2em;text-decoration:none;font-size:.75em;opacity:.9}
+.epg-c.fut{background:#2856b2}
+.epg-c.tiny{padding:.22em .15em}.epg-c.tiny small,.epg-c.tiny u{display:none}
+.epg-c.nofb{opacity:.55}
+.epg-c.foc{background:#45d3f2;color:#06324a;z-index:1;box-shadow:0 0 0 2px #bff1ff}
+.epg-nowline{position:absolute;top:-3px;bottom:-3px;width:1.5px;background:rgba(232,238,252,.9);z-index:2;pointer-events:none}
+.epg-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Canais (foto p. 125, em baixo) e Início */
+.digi-rows{display:flex;flex-direction:column;gap:.55em;flex:1;min-height:0;overflow:hidden}
+.digi-row-hd{font-size:.84em;font-weight:800;color:#f2f4fa;margin-bottom:.35em}
+.digi-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:.75em}
+.digi-card{min-width:0}
+.digi-card small{display:block;font-size:.66em;margin-top:.3em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;opacity:.92}
+.digi-card .ch-tile{position:relative;aspect-ratio:16/7.2;border-radius:.25em;background:linear-gradient(180deg,#5c5f7b,#3f4160);display:flex;align-items:center;justify-content:center;overflow:hidden;border:1.5px solid transparent}
+.digi-card .ch-logo{font-size:.95em}
+.digi-card .ch-pg{position:absolute;left:0;bottom:0;height:3px;background:#45d3f2}
+.digi-card.foc .ch-tile{border-color:#bfe9ff;box-shadow:0 0 0 2px rgba(127,211,255,.45);background:linear-gradient(180deg,#6d7194,#4b4e72)}
+/* Flashback (foto p. 125, em cima): cartazes desenhados (gradiente + tipografia), sem imagens externas */
+.digi-cards.posters{grid-template-columns:repeat(7,1fr);gap:.55em}
+.digi-cards.posters.land{grid-template-columns:repeat(6,1fr)}
+.poster{position:relative;border-radius:.2em;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(165deg,hsl(var(--ph),62%,46%) 0%,hsl(var(--ph2),58%,22%) 55%,hsl(var(--ph2),50%,8%) 100%);border:1.5px solid transparent}
+.poster::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.22),transparent 55%)}
+.poster.pt{aspect-ratio:2/3}
+.poster.pl{aspect-ratio:16/10;align-items:center}
+.poster span{position:relative;padding:.4em .35em .55em;text-align:center;font-weight:900;text-transform:uppercase;letter-spacing:.03em;line-height:1.02;font-size:.72em;font-family:Impact,'Arial Narrow','Helvetica Neue',sans-serif;text-shadow:0 2px 6px rgba(0,0,0,.7);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.poster-card.foc .poster{border-color:#bfe9ff;box-shadow:0 0 0 2px rgba(127,211,255,.5)}
+.poster-card small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:.62em}
+.poster-card small.pmeta{opacity:.65;margin-top:.1em;-webkit-line-clamp:1}
+/* Definições (foto p. 123): 3 colunas de pills */
+.digi-body.dset{flex-direction:row;align-items:stretch;gap:0;padding:0 1em 0 0}
+.dset-col{width:10.5em;display:flex;flex-direction:column;justify-content:center;gap:.75em;padding:0 1em}
+.dset-col.c2,.dset-col.c3{background:linear-gradient(180deg,rgba(150,140,200,.14),rgba(150,140,200,.06))}
+.dset-col:empty{background:none}
+.dset-p{padding:.38em .9em;border-radius:2em;background:rgba(18,22,44,.72);border:1.5px solid rgba(255,255,255,.12);font-size:.74em;font-weight:700;text-align:center;white-space:nowrap}
+.dset-p i{font-style:normal;opacity:.8;margin-left:.2em}
+.dset-p.open{border-color:rgba(127,211,255,.55)}
+.dset-p.cur{color:#7fd3ff}
+.dset-p.foc{border-color:#7fd3ff;background:rgba(40,110,200,.45);color:#fff;box-shadow:0 0 0 1px rgba(127,211,255,.4)}
+/* Barra de reprodução ao vivo (foto p. 123, à direita) */
+.pic.digi-live-ib .scene{visibility:hidden}
+.digi-infobar{position:absolute;left:0;right:0;bottom:0;z-index:22;background:linear-gradient(180deg,rgba(5,10,25,0),rgba(5,10,25,.88) 32%,rgba(5,10,25,.96));padding:1.6em 1.6em .8em}
+.digi-infobar .ib-top{display:flex;align-items:center;gap:1em}
+.digi-infobar .ib-logo{width:4.4em;height:4.4em;flex-shrink:0;border-radius:.3em;background:rgba(60,90,170,.55);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:.15em 0;font-size:.95em}
+.digi-infobar .ib-arr{font-size:.8em;opacity:.8;line-height:1}
+.digi-infobar .ib-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:.2em}
+.digi-infobar .ib-ch{font-weight:800;font-size:.8em}
+.digi-infobar .ib-row1{display:flex;justify-content:space-between;align-items:baseline;gap:1em}
+.digi-infobar .ib-title{font-weight:700;font-size:.98em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.digi-infobar .ib-next{font-size:.68em;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%}
+.digi-infobar .ib-row2{display:flex;align-items:center;gap:.8em}
+.digi-infobar .ib-trans{display:flex;gap:.35em}
+.digi-infobar .ib-t{width:1.6em;height:1.6em;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-size:.78em;opacity:.92}
+.digi-infobar .ib-t.foc{background:#eaf6ff;color:#0a1530;opacity:1}
+.digi-infobar .ib-prog{flex:1}
+.digi-infobar .ib-pbar{height:4px;background:rgba(255,255,255,.28);border-radius:2px;overflow:hidden}
+.digi-infobar .ib-pbar i{display:block;height:100%;background:#45d3f2}
+.digi-infobar .ib-times{display:flex;justify-content:space-between;font-size:.62em;opacity:.85;margin-top:.15em}
+.digi-infobar .ib-bot{display:flex;justify-content:center;margin-top:.25em}
+.digi-infobar .ib-media-icons{display:flex;gap:.5em;align-items:center}
+.digi-infobar .ib-pill{padding:.25em .85em;border-radius:2em;background:rgba(120,125,160,.45);border:1.5px solid transparent;font-size:.66em;font-weight:700;color:#eef2ff}
+.digi-infobar .ib-pill.on{background:rgba(120,125,160,.75)}
+.digi-infobar .ib-pill.foc{border-color:#45d3f2;color:#bff1ff;background:rgba(30,80,160,.55)}
+.digi-infobar .ib-clock{font-weight:800;font-size:.8em;align-self:flex-start;margin-top:1.6em}
 
 /* Wizard inicial & Login DIGI TV (manual pp. 106–108) & Palavra-passe Wi-Fi (p. 115) */
 .digi-wiz,.digi-login{position:absolute;inset:0;z-index:55;background:radial-gradient(ellipse at 65% 0%,#143166,#060f22 68%);color:#fff;display:flex;flex-direction:column;padding:1.4em 2em;gap:.8em;overflow:hidden}
@@ -1144,37 +1246,6 @@ body.modelo-aberto #techView, body.modelo-aberto #eras { display: none !importan
 .wpass-chk{display:inline-flex;align-items:center;gap:.45em;padding:.28em .65em;border-radius:.3em;background:rgba(255,255,255,.08);font-size:.84em;margin:.35em 0}
 .wpass-chk.foc{background:#ffd200;color:#06122e;font-weight:700}
 .res-cnt{font-size:1.1em;font-weight:800;color:#ffd200;margin-bottom:.35em;text-align:center}
-.epg-days{display:flex;gap:.35em;align-items:center;padding:.25em .4em;background:rgba(255,255,255,.06);border-radius:.4em;flex-shrink:0}
-.epg-day{padding:.26em .7em;border-radius:.32em;font-size:.8em;font-weight:600;opacity:.78}
-.epg-day.sel{opacity:1;border-bottom:2px solid #4da6ff;color:#93c5fd}
-.epg-day.foc{background:#ffd200;color:#06122e;opacity:1;border-bottom-color:transparent}
-.epg-detail{display:flex;justify-content:space-between;align-items:baseline;gap:1em;padding:.4em .7em;background:rgba(0,114,206,.2);border:1px solid rgba(77,166,255,.3);border-radius:.4em;font-size:.82em;flex-shrink:0}
-.epg-detail b{color:#ffd200;font-size:1.05em}
-.epg-detail span{opacity:.85}
-.epg-grid{display:flex;flex-direction:column;gap:.3em;flex:1;min-height:0}
-.epg-r{display:grid;grid-template-columns:9.2em 1fr 1fr 1fr;gap:.38em;align-items:stretch}
-.epg-ch{padding:.4em .55em;background:rgba(255,255,255,.07);border-radius:.3em;font-weight:700;font-size:.83em;display:flex;align-items:center;gap:.35em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.epg-ch.sel{border-left:.25em solid #ffd200;color:#ffd200}
-.epg-c{padding:.36em .55em;background:rgba(255,255,255,.06);border-radius:.3em;font-size:.8em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.epg-c.past{border-left:.2em solid #00a0e3}
-.epg-c.nofb{border-left:.2em solid #64748b;opacity:.62}
-.epg-c.now{background:rgba(0,114,206,.32);border:1px solid rgba(77,166,255,.45)}
-.epg-c.foc{background:#ffd200;color:#06122e;font-weight:700;opacity:1}
-.epg-c small{display:block;opacity:.78;font-size:.8em}
-.digi-rows{display:flex;flex-direction:column;gap:.65em;flex:1;min-height:0;overflow:hidden}
-.digi-row-hd{font-size:.8em;font-weight:700;color:#93c5fd;margin-bottom:.28em;display:flex;justify-content:space-between}
-.digi-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:.5em}
-.digi-card{padding:.6em .7em;border-radius:.45em;background:linear-gradient(145deg,rgba(0,114,206,.26),rgba(8,20,44,.9));border:1px solid rgba(255,255,255,.14);overflow:hidden}
-.digi-card.foc{background:#ffd200;color:#06122e;border-color:#fff}
-.digi-card .cnum{font-size:.76em;font-weight:800;color:#4da6ff;margin-bottom:.15em}
-.digi-card.foc .cnum{color:#06122e}
-.digi-card b{display:block;font-size:.88em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.digi-card small{display:block;opacity:.8;font-size:.74em;margin-top:.15em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.digi-note{font-size:.74em;opacity:.75;padding:.25em .4em;flex-shrink:0}
-.digi-infobar{position:absolute;left:3%;right:3%;bottom:4%;z-index:22;background:rgba(6,18,46,.94);border:1px solid rgba(77,166,255,.5);border-radius:.6em;padding:.9em 1.3em}
-.digi-infobar .ib-top{display:flex;align-items:center;gap:1em}
-.digi-infobar .ib-a{padding:.3em .8em;border-radius:.35em;background:rgba(255,255,255,.12);font-size:.84em;font-weight:600}
-.digi-infobar .ib-a.foc{background:#ffd200;color:#06122e}
 
 /* temas por plataforma */
 #tv.pf-netcast{--acc:#d9004c;--wbg:linear-gradient(#383c44,#15171b);--fbg:linear-gradient(#e60053,#a50034);--ffg:#fff;--rad:.22em;--hbg:radial-gradient(ellipse at 50% 0,#4a4f5a,#101216 70%)}
@@ -2668,17 +2739,30 @@ const DIGI_NO_FB_LIST = [
   { num:92, name:'France 24 (Spanish)', type:'cabo', hd:true, noFlashback:true },
   { num:93, name:'DIGI 24', type:'cabo', hd:true, noFlashback:true },
 ];
+// Canais que aparecem nas fotos p. 125 e não existiam na lista base (números de simulação 31–37).
+const DIGI_EXTRA_LIST = [
+  { num:31, name:'RTP África', type:'cabo', hd:true },
+  { num:32, name:'Eurosport 2', type:'cabo', hd:true },
+  { num:33, name:'A Bola TV', type:'cabo', hd:true },
+  { num:34, name:'W-Sport', type:'cabo', hd:true },
+  { num:35, name:'Fast&Fun Box', type:'cabo', hd:true },
+  { num:36, name:'CNN International', type:'cabo', hd:true },
+  { num:37, name:'Record News', type:'cabo', hd:true },
+];
 const DIGI_NO_FB_NUMS = new Set(DIGI_NO_FB_LIST.map(c => c.num));
-const digiChannels = () => [...cableChannels(), ...DIGI_NO_FB_LIST];
+// Linha DIGI (só boxes/app DIGI TV): RTP3 aparece como «RTP Notícias» (nome atual, foto p. 124) + canais das fotos p. 125 (DIGI_EXTRA_LIST)
+// Foto p. 124: 5 SIC Notícias · 6 RTP Notícias · 7 CNN Portugal (a lista base tem outra ordem; só a linha DIGI é corrigida)
+const DIGI_NUM_FIX = { 'SIC Notícias':5, 'RTP Notícias':6, 'CNN Portugal':7, 'RTP Memória':8 };
+const digiChannels = () => [...cableChannels().map(c => { const name = c.name === 'RTP3' ? 'RTP Notícias' : c.name; return { ...c, name, num: DIGI_NUM_FIX[name] ?? c.num }; }), ...DIGI_EXTRA_LIST.map(c => ({ ...c })), ...DIGI_NO_FB_LIST].sort((a, b) => a.num - b.num);
 const DIGI_CATS = {
-  'Generalistas': c => c.num <= 4,
-  'Notícias': c => [5,7,8,9,10,12,26,27,88,91,92,93].includes(c.num),
-  'Desporto': c => [11,23].includes(c.num),
+  'Generalistas': c => [1,2,3,4,31].includes(c.num),
+  'Notícias': c => [5,6,7,9,10,12,26,27,36,37,88,91,92,93].includes(c.num),
+  'Desporto': c => [11,23,32,33,34,35].includes(c.num),
   'Cinema e Séries': c => [13,14,15,24,25].includes(c.num),
   'Infantis': c => [16,17,18].includes(c.num),
-  'Documentários': c => [6,19,20,21,22,75,81].includes(c.num),
+  'Documentários': c => [8,19,20,21,22,75,81].includes(c.num),
   'Música e Mundo': c => [28,29,30,56,58,59].includes(c.num),
-  'Favoritos': c => [1,2,3,4,7,8,23,24].includes(c.num),
+  'Favoritos': c => [1,2,3,4,5,7,23,24].includes(c.num),
 };
 const TDT_NAMES = ['RTP1','RTP2','SIC','TVI','RTP3','RTP Memória','ARTV','Canal 11'];
 const cableChannels = () => DIGI_NAMES.map((n, i) => ({ num:i + 1, name:n, type:'cabo', hd:i < 12 }));
@@ -9007,43 +9091,260 @@ V.ai = {
 };
 
 /* =================================================================
-   App DIGI TV & Box DIGI R1A/R2A — Navegação completa (Manual pp. 123–125)
+   App DIGI TV & Box DIGI R1A/R2A — refeita a partir das FOTOS do manual (pp. 123–125)
+   Vistas: Guia TV | Canais | Flashback (pills no topo, sem menu lateral)
+           Início · Pesquisa · Definições (com menu lateral)
    ================================================================= */
 const DIGI_TABS = ['Guia TV','Canais','Flashback'];
 const DIGI_TOP_TABS = [{ tab:1, label:'Guia TV' }, { tab:2, label:'Canais' }, { tab:3, label:'Flashback' }];
+// Menu lateral (foto p. 123): PESQUISA · INÍCIO · GUIA TV · CATEGORIAS · FLASHBACK · DEFINIÇÕES
 const DIGI_SIDE_ITEMS = [
-  { id:'programa', label:'PROGRAMA', tab:6 },
+  { id:'pesquisa', label:'PESQUISA', tab:4 },
   { id:'inicio', label:'INÍCIO', tab:0 },
   { id:'guia', label:'GUIA TV', tab:1 },
+  { id:'categorias', label:'CATEGORIAS', tab:2 },
   { id:'flashback', label:'FLASHBACK', tab:3 },
   { id:'definicoes', label:'DEFINIÇÕES', tab:5 },
 ];
-const DIGI_EPG_DAYS = ['-6 dias','-5 dias','-4 dias','-3 dias','-2 dias','Ontem','Hoje','Amanhã'];
-const DIGI_GENRES = ['Informação','Magazine','Reportagem','Desporto','Infantil','Documentário','Cinema','Série','Entretenimento','Cultura','Meteorologia','Música'];
-const DIGI_FB_FILMES = ['Filme: A Viagem','Cinema de Domingo','Filme: Horizonte Azul','Filme: O Último Comboio'];
-const DIGI_FB_SERIES = ['Série: Hospital Central','Série: Noite em Lisboa','Série: Rota Atlântica','Série: Investigação 24h'];
+const DIGI_SIDE_OF_TAB = { 4:0, 0:1, 1:2, 2:3, 3:4, 5:5 };
+const DIGI_MENU_VIEWS = [0, 4, 5]; // vistas com menu lateral visível (foto p. 123)
 
-function digiProgInfo(ch, off = 0, dayIdx = 6) {
-  const base = progFor(ch, off);
-  const seed = hash(ch.name) + dayIdx * 13 + (off + 2) * 7;
-  const title = dayIdx === 6 ? base.title : PROGS[Math.abs(seed) % PROGS.length];
-  const genre = DIGI_GENRES[Math.abs(seed) % DIGI_GENRES.length];
-  const dur = [30, 45, 60, 90][Math.abs(seed) % 4];
-  const syn = `${genre} · ${dur} min — ${title} em emissão no canal ${ch.num} ${ch.name}.`;
-  return { ...base, title, genre, dur:`${dur} min`, syn };
+/* ---------- Datas e dias do Guia (nomes reais calculados a partir de hoje) ---------- */
+const DIGI_WEEKDAYS = ['Domingo','Segunda-Feira','Terça-Feira','Quarta-Feira','Quinta-Feira','Sexta-Feira','Sábado'];
+const DIGI_WD_ABBR = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const DIGI_MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const DIGI_DAY_OFFS = [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3]; // 7 dias de Flashback + Hoje + 3 dias seguintes
+const DIGI_TODAY = 6;
+const DIGI_WIN = 180;  // janela da grelha: 3 h (6 colunas de 30 min, como na foto p. 124)
+function digiDayDate(idx) { const t = new Date(); t.setHours(12, 0, 0, 0); t.setDate(t.getDate() + DIGI_DAY_OFFS[idx]); return t; }
+function digiDayLabel(idx) {
+  const o = DIGI_DAY_OFFS[idx];
+  if (o === -1) return 'Ontem';
+  if (o === 0) return 'Hoje';
+  if (o === 1) return 'Amanhã';
+  const t = digiDayDate(idx);
+  return `${DIGI_WEEKDAYS[t.getDay()]} ${t.getDate()}`;
+}
+function digiEpgDays() { return DIGI_DAY_OFFS.map((_, i) => digiDayLabel(i)); }
+function digiDateStr() { const t = new Date(); return `${t.getDate()} ${DIGI_MESES[t.getMonth()]}`; }
+function digiNowMin() { const t = new Date(); return t.getHours() * 60 + t.getMinutes(); }
+const digiHM = m => pad2(Math.floor(((m % 1440) + 1440) % 1440 / 60)) + ':' + pad2(((m % 60) + 60) % 60);
+
+/* ---------- Linha de canais DIGI (cabo 1–30 + canais das fotos + canais sem Flashback) ---------- */
+// Ordem de cada secção «Canais» = ordem da foto p. 125 (resto a seguir).
+const DIGI_CAT_NUMS = {
+  'Generalistas': [1, 2, 3, 4, 31],
+  'Notícias': [5, 7, 37, 27, 36, 6, 9, 10, 12, 26, 88, 91, 92, 93],
+  'Desporto': [23, 32, 33, 34, 35, 11],
+  'Cinema e Séries': [24, 25, 13, 14, 15],
+  'Infantis': [16, 17, 18],
+  'Documentários': [19, 20, 21, 22, 8, 75, 81],
+  'Música e Mundo': [29, 30, 28, 56, 58, 59],
+  'Favoritos': [1, 2, 3, 4, 5, 7, 23, 24],
+};
+function digiCatList(cat, allCh) {
+  const nums = DIGI_CAT_NUMS[cat];
+  if (!nums) return allCh.filter(DIGI_CATS[cat]);
+  return nums.map(n => allCh.find(c => c.num === n)).filter(c => c && DIGI_CATS[cat](c));
 }
 
-function digiFlashbackRows() {
-  const fbCh = digiChannels().filter(c => !c.noFlashback);
-  const filmeChs = [fbCh[24], fbCh[23], fbCh[2], fbCh[3]].filter(Boolean);
-  const serieChs = [fbCh[23], fbCh[0], fbCh[2], fbCh[12]].filter(Boolean);
-  const mk = (slice, titles, dayOff) => slice.map((c, i) => {
-    const dayIdx = clamp(5 - ((i + dayOff) % 5), 0, 5);
-    return { ch:c, title:titles[i % titles.length], day:DIGI_EPG_DAYS[dayIdx], time:`${pad2(20 + (i % 3))}:30`, dur:`${[105, 95, 50, 45][(i + dayOff) % 4]} min` };
+/* ---------- Programas reais por canal (conteúdo de simulação ancorado em programas reais; NÃO é a grelha oficial) ---------- */
+// { t:título, d:duração (min), s:temporada, e:episódio base, ep:true = só episódio }
+const DIGI_FILMES = ['Star Wars: Episódio VII — O Despertar da Força','Johnny English','Jane Goodall: The Hope','Sex and the City: O Filme','O Guarda-Costas e o Assassino','Charade','Jerry Maguire','Forrest Gump','Regresso ao Futuro','Titanic','Gladiador','Jurassic Park','O Padrinho','Matrix','Casablanca','Pretty Woman','Top Gun','O Senhor dos Anéis: A Irmandade do Anel','Indiana Jones e os Salteadores da Arca Perdida','Toy Story'];
+const DIGI_SERIES_FB = [
+  { t:'Tout cela je te le donnerai', ch:'TV5Monde', h:205 },
+  { t:'Sim, Chef!', ch:'RTP1', h:28 },
+  { t:'Festa é Festa', ch:'TVI', h:330 },
+  { t:'Anatomia de Grey', ch:'SIC Mulher', h:300 },
+  { t:'Investigação Criminal', ch:'AXN', h:15 },
+  { t:'Conta-me Como Foi', ch:'RTP Memória', h:40 },
+  { t:'Mentes Criminosas', ch:'AXN', h:260 },
+];
+const DIGI_P = (t, d, x = {}) => ({ t, d, ...x });
+const DIGI_POOLS = {
+  'RTP1': [DIGI_P('Praça da Alegria', 150, { w:[1, 2, 3, 4, 5], h:[9, 13] }), DIGI_P('Cerimónias de Fátima — Missa, Bênção e Adeus à Virgem', 58, { md:[12, 13] }), DIGI_P('Jornal da Tarde', 91, { ep:true, e:280, at:778 }), DIGI_P('O Preço Certo', 50, { ep:true, e:4100 }), DIGI_P('Portugal em Direto', 75), DIGI_P('Telejornal', 70, { ep:true, e:310, at:1200 }), DIGI_P('Linha da Frente', 40, { s:9 }), DIGI_P('Aqui Portugal', 180, { w:[0, 6] }), DIGI_P('Balacobaco', 45, { s:1, e:80 })],
+  'RTP2': [DIGI_P('Sempre a Tempo', 28), DIGI_P("Marconi — L'Uomo Che Ha Connesso il Mondo", 52, { s:1, e:1 }), DIGI_P('E2 — Escola Superior de Hotelaria', 25), DIGI_P('Do Algarve à Lapónia', 27, { s:1, e:1 }), DIGI_P('Zig Zag', 60), DIGI_P('Sociedade Civil', 58, { s:21, e:130 }), DIGI_P('A Fé dos Homens', 30, { s:28, e:1, w:[0] })],
+  'SIC': [DIGI_P('Casa Feliz', 178, { ep:true, e:200, w:[1, 2, 3, 4, 5], h:[9, 13] }), DIGI_P('Primeiro Jornal', 102, { ep:true, e:283, at:778 }), DIGI_P('Júlia', 115, { ep:true, e:150, h:[14, 18] }), DIGI_P('Jornal da Noite', 85, { ep:true, e:290, at:1200 }), DIGI_P('Domingão', 180, { w:[0] }), DIGI_P('Alô Marco Paulo', 60, { w:[0, 6] }), DIGI_P('E-Especial', 30), DIGI_P('Passadeira Vermelha', 45)],
+  'TVI': [DIGI_P('Missa', 58, { s:2, w:[0] }), DIGI_P('TVI Jornal', 62, { s:3, at:778 }), DIGI_P('TVI — Em cima da hora', 40, { s:2 }), DIGI_P('A Sentença', 75), DIGI_P('Dois às 10', 170, { w:[1, 2, 3, 4, 5], h:[9, 13] }), DIGI_P('Jornal Nacional', 80, { at:1197 }), DIGI_P('Goucha', 110, { w:[1, 2, 3, 4, 5], h:[14, 18] }), DIGI_P('Em Família', 120)],
+  'SIC Notícias': [DIGI_P('SIC Notícias Manhã', 175, { ep:true, e:200, h:[6, 12] }), DIGI_P('Jornal SIC Notícias', 77, { ep:true, e:200, at:840 }), DIGI_P('Edição da Noite', 60, { h:[20, 26] }), DIGI_P('Primeiro Jornal', 102, { ep:true, e:283, at:778 })],
+  'RTP Notícias': [DIGI_P('Notícias 12', 58, { at:720 }), DIGI_P('Notícias 13', 45, { at:780 }), DIGI_P('Notícias de África', 15, { at:825 }), DIGI_P('Notícias 14', 45, { at:840 }), DIGI_P('360º', 60)],
+  'CNN Portugal': [DIGI_P('CNN Meio Dia', 110, { s:5, at:720 }), DIGI_P('CNN Mais Futebol', 60, { s:3 }), DIGI_P('CNN Prime Time', 120, { at:1260 }), DIGI_P('CNN Domingo', 90, { w:[0] })],
+  'RTP África': [DIGI_P('Cerimónias de Fátima — Missa, Bênção e Adeus à Virgem', 58, { md:[12, 13] }), DIGI_P('Repórter África', 30), DIGI_P('Telejornal', 70), DIGI_P('Bom Dia Portugal', 120, { h:[6, 11] })],
+  'RTP Memória': [DIGI_P('Conta-me Como Foi', 50, { s:2, e:1 }), DIGI_P('Herman Enciclopédia', 40), DIGI_P('Vila Faia', 45), DIGI_P('Telejornal (arquivo)', 45)],
+  'CMTV': [DIGI_P('CM Jornal', 120), DIGI_P('CM Jornal 13h', 60), DIGI_P('Investigação CM', 45), DIGI_P("Liga d'Ouro", 90)],
+  'Porto Canal': [DIGI_P('Jornal Diário', 60), DIGI_P('Noticiário', 30), DIGI_P('Magazine Regional', 45)],
+  'Canal 11': [DIGI_P('Futebol: Liga 3', 115), DIGI_P('Futebol Feminino: Liga BPI', 110), DIGI_P('Futebol: resumos da jornada', 45)],
+  'ARTV': [DIGI_P('Plenário da Assembleia da República', 180), DIGI_P('Comissões Parlamentares', 120), DIGI_P('Debate Parlamentar', 90)],
+  'SIC Mulher': [DIGI_P('Anatomia de Grey', 45, { s:20, e:1 }), DIGI_P('E-Especial', 30), DIGI_P('Casa Feliz (repetição)', 120)],
+  'SIC Radical': [DIGI_P('Os Simpsons', 25, { s:30, e:1 }), DIGI_P('Curto Circuito', 60), DIGI_P('Family Guy', 25, { s:18, e:1 })],
+  'TVI Reality': [DIGI_P('Big Brother — Direto', 120), DIGI_P('Big Brother — Resumo', 60), DIGI_P('Big Brother — Extra', 90)],
+  'Euronews': [DIGI_P('Euronews — Notícias', 30), DIGI_P('Meteorologia', 5), DIGI_P('Europa em Foco', 25)],
+  'BBC News': [DIGI_P('BBC News Now', 60), DIGI_P('Newsday', 60), DIGI_P('The World Today', 60)],
+  'CNN International': [DIGI_P('CNN News Central', 60), DIGI_P('CNN Newsroom', 60), DIGI_P('Amanpour', 60)],
+  'Record News': [DIGI_P('Balanço Geral Manhã', 120, { h:[6, 12] }), DIGI_P('Jornal da Record', 60), DIGI_P('Fala Brasil', 90)],
+  'TV5Monde': [DIGI_P('Le Journal', 30), DIGI_P('Tout cela je te le donnerai', 52, { s:1, e:1 }), DIGI_P('Des chiffres et des lettres', 40)],
+  'Eurosport 1': [DIGI_P('Ténis: ATP — direto', 150), DIGI_P('Ciclismo — resumo', 60), DIGI_P('Snooker — direto', 120)],
+  'Eurosport 2': [DIGI_P('Ténis: ATP — resumo', 60), DIGI_P('Ciclismo — direto', 180), DIGI_P('Futebol: resumos', 30)],
+  'A Bola TV': [DIGI_P('Futebol: Liga Portugal — resumos', 60), DIGI_P('Futebol: Liga dos Campeões — antevisão', 45), DIGI_P('Futebol: entrevistas e treinos', 45)],
+  'W-Sport': [DIGI_P('Futebol Feminino — direto', 110), DIGI_P('Ténis: WTA — resumo', 60), DIGI_P('Andebol Feminino', 90)],
+  'Fast&Fun Box': [DIGI_P('Desportos Radicais', 30), DIGI_P('Surf', 30), DIGI_P('Motocross', 30)],
+  'MTV Portugal': [DIGI_P('Ridiculousness', 25), DIGI_P('Catfish', 45), DIGI_P('Videoclipes MTV', 60)],
+  'Mezzo': [DIGI_P('Ópera', 150), DIGI_P('Concerto de música clássica', 90), DIGI_P('Jazz ao vivo', 60)],
+  'Bom Som': [DIGI_P('Música portuguesa', 60), DIGI_P('Videoclipes', 60)],
+  'UTV': [DIGI_P('Hits', 60), DIGI_P('Videoclipes', 60)],
+  'Music Channel': [DIGI_P('Top Hits', 60), DIGI_P('Videoclipes', 60)],
+  'Luxe TV': [DIGI_P('Luxe Magazine', 30), DIGI_P('Moda e Estilo', 30)],
+  'MyZen': [DIGI_P('Relaxamento', 60), DIGI_P('Ioga', 30)],
+  'Euronews (English)': [DIGI_P('Euronews Now', 30), DIGI_P('Weather', 5), DIGI_P('Business', 25)],
+  'France 24 (French)': [DIGI_P('Le Journal', 30), DIGI_P('Le Débat', 45)],
+  'France 24 (Spanish)': [DIGI_P('Noticias', 30), DIGI_P('El Debate', 45)],
+  'DIGI 24': [DIGI_P('Știri', 30), DIGI_P('Jurnal', 60)],
+};
+const DIGI_POOL_BY_TYPE = {
+  cinema: () => DIGI_FILMES.map(f => DIGI_P('Filme: ' + f, 115)),
+  infantil: () => [DIGI_P('Patrulha Pata', 25, { s:8, e:1 }), DIGI_P('Bluey', 10, { s:3, e:1 }), DIGI_P('Masha e o Urso', 10, { s:5, e:1 }), DIGI_P('PJ Masks', 25, { s:5, e:1 }), DIGI_P('Peppa', 10, { s:8, e:1 })],
+  cartoon: () => [DIGI_P('O Incrível Mundo de Gumball', 25, { s:6, e:1 }), DIGI_P('Ben 10', 25, { s:4, e:1 }), DIGI_P('Hora de Aventuras', 25, { s:10, e:1 })],
+  discovery: () => [DIGI_P('Gold Rush: A Febre do Ouro', 55, { s:14, e:1 }), DIGI_P('Como É Feito?', 30, { s:32, e:1 }), DIGI_P('MythBusters', 50, { s:10, e:1 })],
+  natgeo: () => [DIGI_P('Mayday: Desastres Aéreos', 50, { s:23, e:1 }), DIGI_P('Cosmos', 50, { s:2, e:1 }), DIGI_P('Polícia de Fronteira', 30, { s:4, e:1 })],
+  historia: () => [DIGI_P('O Preço da História', 25, { s:22, e:1 }), DIGI_P('Alienígenas Antigos', 50, { s:19, e:1 }), DIGI_P('Os Grandes Impérios', 50)],
+  odisseia: () => [DIGI_P('Planeta Terra', 55), DIGI_P('Vida Selvagem: Savana', 50), DIGI_P('Oceanos', 50)],
+  axn: () => [DIGI_P('Investigação Criminal', 45, { s:21, e:1 }), DIGI_P('Mentes Criminosas', 45, { s:16, e:1 }), ...DIGI_FILMES.slice(0, 8).map(f => DIGI_P('Filme: ' + f, 115))],
+};
+const DIGI_POOL_TYPE_OF = { 'Hollywood':'cinema', 'AXN':'axn', 'Canal Panda':'infantil', 'Disney Channel':'infantil', 'Cartoon Network':'cartoon', 'Discovery':'discovery', 'National Geographic':'natgeo', 'História':'historia', 'Odisseia':'odisseia' };
+const digiPoolCache = {};
+function digiPool(ch) {
+  if (digiPoolCache[ch.name]) return digiPoolCache[ch.name];
+  const ty = DIGI_POOL_TYPE_OF[ch.name];
+  const pool = DIGI_POOLS[ch.name] || (ty && DIGI_POOL_BY_TYPE[ty]()) || [DIGI_P('Programação ' + ch.name, 60)];
+  return (digiPoolCache[ch.name] = pool);
+}
+function digiDayKey(idx) { const t = digiDayDate(idx); return Math.floor(t.getTime() / 864e5); }
+function digiInfo(p, idx) {
+  const t = digiDayDate(idx), dk = digiDayKey(idx), wd = `${DIGI_WD_ABBR[t.getDay()]} ${t.getDate()}`;
+  if (p.ep) return `| ${wd} | E${(p.e || 1) + (dk % 40)}`;
+  if (p.s) return `| ${wd} | S${p.s}${p.e ? ` | E${p.e + (dk % 60)}` : ''}`;
+  return '';
+}
+const digiSchedCache = {};
+// Grelha do dia (minutos desde 00:00 do dia; começa na véspera e vai até depois da meia-noite).
+function digiSchedule(ch, idx) {
+  const dk = digiDayKey(idx), key = ch.num + '|' + ch.name + '|' + dk;
+  if (digiSchedCache[key]) return digiSchedCache[key];
+  const dt = digiDayDate(idx), wd = dt.getDay(), md = dt.getDate();
+  // programas de dia certo (ex.: Domingão/Missa só ao domingo; Fátima só a 12–13) — conteúdo de simulação, não grelha oficial
+  const all = digiPool(ch), fit = all.filter(p => (!p.w || p.w.includes(wd)) && (!p.md || p.md.includes(md)));
+  const pool = fit.length ? fit : all, out = [];
+  // noticiários com faixa habitual (aprox.) ancorados; o resto roda e é cortado antes da âncora seguinte
+  const anchors = pool.filter(p => p.at != null).sort((a, b) => a.at - b.at);
+  const fill = pool.filter(p => p.at == null).length ? pool.filter(p => p.at == null) : pool;
+  let t = -120, i = (hash(ch.name) + dk * 3) % fill.length, n = 0, ai = 0;
+  while (t < 1440 + 240) {
+    const A = anchors[ai];
+    const jit = p => (p.d >= 30 ? (hash(ch.name + dk + n) % 9) - 4 : 0);
+    if (A && t >= A.at - 10) {
+      const dur = Math.max(5, A.d + jit(A));
+      out.push({ p:A, title:A.t, info:digiInfo(A, idx), s:t, e:t + dur, ch });
+      t += dur; n++; ai++; continue;
+    }
+    let p = fill[i % fill.length];
+    const okH = q => !q.h || (t >= q.h[0] * 60 && t < q.h[1] * 60);
+    for (let k = 0; k < fill.length && !okH(p); k++) { i++; p = fill[i % fill.length]; }
+    let dur = Math.max(5, p.d + jit(p));
+    if (A && t + dur > A.at) dur = A.at - t;
+    out.push({ p, title:p.t, info:digiInfo(p, idx), s:t, e:t + dur, ch });
+    t += dur; n++;
+    i += 1 + ((hash(ch.name) + n + dk) % 7 === 0 ? 1 : 0);
+  }
+  return (digiSchedCache[key] = out);
+}
+function digiProgAt(ch, min, idx = DIGI_TODAY) {
+  const sc = digiSchedule(ch, idx);
+  return sc.find(x => x.s <= min && min < x.e) || sc[0];
+}
+// Programa atual (off = 0), seguinte (off = 1)… no canal — substitui progFor dentro da app DIGI TV
+function digiNow(ch, off = 0) {
+  const sc = digiSchedule(ch, DIGI_TODAY), now = digiNowMin();
+  const i = Math.max(0, sc.findIndex(x => x.s <= now && now < x.e));
+  const x = sc[clamp(i + off, 0, sc.length - 1)];
+  return { ...x, start:digiHM(x.s), end:digiHM(x.e), pct:off ? 0 : clamp(Math.round((now - x.s) / (x.e - x.s) * 100), 0, 100) };
+}
+const digiFull = x => x.info ? `${x.title} ${x.info}` : x.title;
+
+/* ---------- Guia TV: células da janela temporal ---------- */
+function digiEpgDefaultWin() { return clamp(Math.floor(digiNowMin() / 30) * 30, 0, 1440 - DIGI_WIN); }
+function digiEpgEnsure(d) {
+  d.epgDay = clamp(d.epgDay != null ? d.epgDay : DIGI_TODAY, 0, DIGI_DAY_OFFS.length - 1);
+  if (d.epgWin == null || d.epgWinDay !== d.epgDay) { d.epgWin = digiEpgDefaultWin(); d.epgWinDay = d.epgDay; }
+}
+function digiRowCells(ch, idx, win) {
+  return digiSchedule(ch, idx).filter(x => x.e > win && x.s < win + DIGI_WIN).map(x => {
+    const a = Math.max(x.s, win), b = Math.min(x.e, win + DIGI_WIN);
+    return { x, left:(a - win) / DIGI_WIN * 100, width:(b - a) / DIGI_WIN * 100 };
   });
+}
+function digiCellState(x, idx) {
+  const now = digiNowMin();
+  if (idx < DIGI_TODAY || (idx === DIGI_TODAY && x.e <= now)) return 'past';
+  if (idx === DIGI_TODAY && x.s <= now && now < x.e) return 'now';
+  return 'future';
+}
+function digiEpgNowCol(ch, d) {
+  const cells = digiRowCells(ch, d.epgDay, d.epgWin);
+  if (d.epgDay === DIGI_TODAY) { const now = digiNowMin(); const i = cells.findIndex(c => c.x.s <= now && now < c.x.e); if (i >= 0) return i; }
+  return 0;
+}
+// ▲▼: mantém o foco na mesma hora (início visível da célula focada)
+function digiEpgAlign(d, fromCh, toCh) {
+  const cells = digiRowCells(fromCh, d.epgDay, d.epgWin), cur = cells[clamp(d.epgCol, 0, cells.length - 1)];
+  const at = cur ? Math.max(cur.x.s, d.epgWin) : d.epgWin;
+  const nc = digiRowCells(toCh, d.epgDay, d.epgWin);
+  d.epgCol = Math.max(0, nc.findIndex(c => c.x.s <= at && at < c.x.e));
+}
+// ◄►: programa anterior/seguinte; desliza a janela de 30 em 30 min quando sai do ecrã
+function digiEpgStep(d, ch, dir) {
+  const cells = digiRowCells(ch, d.epgDay, d.epgWin), cur = cells[clamp(d.epgCol, 0, cells.length - 1)];
+  if (!cur) return false;
+  const sc = digiSchedule(ch, d.epgDay), tgt = sc[sc.indexOf(cur.x) + dir];
+  if (!tgt || tgt.s >= 1440 || tgt.e <= 0) return false;
+  if (dir > 0) while (tgt.s >= d.epgWin + DIGI_WIN && d.epgWin < 1440 - 30) d.epgWin += 30;
+  else while (tgt.e <= d.epgWin && d.epgWin > 0) d.epgWin -= 30;
+  if (dir < 0 && tgt.e <= d.epgWin) return false;
+  const nc = digiRowCells(ch, d.epgDay, d.epgWin);
+  d.epgCol = Math.max(0, nc.findIndex(c => c.x === tgt));
+  return true;
+}
+function digiEpgFocused(d, allCh) {
+  const ch = allCh[clamp(d.l1Idx, 0, allCh.length - 1)];
+  const cells = digiRowCells(ch, d.epgDay, d.epgWin);
+  d.epgCol = clamp(d.epgCol, 0, Math.max(0, cells.length - 1));
+  return { ch, cell:cells[d.epgCol] };
+}
+
+/* ---------- Logótipos (texto estilizado — sem imagens externas) ---------- */
+const DIGI_LOGO = {
+  'RTP1':['rtp','RTP1'], 'RTP2':['rtp rtp2','RTP2'], 'RTP Notícias':['rtp','RTP', 'notícias'], 'RTP África':['rtp','RTP','ÁFRICA'], 'RTP Memória':['rtp','RTP','memória'],
+  'SIC':['sic','SIC'], 'SIC Notícias':['sicn','sic notícias'], 'SIC Mulher':['sic','SIC','mulher'], 'SIC Radical':['sic','SIC','radical'],
+  'TVI':['tvi','tvi'], 'TVI Reality':['tvi','tvi','reality'], 'CNN Portugal':['cnn','CNN','PORTUGAL'], 'CNN International':['cnn','CNN','INTERNATIONAL'],
+  'BBC News':['bbc','BBC','NEWS'], 'Record News':['rec','RECORD','NEWS'], 'Eurosport 1':['euro','EUROSPORT 1'], 'Eurosport 2':['euro','EUROSPORT 2'],
+  'A Bola TV':['bola','A BOLA','TV'], 'W-Sport':['wsp','W','sport'], 'Fast&Fun Box':['ffb','FAST&FUN','BOX'], 'CMTV':['cm','CM','TV'],
+};
+function digiLogoHTML(ch) {
+  const L = DIGI_LOGO[ch.name];
+  if (!L) return `<span class="chlg chlg-gen" style="--lh:${hash(ch.name) % 360}">${esc(ch.name)}</span>`;
+  return `<span class="chlg chlg-${L[0].split(' ')[0]} ${L[0].includes(' ') ? 'chlg-' + L[0].split(' ')[1] : ''}">${L[0].startsWith('rtp') ? '<i>≡</i>' : ''}${esc(L[1])}${L[2] ? `<sub>${esc(L[2])}</sub>` : ''}</span>`;
+}
+function digiPosterStyle(title) { const h = hash(title) % 360; return `--ph:${h};--ph2:${(h + 50) % 360}`; }
+
+/* ---------- Flashback: filmes (cartaz retrato) e séries (cartaz paisagem) dos últimos 7 dias ---------- */
+function digiFlashbackRows() {
+  const all = digiChannels(), byName = n => all.find(c => c.name === n);
+  const filmeChs = ['Hollywood','AXN','SIC','TVI','Hollywood','RTP1','AXN','SIC','Hollywood','TVI','AXN','RTP2'].map(byName);
+  const mkDay = i => clamp(DIGI_TODAY - 1 - (i % 6), 0, DIGI_TODAY - 1);
+  const filmes = DIGI_FILMES.slice(0, 12).map((t, i) => { const di = mkDay(i); return { ch:filmeChs[i], title:t, dayIdx:di, day:digiDayLabel(di), time:`${pad2(21 + (i % 2))}:${i % 3 ? '15' : '30'}`, dur:`${[135, 88, 90, 145, 118, 113, 139, 142][i % 8]} min`, kind:'filme' }; });
+  const series = DIGI_SERIES_FB.map((s, i) => { const di = mkDay(i + 2); return { ch:byName(s.ch), title:s.t, dayIdx:di, day:digiDayLabel(di), time:digiHM(1140 + (s.h % 120)), dur:'50 min', kind:'serie' }; });
   return [
-    { t:'Filmes dos últimos 7 dias', items:mk(filmeChs, DIGI_FB_FILMES, 0) },
-    { t:'Séries dos últimos 7 dias', items:mk(serieChs, DIGI_FB_SERIES, 2) },
+    { t:'Filmes dos últimos 7 dias', kind:'filme', items:filmes.filter(f => f.ch) },
+    { t:'Séries dos últimos 7 dias', kind:'serie', items:series.filter(f => f.ch) },
   ];
 }
 
@@ -9052,29 +9353,65 @@ function digiSearchMatches(q) {
   if (!s) return [];
   const all = digiChannels();
   const chHits = all.filter(c => c.name.toLowerCase().includes(s) || String(c.num) === s)
-    .slice(0, 5).map(c => ({ kind:'ch', ch:c, label:`${c.num} ${c.name}`, sub:`Em Direto · ${progFor(c).title}` }));
-  const prHits = [];
+    .slice(0, 5).map(c => ({ kind:'ch', ch:c, label:`${c.num} ${c.name}`, sub:`Em Direto · ${digiNow(c).title}` }));
+  const prHits = [], seen = new Set();
+  for (const r of digiFlashbackRows()) for (const f of r.items) {
+    if (prHits.length < 4 && f.title.toLowerCase().includes(s)) { seen.add(f.title); prHits.push({ kind:'fb', ch:f.ch, title:f.title, day:f.day, label:f.title, sub:`Flashback · ${f.day} · ${f.ch.num} ${f.ch.name}` }); }
+  }
   for (const c of all) {
-    if (c.noFlashback) continue;
-    const pr = PROGS[(hash(c.name) + 3) % PROGS.length];
-    if (pr.toLowerCase().includes(s)) {
-      prHits.push({ kind:'fb', ch:c, title:pr, day:'Ontem', label:pr, sub:`Flashback · ${c.num} ${c.name}` });
-      if (prHits.length >= 4) break;
-    }
+    if (c.noFlashback || prHits.length >= 6) continue;
+    const x = digiSchedule(c, DIGI_TODAY - 1).find(y => y.s >= 600 && y.title.toLowerCase().includes(s) && !seen.has(y.title.replace(/^Filme: /, '')));
+    if (x) { seen.add(x.title); prHits.push({ kind:'fb', ch:c, title:x.title, day:'Ontem', label:x.title, sub:`Flashback · Ontem ${digiHM(x.s)} · ${c.num} ${c.name}` }); }
   }
   return [...chHits, ...prHits];
 }
 
+/* ---------- Idiomas (foto p. 123: Espanhol · Inglês · Romeno · Português) ---------- */
+const DIGI_LANGS = ['Espanhol','Inglês','Romeno','Português'];
+const DIGI_SET_COL1 = [
+  { id:'idioma', label:'Idioma', ico:'🌐' },
+  { id:'parental', label:'Controlo Parental', ico:'🔒' },
+  { id:'info', label:'Info', ico:'ⓘ' },
+  { id:'logout', label:'Terminar Sessão', ico:'⇥' },
+  { id:'sair', label:'Sair', ico:'⊗' },
+];
+const DIGI_SET_COL2 = [
+  { label:'Idioma da app', key:'digiAppLang' },
+  { label:'Idioma das legendas', key:'digiSubLang' },
+  { label:'Idioma do áudio', key:'digiAudioLang' },
+];
+function digiSetLang(key, v) {
+  S.cfg[key] = v;
+  if (key === 'digiAudioLang') S.cfg.audioLang = v;
+  if (key === 'digiSubLang') S.cfg.subs = v !== 'Desligadas';
+  toast(`${DIGI_SET_COL2.find(o => o.key === key).label}: ${v}`);
+}
+
 function digiAudioSubDialog(ch) {
-  const aOpts = ['Português','Inglês','Original','Espanhol'];
-  const sOpts = ['Português','Desligadas','Inglês','Espanhol'];
   msg(`Áudio e Legendas — ${ch.num} ${ch.name}`,
     `Preferência individual para este programa (manual p.123):<br>• <b>Idioma do áudio:</b> ${esc(S.cfg.digiAudioLang)}<br>• <b>Idioma das legendas:</b> ${esc(S.cfg.digiSubLang)}<br><br><span class="muted">Nota: nem todos os programas ou canais disponibilizam todos os idiomas de áudio/legendas.</span>`,
     [
-      { label:`Áudio: ${aOpts[(aOpts.indexOf(S.cfg.digiAudioLang) + 1) % aOpts.length]}`, fn:() => { cycle('digiAudioLang', aOpts, 1); S.cfg.audioLang = S.cfg.digiAudioLang; toast(`Idioma do áudio: ${S.cfg.digiAudioLang}`); } },
-      { label:`Legendas: ${sOpts[(sOpts.indexOf(S.cfg.digiSubLang) + 1) % sOpts.length]}`, fn:() => { cycle('digiSubLang', sOpts, 1); S.cfg.subs = S.cfg.digiSubLang !== 'Desligadas'; toast(`Idioma das legendas: ${S.cfg.digiSubLang}`); } },
+      { label:`Áudio: ${DIGI_LANGS[(DIGI_LANGS.indexOf(S.cfg.digiAudioLang) + 1) % DIGI_LANGS.length]}`, fn:() => { cycle('digiAudioLang', DIGI_LANGS, 1); S.cfg.audioLang = S.cfg.digiAudioLang; toast(`Idioma do áudio: ${S.cfg.digiAudioLang}`); } },
+      { label:`Legendas: ${DIGI_LANGS[(DIGI_LANGS.indexOf(S.cfg.digiSubLang) + 1) % DIGI_LANGS.length]}`, fn:() => { cycle('digiSubLang', DIGI_LANGS, 1); S.cfg.subs = true; toast(`Idioma das legendas: ${S.cfg.digiSubLang}`); } },
+      { label:'Desligar legendas', fn:() => { S.cfg.digiSubLang = 'Desligadas'; S.cfg.subs = false; toast('Legendas desligadas.'); } },
       { label:'Fechar' },
     ]);
+}
+
+/* ---------- Barra de reprodução (foto p. 123, à direita) ---------- */
+const DIGI_IB = ['pause','restart','live','rew','ff','desligar','audio','legendas'];
+function digiPlayBarHTML(ch, p, nx) {
+  const d = S.digi, f = i => (i === d.ibIdx ? 'foc' : '');
+  const ic = [['⏸', 'Pausa / Reproduzir'], ['⏮', 'Ver do início'], ['⏭', 'Voltar ao direto'], ['⏪', 'Recuar'], ['⏩', 'Avançar']];
+  const subOff = S.cfg.digiSubLang === 'Desligadas';
+  return `<div class="digi-infobar">${closeBtnHTML('digi-infobar', 'Fechar barra de informação')}
+    <div class="ib-top"><div class="ib-logo"><span class="ib-arr">˄</span>${digiLogoHTML(ch)}<span class="ib-arr">˅</span></div>
+      <div class="ib-main"><div class="ib-ch">${ch.num} · ${esc(ch.name)}</div><div class="ib-row1"><div class="ib-title">${esc(p.title)}</div><div class="ib-next" title="A seguir">${esc(nx.title)}</div></div>
+        <div class="ib-row2"><div class="ib-trans">${ic.map((x, i) => `<span class="ib-t ${f(i)}" data-tvclick="digi:ib:${i}" title="${x[1]}">${i === 0 && d.paused ? '▶' : x[0]}</span>`).join('')}</div>
+          <div class="ib-prog"><div class="ib-pbar"><i style="width:${p.pct}%"></i></div><div class="ib-times"><span>${esc(p.start)}</span><span>${esc(p.end)}</span></div></div></div>
+        <div class="ib-bot"><div class="ib-media-icons"><span class="ib-pill ${f(5)} ${subOff ? 'on' : ''}" data-tvclick="digi:ib:5" title="Desligar legendas">Desligar</span><span class="ib-pill ${f(6)}" data-tvclick="digi:ib:6" title="Idioma do áudio">🔊 ${esc(S.cfg.digiAudioLang)}</span><span class="ib-pill ${f(7)}" data-tvclick="digi:ib:7" title="Idioma das legendas">💬 Legendas${subOff ? '' : ` · ${esc(S.cfg.digiSubLang)}`}</span></div></div>
+      </div>
+      <div class="ib-clock">${clock()}</div></div></div>`;
 }
 
 function renderDigiTVUI() {
@@ -9085,110 +9422,179 @@ function renderDigiTVUI() {
   const allCh = digiChannels();
   if (d.mode === 'live') {
     const ch = S.cur || allCh[0];
-    const p = d.playback ? { title:d.playback.title, start:d.playback.day, end:'Flashback', pct:d.restartPos } : progFor(ch);
-    const nx = progFor(ch, 1);
+    const now = digiNow(ch);
+    const p = d.playback ? { title:d.playback.title, start:d.playback.day, end:'Flashback', pct:d.restartPos } : { title:digiFull(now), start:now.start, end:now.end, pct:now.pct };
+    const nx = digiNow(ch, 1);
     const inApp = !!(S.app && S.app.id === 'digitv' && !isDigiBox());
-    const pic = `<div class="pic ${d.paused ? 'paused' : ''} ${inApp ? 'has-close' : ''}" style="--h:${hash(ch.name) % 360}">${inApp ? closeBtnHTML('app', 'Fechar app DIGI TV') : ''}<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="scene"><small>${d.playback ? 'DIGI TV · Flashback' : 'DIGI TV · Em Direto'}</small>${esc(p.title)}</div><div class="bug">${ch.num} ${esc(ch.name)}</div></div>`;
+    const pic = `<div class="pic ${d.paused ? 'paused' : ''} ${inApp ? 'has-close' : ''} ${d.infobar ? 'digi-live-ib' : ''}" style="--h:${hash(ch.name) % 360}">${inApp ? closeBtnHTML('app', 'Fechar app DIGI TV') : ''}<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="scene"><small>${d.playback ? 'DIGI TV · Flashback' : 'DIGI TV · Em Direto'}</small>${esc(d.playback ? d.playback.title : now.title)}</div><div class="bug">${ch.num} ${esc(ch.name)}</div></div>`;
     if (!d.infobar) return pic;
-    const acts = ['Ver do Início','Áudio / Legendas','Guia TV','Canais','Flashback'];
-    d.ibIdx = clamp(d.ibIdx, 0, acts.length - 1);
-    return pic + `<div class="digi-infobar">${closeBtnHTML('digi-infobar', 'Fechar barra de informação')}<div class="ib-top"><div style="font-size:2.1em;font-weight:800;color:#ffd200">${ch.num}</div><div style="flex:1"><div style="font-weight:700;font-size:1.12em">${esc(ch.name)} · ${esc(p.title)}</div><div style="font-size:.84em;opacity:.8">${p.start} – ${p.end} &nbsp;|&nbsp; A seguir: ${esc(nx.title)}</div><div class="progress" style="margin:.35em 0 0"><i style="width:${p.pct}%;background:#00a0e3"></i></div></div><div style="font-weight:700">${clock()}</div></div>
-      <div class="ib-bot"><div class="ib-acts">${acts.map((a, i) => `<span class="ib-a ${i === d.ibIdx ? 'foc' : ''}" data-tvclick="digi:ib:${i}">${a}</span>`).join('')}</div><div class="ib-media-icons"><span class="ib-ic" data-tvclick="digi:audsub" title="Idioma do áudio">🔊 ${esc(S.cfg.digiAudioLang)}</span><span class="ib-ic" data-tvclick="digi:audsub" title="Idioma das legendas">💬 ${esc(S.cfg.digiSubLang)}</span></div></div>
-      <div class="hint" style="margin:.45em 0 0">${isDigiBox() && GEN_OBJ.id === 'digi-r1a' ? 'Amarelo: Guia TV · ← Voltar: Menu DIGI TV · CH+/−: canal · ⚙️: Definições' : '↩ Voltar: Menu DIGI TV · ◀ ▶ recuar/avançar · ▶❚❚ pausar' + (isDigiBox() ? ' · GUÍA (azul): Guia TV · 0–9 / CH+/−: canal' : '')}</div></div>`;
+    d.ibIdx = clamp(d.ibIdx, 0, DIGI_IB.length - 1);
+    return pic + digiPlayBarHTML(ch, p, nx);
   }
 
-  // Barra horizontal no topo: Guia TV · Canais · Flashback (manual pp. 123–125)
-  const bar = `<div class="digi-bar"><span class="dlogo">DIGI<b>TV</b></span>${DIGI_TOP_TABS.map(t => `<span class="dtab ${d.zone === 'bar' && d.tab === t.tab ? 'foc' : ''} ${d.tab === t.tab ? 'sel' : ''}" data-tvclick="digi:tab:${t.tab}">${t.label}</span>`).join('')}<span class="dsearch-ico ${d.tab === 4 ? 'sel' : ''}" data-tvclick="digi:tab:4" title="Pesquisar">🔍</span><span class="pclock">${clock()}</span></div>`;
-
-  // Menu lateral da app: PROGRAMA · INÍCIO · GUIA TV · FLASHBACK · DEFINIÇÕES (manual p. 123)
-  const activeSideTab = d.tab === 2 ? 1 : d.tab;
-  const sideIdxCur = clamp(d.sideIdx != null ? d.sideIdx : Math.max(0, DIGI_SIDE_ITEMS.findIndex(s => s.tab === activeSideTab)), 0, DIGI_SIDE_ITEMS.length - 1);
+  const isMenuView = DIGI_MENU_VIEWS.includes(d.tab);
+  const showSide = isMenuView || d.zone === 'side';
+  const sideTabCur = DIGI_SIDE_OF_TAB[d.tab] != null ? DIGI_SIDE_OF_TAB[d.tab] : 2;
+  const sideIdxCur = clamp(d.sideIdx != null ? d.sideIdx : sideTabCur, 0, DIGI_SIDE_ITEMS.length - 1);
   d.sideIdx = sideIdxCur;
-  const sideHtml = `<div class="digi-side"><div class="ds-hd">Menu DIGI TV</div>${DIGI_SIDE_ITEMS.map((s, i) => `<div class="ds-it ${d.zone === 'side' && i === sideIdxCur ? 'foc' : ''} ${s.tab === activeSideTab ? 'sel' : ''}" data-tvclick="digi:side:${i}">${s.label}</div>`).join('')}</div>`;
+  const viewTitle = { 0:'Início', 4:'Pesquisa', 5:'Definições' }[d.tab];
+  const center = isMenuView
+    ? `<span class="dtitle">${viewTitle}</span>`
+    : `<span class="dpills">${DIGI_TOP_TABS.map(t => `<span class="dtab ${d.zone === 'bar' && d.tab === t.tab ? 'foc' : ''} ${d.tab === t.tab ? 'sel' : ''}" data-tvclick="digi:tab:${t.tab}">${t.label}</span>`).join('')}</span>`;
+  const bar = `<div class="digi-bar"><span class="dlogo">DIGI<sup>TV</sup></span>${center}<span class="pclock">${clock()} <i>|</i> ${digiDateStr()}</span></div>`;
+  const sideHtml = showSide ? `<div class="digi-side ${isMenuView ? '' : 'overlay'}">${DIGI_SIDE_ITEMS.map((s, i) => `<div class="ds-it ${s.id === 'definicoes' ? 'last' : ''} ${d.zone === 'side' && i === sideIdxCur ? 'foc' : ''} ${i === sideTabCur ? 'sel' : ''}" data-tvclick="digi:side:${i}">${s.label}</div>`).join('')}</div>` : '';
 
   let body = '';
-
-  if (d.tab === 6) { // PROGRAMA (menu lateral p. 123)
-    const ch = S.cur || allCh[0];
-    const pr = digiProgInfo(ch, 0, 6);
-    const pActs = [
-      ['Ver em Direto', `${ch.num} ${ch.name}`],
-      ['Ver do Início', pr.title],
-      ['Áudio / Legendas', `${S.cfg.digiAudioLang} · ${S.cfg.digiSubLang}`],
-    ];
-    d.l2Idx = clamp(d.l2Idx, 0, pActs.length - 1);
-    body = `<div class="digi-body"><div class="digi-l2 list"><div class="crumb">PROGRAMA · ${ch.num} ${esc(ch.name)}</div><div class="epg-detail" style="margin-bottom:.5em"><div><b>${esc(pr.title)}</b> <span>(${pr.start}–${pr.end} · ${pr.genre} · ${pr.dur})</span></div><span>${esc(pr.syn)}</span></div>${pActs.map((o, i) => `<div class="it ${d.zone === 'l2' && i === d.l2Idx ? 'foc' : ''}" data-tvclick="digi:prog:${i}"><span>${o[0]}</span><span class="val">${esc(o[1])}</span></div>`).join('')}</div></div>`;
-  } else if (d.tab === 0) { // INÍCIO (página contínua com sugestões em direto e Flashback)
-    const fbFirst = digiFlashbackRows()[0].items;
+  if (d.tab === 0) { // INÍCIO — sugestões em direto + Flashback (mesmo desenho dos cartões Canais/Flashback)
+    const fbFirst = digiFlashbackRows()[0].items.slice(0, 5);
+    const live = digiCatList('Generalistas', allCh).concat(digiCatList('Notícias', allCh).slice(0, 2)).slice(0, 5);
     const hRows = [
-      { t:'Em Direto agora', items:allCh.slice(0, 4).map(c => ({ kind:'ch', ch:c, top:`${c.num} ${c.name}`, title:progFor(c).title, sub:`Em Direto · ${progFor(c).start}` })) },
-      { t:'Filmes dos últimos 7 dias', items:fbFirst.map(f => ({ kind:'fb', ch:f.ch, fb:f, top:`${f.ch.num} ${f.ch.name}`, title:f.title, sub:`${f.day} · ${f.time} · ${f.dur}` })) },
+      { t:'Em Direto agora', kind:'ch', items:live },
+      { t:'Filmes dos últimos 7 dias', kind:'fb', items:fbFirst },
     ];
     d.homeRow = clamp(d.homeRow || 0, 0, hRows.length - 1);
-    d.homeCol = clamp(d.homeCol || 0, 0, 3);
-    body = `<div class="digi-body"><div class="digi-rows">${hRows.map((r, ri) => `<div><div class="digi-row-hd"><span>${r.t}</span><span>${ri === 0 ? '◄ menu lateral · ▲ separadores · OK ver' : 'OK reproduzir Flashback'}</span></div><div class="digi-cards">${r.items.map((it, ci) => `<div class="digi-card ${d.zone === 'l2' && ri === d.homeRow && ci === d.homeCol ? 'foc' : ''}" data-tvclick="digi:home:${ri}:${ci}"><div class="cnum">${esc(it.top)}</div><b>${esc(it.title)}</b><small>${esc(it.sub)}</small></div>`).join('')}</div></div>`).join('')}</div></div>`;
-  } else if (d.tab === 1) { // Guia TV (fila de dias acima da grelha + detalhes + grelha EPG)
-    d.epgDay = clamp(d.epgDay != null ? d.epgDay : 6, 0, DIGI_EPG_DAYS.length - 1);
+    d.homeCol = clamp(d.homeCol || 0, 0, hRows[d.homeRow].items.length - 1);
+    body = `<div class="digi-body"><div class="digi-rows">${hRows.map((r, ri) => `<div class="digi-sec"><div class="digi-row-hd">${r.t}</div><div class="digi-cards ${r.kind === 'fb' ? 'posters' : ''}">${r.items.map((it, ci) => {
+      const foc = d.zone === 'l2' && ri === d.homeRow && ci === d.homeCol ? 'foc' : '';
+      if (r.kind === 'ch') { const pr = digiNow(it); return `<div class="digi-card ${foc}" data-tvclick="digi:home:${ri}:${ci}"><div class="ch-tile"><div class="ch-logo">${digiLogoHTML(it)}</div><i class="ch-pg" style="width:${pr.pct}%"></i></div><small>${esc(pr.title)}</small></div>`; }
+      return `<div class="digi-card poster-card ${foc}" data-tvclick="digi:home:${ri}:${ci}"><div class="poster pt" style="${digiPosterStyle(it.title)}"><span>${esc(it.title)}</span></div><small>${esc(it.title)}</small></div>`;
+    }).join('')}</div></div>`).join('')}</div></div>`;
+  } else if (d.tab === 1) { // GUIA TV — fila de dias + grelha temporal (foto p. 124)
+    digiEpgEnsure(d);
     d.l1Idx = clamp(d.l1Idx, 0, allCh.length - 1);
-    d.epgCol = clamp(d.epgCol, 0, 2);
-    const curCh = allCh[d.l1Idx];
-    const curPr = digiProgInfo(curCh, d.epgCol - 1, d.epgDay);
-    const dayBar = `<div class="epg-days">${DIGI_EPG_DAYS.map((lbl, di) => `<span class="epg-day ${d.zone === 'days' && di === d.epgDay ? 'foc' : ''} ${di === d.epgDay ? 'sel' : ''}" data-tvclick="digi:day:${di}">${lbl}</span>`).join('')}</div>`;
-    const detail = `<div class="epg-detail"><div><b>${curCh.num} ${esc(curCh.name)}</b> · ${esc(curPr.title)} <span>(${curPr.start}–${curPr.end} · ${curPr.genre} · ${curPr.dur})</span></div><span>${curCh.noFlashback ? 'Sem serviço Flashback' : (d.zone === 'days' ? '▲ separadores · ◄► dia · ▼ grelha' : '▲ fila dos dias · ◄► tempo · OK opções')}</span></div>`;
-    const w = windowed(allCh, d.l1Idx, 5);
+    const days = digiEpgDays();
+    const ds = clamp(d.epgDay - 3, 0, days.length - 7);
+    const dayBar = `<div class="epg-days">${days.slice(ds, ds + 7).map((lbl, j) => { const di = j + ds; return `<span class="epg-day ${d.zone === 'days' && di === d.epgDay ? 'foc' : ''} ${di === d.epgDay ? 'sel' : ''}" data-tvclick="digi:day:${di}">${lbl}</span>`; }).join('')}</div>`;
+    const win = d.epgWin, nowM = digiNowMin();
+    const nowPct = d.epgDay === DIGI_TODAY && nowM >= win && nowM < win + DIGI_WIN ? (nowM - win) / DIGI_WIN * 100 : null;
+    const ruler = `<div class="epg-ruler"><div class="epg-chh">CANAIS</div><div class="epg-area">${[0, 1, 2, 3, 4, 5].map(k => `<span class="epg-tick" style="left:${k * 100 / 6}%">${digiHM(win + k * 30)}</span>`).join('')}${nowPct != null ? `<i class="epg-nowmark" style="left:${nowPct}%"></i>` : ''}</div></div>`;
+    const focus = digiEpgFocused(d, allCh);
+    const w = windowed(allCh, d.l1Idx, 7);
     const rows = w.items.map((c, j) => {
-      const idx = j + w.s, sel = idx === d.l1Idx;
-      const slots = [digiProgInfo(c, -1, d.epgDay), digiProgInfo(c, 0, d.epgDay), digiProgInfo(c, 1, d.epgDay)];
-      return `<div class="epg-r"><div class="epg-ch ${sel ? 'sel' : ''}" data-tvclick="digi:epg:${idx}:1">${c.num} ${esc(c.name)}</div>${slots.map((s, ci) => {
-        const isPast = d.epgDay < 6 || (d.epgDay === 6 && ci === 0);
-        const isNow = d.epgDay === 6 && ci === 1;
-        const cls = isNow ? 'now' : isPast ? (c.noFlashback ? 'nofb' : 'past') : '';
-        const tag = isNow ? '● Agora · ' : isPast ? (c.noFlashback ? '✕ Sem Flashback · ' : '↺ Flashback · ') : '';
-        return `<div class="epg-c ${cls} ${d.zone === 'l2' && sel && ci === d.epgCol ? 'foc' : ''}" data-tvclick="digi:epg:${idx}:${ci}"><b>${esc(s.title)}</b><small>${tag}${s.start}</small></div>`;
-      }).join('')}</div>`;
+      const idx = j + w.s, selRow = idx === d.l1Idx;
+      const cells = digiRowCells(c, d.epgDay, win);
+      return `<div class="epg-r ${selRow ? 'selrow' : ''}"><div class="epg-ch ${selRow ? 'sel' : ''}" data-tvclick="digi:epg:${idx}:${digiEpgNowCol(c, d)}"><span class="en">${c.num}</span>${digiLogoHTML(c)}</div><div class="epg-area">${cells.map((cl, ci) => {
+        const st = digiCellState(cl.x, d.epgDay);
+        const cls = st === 'now' ? 'now' : st === 'past' ? (c.noFlashback ? 'nofb' : 'past') : 'fut';
+        const foc = d.zone === 'l2' && selRow && ci === d.epgCol ? 'foc' : '';
+        return `<div class="epg-c ${cls} ${foc} ${cl.width < 5 ? 'tiny' : ''}" style="left:${cl.left}%;width:calc(${cl.width}% - 3px)" data-tvclick="digi:epg:${idx}:${ci}" title="${esc(digiFull(cl.x))} · ${digiHM(cl.x.s)}–${digiHM(cl.x.e)}"><b>${esc(cl.x.title)}${cl.x.info ? ` <em>${esc(cl.x.info)}</em>` : ''}</b><small>${digiHM(cl.x.s)}</small>${st === 'now' ? '<u>▶</u>' : ''}</div>`;
+      }).join('')}${nowPct != null ? `<i class="epg-nowline" style="left:${nowPct}%"></i>` : ''}</div></div>`;
     }).join('');
-    body = `<div class="digi-body">${dayBar}${detail}<div class="epg-grid">${rows}</div></div>`;
-  } else if (d.tab === 2) { // Canais (grelha de logótipos por categoria: Generalistas, Notícias, Desporto..., SEM fila de dias)
+    const fc = focus.cell;
+    const sr = fc ? `<div class="epg-sr" aria-live="polite">${focus.ch.num} ${esc(focus.ch.name)} · ${esc(digiFull(fc.x))} · ${digiHM(fc.x.s)}–${digiHM(fc.x.e)}${focus.ch.noFlashback && digiCellState(fc.x, d.epgDay) === 'past' ? ' · Sem serviço Flashback' : ''}</div>` : '';
+    body = `<div class="digi-body guia">${dayBar}<div class="epg-grid">${ruler}${rows}</div>${sr}</div>`;
+  } else if (d.tab === 2) { // CANAIS — secções por categoria com cartões-logótipo (foto p. 125, em baixo)
     const cats = Object.keys(DIGI_CATS);
     d.chCat = clamp(d.chCat || 0, 0, cats.length - 1);
-    const wCats = windowed(cats, d.chCat, 2);
+    const wCats = windowed(cats, d.chCat, 3);
     const rowsHtml = wCats.items.map((catName, ri) => {
-      const catIdx = ri + wCats.s;
-      const list = allCh.filter(DIGI_CATS[catName]);
-      const activeRow = catIdx === d.chCat;
+      const catIdx = ri + wCats.s, list = digiCatList(catName, allCh), activeRow = catIdx === d.chCat;
       const colIdx = activeRow ? clamp(d.chCol || 0, 0, Math.max(0, list.length - 1)) : 0;
       if (activeRow) d.chCol = colIdx;
-      const wCards = windowed(list, colIdx, 4);
-      return `<div><div class="digi-row-hd"><span>${esc(catName)} (${list.length} canais)</span><span>${activeRow ? '▲▼ categoria (topo = separadores) · ◄► canal · OK ver' : ''}</span></div><div class="digi-cards">${wCards.items.map((c, j) => {
-        const ci = j + wCards.s;
-        return `<div class="digi-card ${d.zone === 'l2' && activeRow && ci === colIdx ? 'foc' : ''}" data-tvclick="digi:ch:${catIdx}:${ci}"><div class="ch-logo" style="--lh:${hash(c.name) % 360}">${esc(c.name)}</div><div class="cnum">Canal ${c.num}${c.noFlashback ? ' · s/ FB' : ''}</div><small>${esc(progFor(c).title)}</small></div>`;
+      const wCards = windowed(list, colIdx, 5);
+      return `<div class="digi-sec"><div class="digi-row-hd">${esc(catName)}</div><div class="digi-cards">${wCards.items.map((c, j) => {
+        const ci = j + wCards.s, pr = digiNow(c);
+        return `<div class="digi-card ${d.zone === 'l2' && activeRow && ci === colIdx ? 'foc' : ''}" data-tvclick="digi:ch:${catIdx}:${ci}" title="${c.num} ${esc(c.name)}${c.noFlashback ? ' · sem Flashback' : ''}"><div class="ch-tile"><div class="ch-logo">${digiLogoHTML(c)}</div><i class="ch-pg" style="width:${pr.pct}%"></i></div><small>${esc(pr.title)}</small></div>`;
       }).join('')}</div></div>`;
     }).join('');
     body = `<div class="digi-body"><div class="digi-rows">${rowsHtml}</div></div>`;
-  } else if (d.tab === 3) { // Flashback: "Filmes dos últimos 7 dias" e "Séries dos últimos 7 dias" (manual p. 125)
+  } else if (d.tab === 3) { // FLASHBACK — filas de cartazes (foto p. 125, em cima)
     const fbRows = digiFlashbackRows();
     d.fbRow = clamp(d.fbRow || 0, 0, fbRows.length - 1);
     d.fbCol = clamp(d.fbCol || 0, 0, fbRows[d.fbRow].items.length - 1);
-    body = `<div class="digi-body"><div class="digi-rows">${fbRows.map((r, ri) => `<div><div class="digi-row-hd"><span>${esc(r.t)}</span><span>${ri === 0 ? '▲ separadores · ◄► escolher · OK reproduzir' : ''}</span></div><div class="digi-cards">${r.items.map((p, ci) => `<div class="digi-card ${d.zone === 'l2' && ri === d.fbRow && ci === d.fbCol ? 'foc' : ''}" data-tvclick="digi:fb:${ri}:${ci}"><div class="cnum">${p.ch.num} ${esc(p.ch.name)}</div><b>${esc(p.title)}</b><small>${esc(p.day)} · ${p.time} · ${p.dur}</small></div>`).join('')}</div></div>`).join('')}</div><div class="digi-note">Programação até 7 dias atrás · Sem Flashback: canais 56, 58, 59, 75, 81, 88, 91, 92 e 93 (manual p.125). Sem gravações manuais.</div></div>`;
-  } else if (d.tab === 4) { // Pesquisar
+    body = `<div class="digi-body"><div class="digi-rows">${fbRows.map((r, ri) => {
+      const act = ri === d.fbRow, wc = windowed(r.items, act ? d.fbCol : 0, r.kind === 'filme' ? 7 : 6);
+      return `<div class="digi-sec"><div class="digi-row-hd">${esc(r.t)}</div><div class="digi-cards posters ${r.kind === 'serie' ? 'land' : ''}">${wc.items.map((p, j) => {
+        const ci = j + wc.s, foc = d.zone === 'l2' && act && ci === d.fbCol;
+        return `<div class="digi-card poster-card ${foc ? 'foc' : ''}" data-tvclick="digi:fb:${ri}:${ci}" title="${esc(p.title)} · ${esc(p.day)} ${p.time} · ${p.ch.num} ${esc(p.ch.name)}"><div class="poster ${r.kind === 'serie' ? 'pl' : 'pt'}" style="${digiPosterStyle(p.title)}"><span>${esc(p.title)}</span></div><small>${esc(p.title)}</small>${foc ? `<small class="pmeta">${esc(p.day)} · ${p.time} · ${p.ch.num} ${esc(p.ch.name)}</small>` : ''}</div>`;
+      }).join('')}</div></div>`;
+    }).join('')}</div><div class="digi-note">Programação até 7 dias atrás · Sem Flashback: canais 56, 58, 59, 75, 81, 88, 91, 92 e 93 (manual p.125).</div></div>`;
+  } else if (d.tab === 4) { // PESQUISA
     const hits = digiSearchMatches(d.searchQ);
     d.searchIdx = clamp(d.searchIdx || 0, 0, hits.length);
     const listHtml = hits.length
       ? hits.map((h, i) => `<div class="it ${d.zone === 'l2' && d.searchIdx === i + 1 ? 'foc' : ''}" data-tvclick="digi:sres:${i}"><span>${esc(h.label)}</span><span class="val">${esc(h.sub)}</span></div>`).join('')
-      : (d.searchQ ? `<div class="muted" style="padding:.8em">Sem resultados para “${esc(d.searchQ)}”.</div>` : `<div class="muted" style="padding:.8em">Pesquise canais (ex.: RTP1, SIC, TVI, Eurosport, DIGI 24) ou programas (ex.: Telejornal, Futebol, Filme).</div>`);
-    body = `<div class="digi-body"><div class="digi-l2 list"><div class="crumb">Pesquisar na DIGI TV${d.searchQ ? ` · “${esc(d.searchQ)}”` : ''}</div><div class="it ${d.zone === 'l2' && d.searchIdx === 0 ? 'foc' : ''}" data-tvclick="digi:search"><span>🔍 ${d.searchQ ? `Nova pesquisa (atual: “${esc(d.searchQ)}”)` : 'Abrir teclado de pesquisa'}</span><span class="val">OK ›</span></div>${listHtml}</div></div>`;
-  } else { // Definições da App DIGI TV (manual p. 123: Idioma da app · Idioma das legendas · Idioma do áudio)
-    const opts = [
-      ['Idioma da app', S.cfg.digiAppLang],
-      ['Idioma das legendas', S.cfg.digiSubLang],
-      ['Idioma do áudio', S.cfg.digiAudioLang],
-      ['Controlo parental', S.cfg.digiParentalAge],
-      ['Terminar sessão', digiAppMeta('digitv').needsLogin ? 'Sessão terminada' : 'Sair da conta'],
-    ];
-    d.l2Idx = clamp(d.l2Idx, 0, opts.length - 1);
-    body = `<div class="digi-body"><div class="digi-l2 list"><div class="crumb">Definições da App DIGI TV (manual p. 123)</div>${opts.map((o, i) => `<div class="it ${d.zone === 'l2' && i === d.l2Idx ? 'foc' : ''}" data-tvclick="digi:set:${i}"><span>${o[0]}</span><span class="val">${esc(o[1])} ›</span></div>`).join('')}</div></div>`;
+      : (d.searchQ ? `<div class="muted" style="padding:.8em">Sem resultados para “${esc(d.searchQ)}”.</div>` : `<div class="muted" style="padding:.8em">Pesquise canais (ex.: RTP1, SIC, TVI, Eurosport, DIGI 24) ou programas (ex.: Jornal da Tarde, Casa Feliz, Jerry Maguire).</div>`);
+    body = `<div class="digi-body"><div class="digi-l2 list"><div class="it ds-search ${d.zone === 'l2' && d.searchIdx === 0 ? 'foc' : ''}" data-tvclick="digi:search"><span>🔍 ${d.searchQ ? `“${esc(d.searchQ)}” — nova pesquisa` : 'Pesquisar canais e programas'}</span><span class="val">OK ›</span></div>${listHtml}</div></div>`;
+  } else { // DEFINIÇÕES — 3 colunas de pills (foto p. 123)
+    d.l2Idx = clamp(d.l2Idx || 0, 0, DIGI_SET_COL1.length - 1);
+    d.setCol = clamp(d.setCol || 0, 0, 2);
+    d.setSub = clamp(d.setSub || 0, 0, DIGI_SET_COL2.length - 1);
+    const z = d.zone === 'l2';
+    const c1 = DIGI_SET_COL1.map((o, i) => `<span class="dset-p ${z && d.setCol === 0 && i === d.l2Idx ? 'foc' : ''} ${i === d.l2Idx && d.setCol > 0 ? 'open' : ''}" data-tvclick="digi:set:${i}">${o.label} <i>${o.ico}</i></span>`).join('');
+    const langOpen = d.l2Idx === 0;
+    const c2 = langOpen ? DIGI_SET_COL2.map((o, i) => `<span class="dset-p ${z && d.setCol === 1 && i === d.setSub ? 'foc' : ''} ${i === d.setSub && d.setCol === 2 ? 'open' : ''}" data-tvclick="digi:setsub:${i}">${o.label}</span>`).join('') : '';
+    const key = DIGI_SET_COL2[d.setSub].key, curV = S.cfg[key];
+    if (d.setVal == null || d.setCol < 2) d.setVal = Math.max(0, DIGI_LANGS.indexOf(curV));
+    const c3 = langOpen ? DIGI_LANGS.map((v, i) => `<span class="dset-p ${z && d.setCol === 2 && i === d.setVal ? 'foc' : ''} ${v === curV ? 'cur' : ''}" data-tvclick="digi:setval:${i}">${v}</span>`).join('') : '';
+    body = `<div class="digi-body dset"><div class="dset-col c1">${c1}</div><div class="dset-col c2">${c2}</div><div class="dset-col c3">${c3}</div></div>`;
   }
-  return `<div class="digiapp">${closeBtnHTML('digi-menu', 'Fechar menu DIGI TV')}${bar}<div class="digi-shell">${sideHtml}${body}</div></div>`;
+  return `<div class="digiapp t${d.tab}">${closeBtnHTML('digi-menu', 'Fechar menu DIGI TV')}${bar}<div class="digi-shell">${sideHtml}${body}</div></div>`;
+}
+
+function digiPlayRestart(cur) {
+  const d = S.digi;
+  d.restartPos = 0; d.playback = { title:digiNow(cur).title, day:'Do Início' };
+  toast('A reproduzir programa desde o início.');
+}
+function digiIbAction(i) {
+  const d = S.digi, cur = S.cur || digiChannels()[0];
+  const a = DIGI_IB[i];
+  if (a === 'pause') { d.paused = !d.paused; }
+  else if (a === 'restart') { digiPlayRestart(cur); }
+  else if (a === 'live') { d.playback = null; d.paused = false; toast('Em Direto.'); }
+  else if (a === 'rew' || a === 'ff') { d.restartPos = clamp(d.restartPos + (a === 'ff' ? 10 : -10), 0, 100); }
+  else if (a === 'desligar') { S.cfg.digiSubLang = 'Desligadas'; S.cfg.subs = false; toast('Legendas desligadas.'); }
+  else if (a === 'audio') { cycle('digiAudioLang', DIGI_LANGS, 1); S.cfg.audioLang = S.cfg.digiAudioLang; toast(`Idioma do áudio: ${S.cfg.digiAudioLang}`); }
+  else if (a === 'legendas') {
+    const i0 = DIGI_LANGS.indexOf(S.cfg.digiSubLang);
+    S.cfg.digiSubLang = DIGI_LANGS[(i0 + 1) % DIGI_LANGS.length]; S.cfg.subs = true;
+    toast(`Idioma das legendas: ${S.cfg.digiSubLang}`);
+  }
+  d.infobar = true;
+}
+function digiSetOk(d) {
+  if (d.setCol === 0) {
+    const it = DIGI_SET_COL1[d.l2Idx].id;
+    if (it === 'idioma') { d.setCol = 1; return; }
+    if (it === 'parental') {
+      const ages = ['Desligado','+7','+12','+16','+18'];
+      const nxt = ages[(ages.indexOf(S.cfg.digiParentalAge) + 1) % ages.length];
+      msg('Controlo Parental — DIGI TV',
+        `Faixa etária atual: <b>${esc(S.cfg.digiParentalAge)}</b>. Selecionar <b>${nxt}</b>? Nas definições DIGI TV o controlo parental requer a palavra-passe da conta DIGI TV (<code>digimobil.es</code>).`,
+        [{ label:`Aplicar (${nxt})`, fn:() => { S.cfg.digiParentalAge = nxt; S.cfg.parental = nxt !== 'Desligado'; toast(`Controlo parental: ${nxt}`); } }, { label:'Cancelar' }]);
+      return;
+    }
+    if (it === 'info') {
+      msg('Info — DIGI TV',
+        `Equipamento: <b>${esc(isDigiBox() ? (GEN_OBJ.id === 'digi-r2a' ? 'Box DIGI R2A' : 'Box DIGI R1A') : 'App DIGI TV')}</b><br>Rede: <b>${S.net.connected ? 'ligada' : 'sem ligação'}</b><br>Canais na lista: <b>${digiChannels().length}</b><br>Idioma da app: <b>${esc(S.cfg.digiAppLang)}</b> · Áudio: <b>${esc(S.cfg.digiAudioLang)}</b> · Legendas: <b>${esc(S.cfg.digiSubLang)}</b><br>Controlo Parental: <b>${esc(S.cfg.digiParentalAge)}</b>`,
+        [{ label:'Fechar' }]);
+      return;
+    }
+    if (it === 'logout') {
+      msg('Terminar Sessão — DIGI TV',
+        'Pretende encerrar a sessão ativa na app DIGI TV? Ao voltar a abrir será pedido login (PIN com código QR ou e-mail e palavra-passe).',
+        [{ label:'Terminar Sessão', fn:() => { digiAppMeta('digitv').needsLogin = true; toast('Sessão DIGI terminada.'); if (isDigiBox()) openHome(); } }, { label:'Cancelar' }]);
+      return;
+    }
+    if (it === 'sair') {
+      if (isDigiBox()) openHome(); else { S.app = null; }
+      toast('Saiu da app DIGI TV.');
+      return;
+    }
+  } else if (d.setCol === 1) {
+    d.setCol = 2; d.setVal = Math.max(0, DIGI_LANGS.indexOf(S.cfg[DIGI_SET_COL2[d.setSub].key]));
+  } else {
+    digiSetLang(DIGI_SET_COL2[d.setSub].key, DIGI_LANGS[d.setVal]);
+  }
+}
+function digiOpenGuide(d) {
+  d.mode = 'menu'; d.tab = 1; d.zone = 'l2'; d.epgDay = DIGI_TODAY; d.epgWin = null; d.sideIdx = 2;
+  digiEpgEnsure(d);
+  const allCh = digiChannels(), cur = S.cur ? allCh.findIndex(c => c.num === S.cur.num) : -1;
+  if (cur >= 0) d.l1Idx = cur;
+  d.l1Idx = clamp(d.l1Idx || 0, 0, allCh.length - 1);
+  d.epgCol = digiEpgNowCol(allCh[d.l1Idx], d);
 }
 
 function digiTVKey(k) {
@@ -9203,23 +9609,23 @@ function digiTVKey(k) {
     return false;
   }
   const allCh = digiChannels();
-  if (k === 'digiguide' || k === 'guide') { d.mode = 'menu'; d.tab = 1; d.zone = 'l2'; d.epgDay = 6; d.epgCol = 1; d.sideIdx = 2; return true; }
-  if (k === 'flashback' || k === 'vod') { d.mode = 'menu'; d.tab = 3; d.zone = 'l2'; d.fbRow = 0; d.fbCol = 0; d.sideIdx = 3; if (k === 'vod') toast('VOD / Flashback (Últimos 7 dias) DIGI TV.'); return true; }
-  if (k === 'digich') { d.mode = 'menu'; d.tab = 2; d.zone = 'l2'; d.chCat = 0; d.chCol = 0; return true; }
-  if (k === 'fav') { const fi = Object.keys(DIGI_CATS).indexOf('Favoritos'); d.mode = 'menu'; d.tab = 2; d.zone = 'l2'; d.chCat = fi >= 0 ? fi : 0; d.chCol = 0; toast('FAV — Canais Favoritos DIGI TV.'); return true; }
+  if (k === 'digiguide' || k === 'guide') { digiOpenGuide(d); return true; }
+  if (k === 'flashback' || k === 'vod') { d.mode = 'menu'; d.tab = 3; d.zone = 'l2'; d.fbRow = 0; d.fbCol = 0; d.sideIdx = 4; if (k === 'vod') toast('VOD / Flashback (Últimos 7 dias) DIGI TV.'); return true; }
+  if (k === 'digich') { d.mode = 'menu'; d.tab = 2; d.zone = 'l2'; d.chCat = 0; d.chCol = 0; d.sideIdx = 3; return true; }
+  if (k === 'fav') { const fi = Object.keys(DIGI_CATS).indexOf('Favoritos'); d.mode = 'menu'; d.tab = 2; d.zone = 'l2'; d.chCat = fi >= 0 ? fi : 0; d.chCol = 0; d.sideIdx = 3; toast('FAV — Canais Favoritos DIGI TV.'); return true; }
   if (k === 'digitv') { d.mode = 'live'; d.infobar = true; return true; }
   if (k === 'subt') {
-    const sOpts = ['Português','Desligadas','Inglês','Espanhol'];
+    const sOpts = [...DIGI_LANGS, 'Desligadas'];
     cycle('digiSubLang', sOpts, 1);
     S.cfg.subs = S.cfg.digiSubLang !== 'Desligadas';
     toast('Idioma das legendas: ' + S.cfg.digiSubLang);
     return true;
   }
   if (k === 'stop') { d.playback = null; d.paused = false; d.mode = 'live'; d.infobar = true; toast('■ Reprodução parada — voltou a Em Direto.'); return true; }
-  if (k === 'search') { d.mode = 'menu'; d.tab = 4; d.zone = 'l2'; push({ type:'kbd', title:'Pesquisar na DIGI TV (canal ou programa)', value:d.searchQ || '', r:1, c:0, onDone:runDigiSearch }); return true; }
-  if (k === 'red') { d.mode = 'menu'; d.tab = 3; d.zone = 'l2'; d.fbRow = 0; d.fbCol = 0; d.sideIdx = 3; toast('Vermelho — Últimos 7 dias (Flashback) DIGI TV.'); return true; }
-  if (k === 'green') { d.mode = 'menu'; d.tab = 2; d.zone = 'l2'; d.chCat = 0; d.chCol = 0; toast('Verde — Lista de canais DIGI TV.'); return true; }
-  if (k === 'yellow') { d.mode = 'menu'; d.tab = 4; d.zone = 'l2'; toast('Amarelo — Pesquisar DIGI TV.'); push({ type:'kbd', title:'Pesquisar na DIGI TV (canal ou programa)', value:d.searchQ || '', r:1, c:0, onDone:runDigiSearch }); return true; }
+  if (k === 'search') { d.mode = 'menu'; d.tab = 4; d.zone = 'l2'; d.sideIdx = 0; push({ type:'kbd', title:'Pesquisar na DIGI TV (canal ou programa)', value:d.searchQ || '', r:1, c:0, onDone:runDigiSearch }); return true; }
+  if (k === 'red') { d.mode = 'menu'; d.tab = 3; d.zone = 'l2'; d.fbRow = 0; d.fbCol = 0; d.sideIdx = 4; toast('Vermelho — Últimos 7 dias (Flashback) DIGI TV.'); return true; }
+  if (k === 'green') { d.mode = 'menu'; d.tab = 2; d.zone = 'l2'; d.chCat = 0; d.chCol = 0; d.sideIdx = 3; toast('Verde — Lista de canais DIGI TV.'); return true; }
+  if (k === 'yellow') { d.mode = 'menu'; d.tab = 4; d.zone = 'l2'; d.sideIdx = 0; toast('Amarelo — Pesquisar DIGI TV.'); push({ type:'kbd', title:'Pesquisar na DIGI TV (canal ou programa)', value:d.searchQ || '', r:1, c:0, onDone:runDigiSearch }); return true; }
   if (k === 'blue') { d.mode = 'menu'; d.tab = 0; d.zone = 'l2'; d.homeRow = 0; d.homeCol = 0; d.sideIdx = 1; toast('Azul — Menu inicial DIGI TV.'); return true; }
   if (k === 'loop') { toast('Botão ↻ (não legendado no manual oficial DIGI R2A).'); return true; }
   if (k === 'auxkey') { toast('Botão auxiliar (não legendado no manual DIGI R2A; Pesquisar = tecla amarela).'); return true; }
@@ -9233,21 +9639,13 @@ function digiTVKey(k) {
   if (k === 'exit' || k === 'tvexit') { if (!isDigiBox()) S.app = null; else { d.mode = 'live'; d.infobar = false; } return true; }
 
   if (d.mode === 'live') {
-    if (k === 'return') { d.mode = 'menu'; d.tab = 1; d.zone = 'bar'; d.sideIdx = 2; return true; }
+    if (k === 'return') { d.mode = 'menu'; d.tab = 1; d.zone = 'bar'; d.sideIdx = 2; digiEpgEnsure(d); return true; }
     if (k === 'playpause' || k === 'play' || k === 'pause') { d.paused = !d.paused; d.infobar = true; return true; }
     if (k === 'rew' || k === 'ff') { d.restartPos = clamp(d.restartPos + (k === 'ff' ? 10 : -10), 0, 100); d.infobar = true; return true; }
     if (d.infobar) {
       if (k === 'left') { d.ibIdx = Math.max(0, d.ibIdx - 1); return true; }
-      if (k === 'right') { d.ibIdx = Math.min(4, d.ibIdx + 1); return true; }
-      if (k === 'ok') {
-        const cur = S.cur || allCh[0];
-        if (d.ibIdx === 0) { d.restartPos = 0; d.playback = { title:progFor(cur).title, day:'Do Início' }; toast('A reproduzir programa desde o início.'); }
-        else if (d.ibIdx === 1) { digiAudioSubDialog(cur); }
-        else if (d.ibIdx === 2) { d.mode = 'menu'; d.tab = 1; d.zone = 'l2'; d.epgDay = 6; d.epgCol = 1; }
-        else if (d.ibIdx === 3) { d.mode = 'menu'; d.tab = 2; d.zone = 'l2'; }
-        else { d.mode = 'menu'; d.tab = 3; d.zone = 'l2'; }
-        return true;
-      }
+      if (k === 'right') { d.ibIdx = Math.min(DIGI_IB.length - 1, d.ibIdx + 1); return true; }
+      if (k === 'ok') { digiIbAction(d.ibIdx); return true; }
       if (k === 'down') { d.infobar = false; return true; }
     }
     if (k === 'ok' || k === 'info') { d.infobar = !d.infobar; return true; }
@@ -9256,36 +9654,45 @@ function digiTVKey(k) {
     if (isDigit(k)) { digitKey(dval(k)); return true; }
     return false;
   }
-  if (k === 'info') { const ch = S.cur || allCh[0], pr = progFor(ch); toast(`ℹ ${ch.num} ${ch.name} — ${pr.title} (${pr.start}–${pr.end})`); return true; }
+  if (k === 'info') { const ch = S.cur || allCh[0], pr = digiNow(ch); toast(`ℹ ${ch.num} ${ch.name} — ${digiFull(pr)} (${pr.start}–${pr.end})`); return true; }
   if (k === 'rew' || k === 'ff' || k === 'playpause') { d.mode = 'live'; d.infobar = true; if (k === 'playpause') d.paused = !d.paused; else d.restartPos = clamp(d.restartPos + (k === 'ff' ? 10 : -10), 0, 100); return true; }
   if (k === 'chup' || k === 'chdown') { chStep(k === 'chup' ? 1 : -1); return true; }
   if (isDigit(k)) { d.mode = 'live'; digitKey(dval(k)); return true; }
 
-  // Menu lateral da app: PROGRAMA · INÍCIO · GUIA TV · FLASHBACK · DEFINIÇÕES (manual p. 123)
+  const isMenuView = DIGI_MENU_VIEWS.includes(d.tab);
+
+  // Menu lateral: PESQUISA · INÍCIO · GUIA TV · CATEGORIAS · FLASHBACK · DEFINIÇÕES (foto p. 123)
   if (d.zone === 'side') {
     if (k === 'up') { d.sideIdx = Math.max(0, (d.sideIdx || 0) - 1); return true; }
     if (k === 'down') { d.sideIdx = Math.min(DIGI_SIDE_ITEMS.length - 1, (d.sideIdx || 0) + 1); return true; }
     if (k === 'ok' || k === 'right') {
       const it = DIGI_SIDE_ITEMS[d.sideIdx || 0];
-      d.tab = it.tab; d.l2Idx = 0; d.zone = 'l2';
+      if (k === 'right' && it.tab === d.tab) { d.zone = d.tab === 1 ? 'l2' : (isMenuView ? 'l2' : 'bar'); return true; }
+      if (it.tab === 1) { digiOpenGuide(d); d.sideIdx = 2; return true; }
+      d.tab = it.tab; d.l2Idx = 0; d.setCol = 0; d.zone = 'l2';
+      if (it.tab === 4 && !d.searchQ) push({ type:'kbd', title:'Pesquisar na DIGI TV (canal ou programa)', value:'', r:1, c:0, onDone:runDigiSearch });
       return true;
     }
-    if (k === 'return') { d.mode = 'live'; return true; }
+    if (k === 'return') { if (isMenuView) d.mode = 'live'; else d.zone = 'bar'; return true; }
     return true;
   }
 
-  // Barra horizontal de separadores (Guia TV | Canais | Flashback)
+  // Pills do topo (Guia TV | Canais | Flashback)
   if (d.zone === 'bar') {
+    if (isMenuView) { // vistas de menu não têm pills: a «barra» é só o cabeçalho
+      if (k === 'down' || k === 'ok') { d.zone = 'l2'; return true; }
+      if (k === 'left') { d.zone = 'side'; return true; }
+      if (k === 'return') { d.mode = 'live'; return true; }
+      return true;
+    }
     const pos = Math.max(0, DIGI_TOP_TABS.findIndex(t => t.tab === d.tab));
     if (k === 'left') {
-      if (pos === 0) { d.zone = 'side'; return true; }
-      d.tab = DIGI_TOP_TABS[pos - 1].tab; return true;
+      if (pos === 0) { d.zone = 'side'; d.sideIdx = DIGI_SIDE_OF_TAB[d.tab]; return true; }
+      d.tab = DIGI_TOP_TABS[pos - 1].tab; d.sideIdx = DIGI_SIDE_OF_TAB[d.tab]; return true;
     }
-    if (k === 'right') {
-      d.tab = DIGI_TOP_TABS[Math.min(DIGI_TOP_TABS.length - 1, pos + 1)].tab; return true;
-    }
+    if (k === 'right') { d.tab = DIGI_TOP_TABS[Math.min(DIGI_TOP_TABS.length - 1, pos + 1)].tab; d.sideIdx = DIGI_SIDE_OF_TAB[d.tab]; return true; }
     if (k === 'down' || k === 'ok') {
-      if (d.tab === 1) { d.zone = (k === 'down') ? 'days' : 'l2'; return true; }
+      if (d.tab === 1) { digiEpgEnsure(d); d.zone = (k === 'down') ? 'days' : 'l2'; if (k === 'ok') d.epgCol = digiEpgNowCol(allCh[clamp(d.l1Idx, 0, allCh.length - 1)], d); return true; }
       d.zone = 'l2';
       return true;
     }
@@ -9293,161 +9700,147 @@ function digiTVKey(k) {
     return true;
   }
 
-  if (d.tab === 6) { // PROGRAMA
-    if (k === 'up') { if (d.l2Idx === 0) d.zone = 'bar'; else d.l2Idx--; return true; }
-    if (k === 'down') { d.l2Idx = Math.min(2, d.l2Idx + 1); return true; }
-    if (k === 'left' || k === 'return') { d.zone = 'side'; return true; }
-    if (k === 'ok') {
-      const cur = S.cur || allCh[0];
-      if (d.l2Idx === 0) { d.playback = null; d.mode = 'live'; d.infobar = true; }
-      else if (d.l2Idx === 1) { d.restartPos = 0; d.playback = { title:progFor(cur).title, day:'Do Início' }; d.mode = 'live'; d.infobar = true; toast('A reproduzir programa desde o início.'); }
-      else digiAudioSubDialog(cur);
-      return true;
-    }
-    return true;
-  }
-
   if (d.tab === 0) { // INÍCIO
-    if (k === 'up') { if (d.homeRow === 0) d.zone = 'bar'; else d.homeRow--; return true; }
-    if (k === 'down') { d.homeRow = Math.min(1, (d.homeRow || 0) + 1); return true; }
-    if (k === 'left') { if ((d.homeCol || 0) === 0) d.zone = 'side'; else d.homeCol--; return true; }
-    if (k === 'right') { d.homeCol = Math.min(3, (d.homeCol || 0) + 1); return true; }
-    if (k === 'return') { d.zone = 'side'; return true; }
+    const nCols = [5, Math.min(5, digiFlashbackRows()[0].items.length)];
+    if (k === 'up') { if ((d.homeRow || 0) === 0) return true; d.homeRow--; return true; }
+    if (k === 'down') { d.homeRow = Math.min(1, (d.homeRow || 0) + 1); d.homeCol = clamp(d.homeCol || 0, 0, nCols[d.homeRow] - 1); return true; }
+    if (k === 'left') { if ((d.homeCol || 0) === 0) { d.zone = 'side'; d.sideIdx = 1; } else d.homeCol--; return true; }
+    if (k === 'right') { d.homeCol = Math.min(nCols[d.homeRow || 0] - 1, (d.homeCol || 0) + 1); return true; }
+    if (k === 'return') { d.zone = 'side'; d.sideIdx = 1; return true; }
     if (k === 'ok') {
-      if (d.homeRow === 0) { const c = allCh[d.homeCol || 0]; if (c) { d.playback = null; tune(c); } }
-      else {
+      if ((d.homeRow || 0) === 0) {
+        const live = digiCatList('Generalistas', allCh).concat(digiCatList('Notícias', allCh).slice(0, 2)).slice(0, 5);
+        const c = live[d.homeCol || 0]; if (c) { d.playback = null; tune(c); }
+      } else {
         const f = digiFlashbackRows()[0].items[d.homeCol || 0];
-        if (f) { d.playback = { title:f.title, day:f.day }; d.restartPos = 8; tune(f.ch); toast(`Flashback (${f.day}): ${f.title}`); }
+        if (f) { tune(f.ch); d.playback = { title:f.title, day:f.day }; d.restartPos = 8; toast(`Flashback (${f.day}): ${f.title}`); }
       }
       return true;
     }
     return true;
   }
 
-  if (d.tab === 1) { // Guia TV (2 níveis acima da grelha: fila dos dias -> separadores)
+  if (d.tab === 1) { // GUIA TV — fila dos dias acima da grelha; grelha: ◄► programa, ▲▼ canal
+    digiEpgEnsure(d);
+    const nDays = DIGI_DAY_OFFS.length;
     if (d.zone === 'days') {
-      if (k === 'left') { if (d.epgDay === 0) d.zone = 'side'; else d.epgDay--; return true; }
-      if (k === 'right') { d.epgDay = Math.min(DIGI_EPG_DAYS.length - 1, d.epgDay + 1); return true; }
+      if (k === 'left') { if (d.epgDay === 0) { d.zone = 'side'; d.sideIdx = 2; } else d.epgDay--; return true; }
+      if (k === 'right') { d.epgDay = Math.min(nDays - 1, d.epgDay + 1); return true; }
       if (k === 'up' || k === 'return') { d.zone = 'bar'; return true; }
-      if (k === 'down' || k === 'ok') { d.zone = 'l2'; d.epgCol = d.epgDay === 6 ? 1 : 0; return true; }
+      if (k === 'down' || k === 'ok') { digiEpgEnsure(d); d.zone = 'l2'; d.epgCol = digiEpgNowCol(allCh[clamp(d.l1Idx, 0, allCh.length - 1)], d); return true; }
       return true;
     }
-    if (k === 'up') { if (d.l1Idx === 0) d.zone = 'days'; else d.l1Idx--; return true; }
-    if (k === 'down') { d.l1Idx = Math.min(allCh.length - 1, d.l1Idx + 1); return true; }
-    if (k === 'left') { if (d.epgCol === 0) d.zone = 'side'; else d.epgCol--; return true; }
-    if (k === 'right') { d.epgCol = Math.min(2, d.epgCol + 1); return true; }
+    d.l1Idx = clamp(d.l1Idx, 0, allCh.length - 1);
+    if (k === 'up') { if (d.l1Idx === 0) d.zone = 'days'; else { digiEpgAlign(d, allCh[d.l1Idx], allCh[d.l1Idx - 1]); d.l1Idx--; } return true; }
+    if (k === 'down') { if (d.l1Idx < allCh.length - 1) { digiEpgAlign(d, allCh[d.l1Idx], allCh[d.l1Idx + 1]); d.l1Idx++; } return true; }
+    if (k === 'left') { if (!digiEpgStep(d, allCh[d.l1Idx], -1)) { d.zone = 'side'; d.sideIdx = 2; } return true; }
+    if (k === 'right') { digiEpgStep(d, allCh[d.l1Idx], 1); return true; }
     if (k === 'return') { d.zone = 'days'; return true; }
     if (k === 'ok') {
-      const c = allCh[d.l1Idx], pr = digiProgInfo(c, d.epgCol - 1, d.epgDay);
-      const isPast = d.epgDay < 6 || (d.epgDay === 6 && d.epgCol === 0);
-      const isNow = d.epgDay === 6 && d.epgCol === 1;
-      if (isPast && c.noFlashback) {
+      const { ch:c, cell } = digiEpgFocused(d, allCh);
+      if (!cell) return true;
+      const x = cell.x, st = digiCellState(x, d.epgDay), dayLbl = digiDayLabel(d.epgDay);
+      const head = `${esc(digiFull(x))}<br><span class="muted">${dayLbl} · ${digiHM(x.s)}–${digiHM(x.e)} · ${x.e - x.s} min</span>`;
+      if (st === 'past' && c.noFlashback) {
         msg(`${c.num} ${c.name} — Sem Flashback`,
-          `${esc(pr.syn)}<br><br><b>Este canal não dispõe do serviço Flashback</b> (manual p.125 — canais sem Flashback: 56, 58, 59, 75, 81, 88, 91, 92 e 93).`,
+          `${head}<br><br><b>Este canal não dispõe do serviço Flashback</b> (manual p.125 — canais sem Flashback: 56, 58, 59, 75, 81, 88, 91, 92 e 93).`,
           [{ label:'Ver em Direto', fn:() => { d.playback = null; tune(c); } }, { label:'Fechar' }]);
         return true;
       }
-      if (isPast) {
-        msg(`${c.num} ${c.name} — ${pr.title}`,
-          `${esc(pr.syn)}<br><br>Emitido em <b>${DIGI_EPG_DAYS[d.epgDay]}</b> (disponível em Flashback até 7 dias).`,
+      if (st === 'past') {
+        msg(`${c.num} ${c.name} — ${x.title}`,
+          `${head}<br><br>Emitido em <b>${dayLbl}</b> (disponível em Flashback até 7 dias).`,
           [
-            { label:'Reproduzir Flashback', fn:() => { d.playback = { title:pr.title, day:DIGI_EPG_DAYS[d.epgDay] }; d.restartPos = 8; tune(c); } },
+            { label:'Reproduzir Flashback', fn:() => { tune(c); d.playback = { title:x.title, day:dayLbl }; d.restartPos = 8; } },
             { label:'Áudio / Legendas', fn:() => digiAudioSubDialog(c) },
             { label:'Fechar' },
           ]);
         return true;
       }
-      if (isNow) {
-        msg(`${c.num} ${c.name} — ${pr.title}`,
-          `${esc(pr.syn)}<br><br>Emissão em direto neste momento.`,
+      if (st === 'now') {
+        msg(`${c.num} ${c.name} — ${x.title}`,
+          `${head}<br><br>Emissão em direto neste momento.`,
           [
             { label:'Ver em Direto', fn:() => { d.playback = null; tune(c); } },
-            { label:'Ver do Início', fn:() => { d.playback = { title:pr.title, day:'Do Início' }; d.restartPos = 0; tune(c); } },
+            { label:'Ver do Início', fn:() => { tune(c); d.playback = { title:x.title, day:'Do Início' }; d.restartPos = 0; } },
             { label:'Áudio / Legendas', fn:() => digiAudioSubDialog(c) },
             { label:'Fechar' },
           ]);
         return true;
       }
-      msg(`${c.num} ${c.name} — ${pr.title}`,
-        `${esc(pr.syn)}<br><br>Programa agendado (${DIGI_EPG_DAYS[d.epgDay]} · ${pr.start}).`,
+      msg(`${c.num} ${c.name} — ${x.title}`,
+        `${head}<br><br>Programa agendado.`,
         [{ label:'Ver canal em Direto', fn:() => { d.playback = null; tune(c); } }, { label:'Fechar' }]);
       return true;
     }
     return true;
   }
 
-  if (d.tab === 2) { // Canais (grelha de logótipos por categoria, SEM fila de dias)
+  if (d.tab === 2) { // CANAIS
     const cats = Object.keys(DIGI_CATS);
-    const list = allCh.filter(DIGI_CATS[cats[d.chCat || 0]]);
+    const list = digiCatList(cats[d.chCat || 0], allCh);
     if (k === 'up') { if ((d.chCat || 0) === 0) d.zone = 'bar'; else { d.chCat--; d.chCol = 0; } return true; }
     if (k === 'down') { d.chCat = Math.min(cats.length - 1, (d.chCat || 0) + 1); d.chCol = 0; return true; }
-    if (k === 'left') { if ((d.chCol || 0) === 0) d.zone = 'side'; else d.chCol--; return true; }
+    if (k === 'left') { if ((d.chCol || 0) === 0) { d.zone = 'side'; d.sideIdx = 3; } else d.chCol--; return true; }
     if (k === 'right') { d.chCol = Math.min(Math.max(0, list.length - 1), (d.chCol || 0) + 1); return true; }
     if (k === 'return') { d.zone = 'bar'; return true; }
     if (k === 'ok') { const c = list[d.chCol || 0]; if (c) { d.playback = null; tune(c); } return true; }
     return true;
   }
 
-  if (d.tab === 3) { // Flashback (Filmes e Séries dos últimos 7 dias, SEM fila de dias)
+  if (d.tab === 3) { // FLASHBACK
     const fbRows = digiFlashbackRows();
-    if (k === 'up') { if ((d.fbRow || 0) === 0) d.zone = 'bar'; else d.fbRow--; return true; }
-    if (k === 'down') { d.fbRow = Math.min(fbRows.length - 1, (d.fbRow || 0) + 1); return true; }
-    if (k === 'left') { if ((d.fbCol || 0) === 0) d.zone = 'side'; else d.fbCol--; return true; }
+    if (k === 'up') { if ((d.fbRow || 0) === 0) d.zone = 'bar'; else { d.fbRow--; d.fbCol = 0; } return true; }
+    if (k === 'down') { if ((d.fbRow || 0) < fbRows.length - 1) { d.fbRow = (d.fbRow || 0) + 1; d.fbCol = 0; } return true; }
+    if (k === 'left') { if ((d.fbCol || 0) === 0) { d.zone = 'side'; d.sideIdx = 4; } else d.fbCol--; return true; }
     if (k === 'right') { d.fbCol = Math.min(fbRows[d.fbRow || 0].items.length - 1, (d.fbCol || 0) + 1); return true; }
     if (k === 'return') { d.zone = 'bar'; return true; }
     if (k === 'ok') {
       const p = fbRows[d.fbRow || 0].items[d.fbCol || 0];
-      if (p) { d.playback = { title:p.title, day:p.day }; d.restartPos = 8; tune(p.ch); toast(`Flashback (${p.day}): ${p.title}`); }
+      if (p) { tune(p.ch); d.playback = { title:p.title, day:p.day }; d.restartPos = 8; toast(`Flashback (${p.day}): ${p.title}`); }
       return true;
     }
     return true;
   }
 
-  if (d.tab === 4) { // Pesquisar
+  if (d.tab === 4) { // PESQUISA
     const hits = digiSearchMatches(d.searchQ);
-    if (k === 'up') { if ((d.searchIdx || 0) === 0) d.zone = 'bar'; else d.searchIdx--; return true; }
+    if (k === 'up') { d.searchIdx = Math.max(0, (d.searchIdx || 0) - 1); return true; }
     if (k === 'down') { d.searchIdx = Math.min(hits.length, (d.searchIdx || 0) + 1); return true; }
-    if (k === 'left' || k === 'return') { d.zone = 'side'; return true; }
+    if (k === 'left' || k === 'return') { d.zone = 'side'; d.sideIdx = 0; return true; }
     if (k === 'ok') {
       if ((d.searchIdx || 0) === 0) {
         push({ type:'kbd', title:'Pesquisar na DIGI TV (canal ou programa)', value:d.searchQ || '', r:1, c:0, onDone:runDigiSearch });
       } else {
         const h = hits[d.searchIdx - 1];
         if (h && h.kind === 'ch') { d.playback = null; tune(h.ch); }
-        else if (h && h.kind === 'fb') { d.playback = { title:h.title, day:h.day }; d.restartPos = 8; tune(h.ch); toast(`Flashback (${h.day}): ${h.title}`); }
+        else if (h && h.kind === 'fb') { tune(h.ch); d.playback = { title:h.title, day:h.day }; d.restartPos = 8; toast(`Flashback (${h.day}): ${h.title}`); }
       }
       return true;
     }
     return true;
   }
 
-  // Definições da App DIGI TV (manual p. 123: Idioma da app | Idioma das legendas | Idioma do áudio | Controlo parental | Terminar sessão)
-  if (k === 'up') { if (d.l2Idx === 0) d.zone = 'bar'; else d.l2Idx--; return true; }
-  if (k === 'down') { d.l2Idx = Math.min(4, d.l2Idx + 1); return true; }
-  if (k === 'left' || k === 'return') { d.zone = 'side'; return true; }
-  if (k === 'ok') {
-    if (d.l2Idx === 0) {
-      const opts = ['Português','English','Español','Română'];
-      push({ type:'picker', title:'Idioma da app', options:opts, idx:Math.max(0, opts.indexOf(S.cfg.digiAppLang)), onPick(o) { S.cfg.digiAppLang = o; toast('Idioma da app: ' + o); } });
-    } else if (d.l2Idx === 1) {
-      const opts = ['Português','Desligadas','Inglês','Espanhol'];
-      push({ type:'picker', title:'Idioma das legendas', options:opts, idx:Math.max(0, opts.indexOf(S.cfg.digiSubLang)), onPick(o) { S.cfg.digiSubLang = o; S.cfg.subs = o !== 'Desligadas'; toast('Idioma das legendas: ' + o); } });
-    } else if (d.l2Idx === 2) {
-      const opts = ['Português','Inglês','Original','Espanhol'];
-      push({ type:'picker', title:'Idioma do áudio', options:opts, idx:Math.max(0, opts.indexOf(S.cfg.digiAudioLang)), onPick(o) { S.cfg.digiAudioLang = o; S.cfg.audioLang = o; toast('Idioma do áudio: ' + o); } });
-    } else if (d.l2Idx === 3) {
-      const ages = ['Desligado','+7','+12','+16','+18'];
-      const nxt = ages[(ages.indexOf(S.cfg.digiParentalAge) + 1) % ages.length];
-      msg('Controlo parental — DIGI TV',
-        `Selecionar faixa etária <b>${nxt}</b>? Nas definições DIGI TV o controlo parental requer a palavra-passe da conta DIGI TV (<code>digimobil.es</code>).`,
-        [{ label:`Aplicar (${nxt})`, fn:() => { S.cfg.digiParentalAge = nxt; S.cfg.parental = nxt !== 'Desligado'; toast(`Controlo parental: ${nxt}`); } }, { label:'Cancelar' }]);
-    } else if (d.l2Idx === 4) {
-      msg('Terminar sessão — DIGI TV',
-        'Pretende encerrar a sessão ativa na app DIGI TV? Ao voltar a abrir será pedido login (PIN com código QR ou e-mail e palavra-passe).',
-        [{ label:'Terminar sessão', fn:() => { digiAppMeta('digitv').needsLogin = true; toast('Sessão DIGI terminada.'); if (isDigiBox()) openHome(); } }, { label:'Cancelar' }]);
-    }
+  // DEFINIÇÕES — 3 colunas: [Idioma · Controlo Parental · Info · Terminar Sessão · Sair] → [Idioma da app/legendas/áudio] → [Espanhol · Inglês · Romeno · Português]
+  d.setCol = d.setCol || 0;
+  if (k === 'up') {
+    if (d.setCol === 0) d.l2Idx = Math.max(0, (d.l2Idx || 0) - 1);
+    else if (d.setCol === 1) d.setSub = Math.max(0, (d.setSub || 0) - 1);
+    else d.setVal = Math.max(0, (d.setVal || 0) - 1);
     return true;
   }
+  if (k === 'down') {
+    if (d.setCol === 0) d.l2Idx = Math.min(DIGI_SET_COL1.length - 1, (d.l2Idx || 0) + 1);
+    else if (d.setCol === 1) d.setSub = Math.min(DIGI_SET_COL2.length - 1, (d.setSub || 0) + 1);
+    else d.setVal = Math.min(DIGI_LANGS.length - 1, (d.setVal || 0) + 1);
+    return true;
+  }
+  if (k === 'right') { if (d.setCol === 0 && d.l2Idx === 0) d.setCol = 1; else if (d.setCol === 1) digiSetOk(d); return true; }
+  if (k === 'left' || k === 'return') {
+    if (d.setCol > 0) { d.setCol--; return true; }
+    d.zone = 'side'; d.sideIdx = 5; return true;
+  }
+  if (k === 'ok') { digiSetOk(d); return true; }
   return true;
 }
 
@@ -10022,7 +10415,6 @@ function setupTVClicks() {
       else if (sub === 'ib') { d.ibIdx = +parts[2]; digiTVKey('ok'); }
       else if (sub === 'audsub') { const cur = S.cur || digiChannels()[0]; if (cur) digiAudioSubDialog(cur); }
       else if (sub === 'side') { d.zone = 'side'; d.sideIdx = +parts[2]; digiTVKey('ok'); }
-      else if (sub === 'prog') { d.zone = 'l2'; d.l2Idx = +parts[2]; digiTVKey('ok'); }
       else if (sub === 'tab') { d.zone = 'bar'; d.tab = +parts[2]; digiTVKey('ok'); }
       else if (sub === 'home') { d.zone = 'l2'; d.homeRow = +parts[2]; d.homeCol = +parts[3]; digiTVKey('ok'); }
       else if (sub === 'day') { d.zone = 'days'; d.epgDay = +parts[2]; digiTVKey('ok'); }
@@ -10031,7 +10423,9 @@ function setupTVClicks() {
       else if (sub === 'fb') { d.zone = 'l2'; d.fbRow = +parts[2]; d.fbCol = +parts[3]; digiTVKey('ok'); }
       else if (sub === 'search') { d.zone = 'l2'; d.searchIdx = 0; digiTVKey('ok'); }
       else if (sub === 'sres') { d.zone = 'l2'; d.searchIdx = +parts[2] + 1; digiTVKey('ok'); }
-      else if (sub === 'set') { d.zone = 'l2'; d.l2Idx = +parts[2]; digiTVKey('ok'); }
+      else if (sub === 'set') { d.zone = 'l2'; d.l2Idx = +parts[2]; d.setCol = 0; digiTVKey('ok'); }
+      else if (sub === 'setsub') { d.zone = 'l2'; d.l2Idx = 0; d.setCol = 1; d.setSub = +parts[2]; digiTVKey('ok'); }
+      else if (sub === 'setval') { d.zone = 'l2'; d.l2Idx = 0; d.setCol = 2; d.setVal = +parts[2]; digiTVKey('ok'); }
       render();
     }
   });
@@ -14066,14 +14460,36 @@ async function runSelfTest() {
     press('ok');
     check('Box DIGI R1A: abrir DIGI TV dentro do Android TV entra em direto', !S.digiBoxInAndroid && !topView() && S.digi.mode === 'live');
 
-    // Guia TV: separadores de topo exatos (Guia TV | Canais | Flashback) + menu lateral (PROGRAMA | INÍCIO | GUIA TV | FLASHBACK | DEFINIÇÕES)
+    // Guia TV: separadores de topo exatos (Guia TV | Canais | Flashback) + fila de dias + grelha temporal (foto p.124)
     press('digiguide');
     const barTabs = [...document.querySelectorAll('#tv .digi-bar .dtab')].map(el => el.textContent.trim());
     check('DIGI TV (manual pp.123-125): separadores no topo são exatamente Guia TV · Canais · Flashback',
       barTabs.join('|') === 'Guia TV|Canais|Flashback', barTabs.join('|'));
-    const sideItems = [...document.querySelectorAll('#tv .digi-side .ds-it')].map(el => el.textContent.trim());
-    check('DIGI TV (manual p.123): menu lateral contém PROGRAMA · INÍCIO · GUIA TV · FLASHBACK · DEFINIÇÕES',
-      sideItems.join('|') === 'PROGRAMA|INÍCIO|GUIA TV|FLASHBACK|DEFINIÇÕES', sideItems.join('|'));
+    check('DIGI TV (foto p.124): vista Guia TV sem menu lateral (só pills no topo)', !$('#tv .digi-side'));
+    {
+      const dayLbls = [...document.querySelectorAll('#tv .epg-day')].map(el => el.textContent.trim());
+      const hojeEl = document.querySelector('#tv .epg-day.sel');
+      const expDay = o => { const t = new Date(); t.setHours(12, 0, 0, 0); t.setDate(t.getDate() + o); return ['Domingo','Segunda-Feira','Terça-Feira','Quarta-Feira','Quinta-Feira','Sexta-Feira','Sábado'][t.getDay()] + ' ' + t.getDate(); };
+      check('Guia TV (foto p.124): fila de 7 dias com nomes reais (…, Ontem, Hoje, Amanhã, …) e «Hoje» destacado',
+        dayLbls.length === 7 && dayLbls[3] === 'Hoje' && dayLbls[2] === 'Ontem' && dayLbls[4] === 'Amanhã' && dayLbls[0] === expDay(-3) && dayLbls[6] === expDay(3) && hojeEl && hojeEl.textContent.trim() === 'Hoje', dayLbls.join('|'));
+      const ticks = [...document.querySelectorAll('#tv .epg-ruler .epg-tick')].map(el => el.textContent.trim());
+      const t0 = Math.floor((new Date().getHours() * 60 + new Date().getMinutes()) / 30) * 30;
+      check('Guia TV (foto p.124): régua de 6 colunas de 30 min a partir da hora atual arredondada',
+        ticks.length === 6 && (t0 > 1440 - 180 || ticks[0] === digiHM(t0)) && ticks.every((t, i) => i === 0 || (+t.slice(0, 2) * 60 + +t.slice(3)) - (+ticks[i - 1].slice(0, 2) * 60 + +ticks[i - 1].slice(3)) === 30), ticks.join('|'));
+      const r0 = digiRowCells(digiChannels()[0], 6, S.digi.epgWin);
+      const sumW = r0.reduce((a, c) => a + c.width, 0);
+      check('Guia TV: células com largura proporcional à duração (soma = 100% da janela) e linha «agora» em Hoje',
+        Math.abs(sumW - 100) < 0.01 && r0.every(c => Math.abs(c.width - (Math.min(c.x.e, S.digi.epgWin + 180) - Math.max(c.x.s, S.digi.epgWin)) / 1.8) < 0.01) && (t0 > 1440 - 180 || !!$('#tv .epg-nowline')), sumW.toFixed(2));
+      check('Guia TV: célula focada a ciano = programa em emissão no canal atual', !!$('#tv .epg-c.foc') && $('#tv .epg-c.foc').classList.contains('now') || t0 > 1440 - 180);
+      const c0 = S.digi.epgCol, l0 = S.digi.l1Idx; press('right');
+      check('Guia TV: ► passa para o programa seguinte do mesmo canal', S.digi.zone === 'l2' && S.digi.l1Idx === l0 && (S.digi.epgCol === c0 + 1 || S.digi.epgWin > t0));
+      press('down');
+      check('Guia TV: ▼ muda de canal mantendo a hora', S.digi.l1Idx === l0 + 1 && S.digi.zone === 'l2');
+      press('up'); press('left');
+      S.digi.zone = 'days'; render(); press('left');
+      check('Guia TV: ◄ na fila dos dias escolhe «Ontem» e a linha «agora» desaparece', S.digi.epgDay === 5 && !$('#tv .epg-nowline') && txt().includes('Ontem'));
+      press('right'); press('down');
+    }
     check('Guia TV: mostra fila horizontal dos dias (Ontem / Hoje / Amanhã) e detalhes do programa',
       S.digi.mode === 'menu' && S.digi.tab === 1 && S.digi.zone === 'l2' && txt().includes('Ontem') && txt().includes('Hoje') && txt().includes('Amanhã'));
     S.digi.l1Idx = 0; render();
@@ -14088,6 +14504,19 @@ async function runSelfTest() {
     press('right'); press('ok');
     check('Canais (manual p.125): abre cartões com logótipos por categoria (Generalistas / Notícias) sem fila de dias',
       S.digi.tab === 2 && S.digi.zone === 'l2' && !!$('#tv .digi-cards') && !!$('#tv .ch-logo') && !$('#tv .epg-days') && txt().includes('Generalistas') && txt().includes('Notícias'));
+    {
+      const hd = [...document.querySelectorAll('#tv .digi-row-hd')].map(e => e.textContent.trim());
+      const gen = digiCatList('Generalistas', digiChannels()).map(c => c.name).join('|');
+      const news = digiCatList('Notícias', digiChannels()).slice(0, 5).map(c => c.name).join('|');
+      const dsp = digiCatList('Desporto', digiChannels()).slice(0, 5).map(c => c.name).join('|');
+      check('Canais (foto p.125): secções Generalistas/Notícias/Desporto com os canais da foto, cartão com programa atual + barra de progresso, sem menu lateral',
+        hd.slice(0, 3).join('|') === 'Generalistas|Notícias|Desporto' && gen === 'RTP1|RTP2|SIC|TVI|RTP África' &&
+        news === 'SIC Notícias|CNN Portugal|Record News|BBC News|CNN International' && dsp === 'Eurosport 1|Eurosport 2|A Bola TV|W-Sport|Fast&Fun Box' &&
+        document.querySelectorAll('#tv .digi-card .ch-pg').length >= 10 && !$('#tv .digi-side'), hd.join('|') + ' / ' + gen + ' / ' + news + ' / ' + dsp);
+      check('Guia TV (foto p.124): primeiras linhas 1 RTP1 · 2 RTP2 · 3 SIC · 4 TVI · 5 SIC Notícias · 6 RTP Notícias · 7 CNN Portugal',
+        digiChannels().slice(0, 7).map(c => c.num + ' ' + c.name).join('|') === '1 RTP1|2 RTP2|3 SIC|4 TVI|5 SIC Notícias|6 RTP Notícias|7 CNN Portugal',
+        digiChannels().slice(0, 8).map(c => c.num + ' ' + c.name).join('|'));
+    }
     press('up');
     check('Canais (cábula PT): ▲ na 1.ª linha de cartões vai direto aos separadores', S.digi.zone === 'bar' && S.digi.tab === 2);
 
@@ -14097,43 +14526,56 @@ async function runSelfTest() {
       S.digi.tab === 3 && S.digi.zone === 'l2' && !!$('#tv .digi-cards') && !$('#tv .epg-days') &&
       txt().includes('Filmes dos últimos 7 dias') && txt().includes('Séries dos últimos 7 dias') &&
       txt().includes('56, 58, 59, 75, 81, 88, 91, 92 e 93'));
+    check('Flashback (foto p.125): cartazes retrato para filmes (títulos da foto) e paisagem para séries, sem imagens externas',
+      document.querySelectorAll('#tv .poster.pt').length >= 7 && document.querySelectorAll('#tv .poster.pl').length >= 6 && !$('#tv .digiapp img') &&
+      ['O Despertar da Força','Johnny English','Jane Goodall: The Hope','Sex and the City: O Filme','O Guarda-Costas e o Assassino','Charade','Jerry Maguire'].every(t => txt().includes(t)));
     press('up');
     check('Flashback (cábula PT): ▲ na 1.ª linha de cartões vai direto aos separadores', S.digi.zone === 'bar' && S.digi.tab === 3);
 
     // Menu lateral -> DEFINIÇÕES da app DIGI TV (manual p.123: Idioma da app · Idioma das legendas · Idioma do áudio)
-    const defSideEl = document.querySelector('#tv [data-tvclick="digi:side:4"]');
+    keys('left','left','left');
+    const sideItems = [...document.querySelectorAll('#tv .digi-side .ds-it')].map(el => el.textContent.trim());
+    check('DIGI TV (foto p.123): menu lateral = PESQUISA · INÍCIO · GUIA TV · CATEGORIAS · FLASHBACK · DEFINIÇÕES (sem PROGRAMA)',
+      S.digi.zone === 'side' && sideItems.join('|') === 'PESQUISA|INÍCIO|GUIA TV|CATEGORIAS|FLASHBACK|DEFINIÇÕES', sideItems.join('|'));
+    const defSideEl = document.querySelector('#tv [data-tvclick="digi:side:5"]');
     if (defSideEl) defSideEl.click();
-    check('Definições da app DIGI TV (manual p.123): contém Idioma da app, Idioma das legendas e Idioma do áudio',
-      S.digi.tab === 5 && txt().includes('Idioma da app') && txt().includes('Idioma das legendas') && txt().includes('Idioma do áudio'));
-    S.digi.l2Idx = 0; S.digi.zone = 'l2'; render();
-    press('ok');
-    check('Definições da app DIGI TV: Idioma da app abre picker e altera valor',
-      topView() && topView().type === 'picker' && txt().includes('Idioma da app'));
-    press('down'); press('ok');
-    check('Definições da app DIGI TV: Idioma da app persistiu (English)', S.cfg.digiAppLang === 'English');
+    const col1 = [...document.querySelectorAll('#tv .dset-col.c1 .dset-p')].map(el => el.textContent.replace(/\s+\S+$/, '').trim());
+    const col3 = [...document.querySelectorAll('#tv .dset-col.c3 .dset-p')].map(el => el.textContent.trim());
+    check('Definições da app DIGI TV (foto p.123): 3 colunas — Idioma/Controlo Parental/Info/Terminar Sessão/Sair → Idioma da app/legendas/áudio → Espanhol/Inglês/Romeno/Português',
+      S.digi.tab === 5 && txt().includes('Definições') && col1.join('|') === 'Idioma|Controlo Parental|Info|Terminar Sessão|Sair' &&
+      txt().includes('Idioma da app') && txt().includes('Idioma das legendas') && txt().includes('Idioma do áudio') && col3.join('|') === 'Espanhol|Inglês|Romeno|Português' && !!$('#tv .digi-side'), col1.join('|') + ' / ' + col3.join('|'));
+    S.digi.l2Idx = 0; S.digi.setCol = 0; S.digi.zone = 'l2'; render();
+    press('ok'); press('ok');
+    check('Definições da app DIGI TV: OK em Idioma → Idioma da app → coluna de valores', S.digi.setCol === 2 && S.digi.setSub === 0 && !!$('#tv .dset-col.c3 .dset-p.foc'));
+    press('up'); press('up'); press('ok');
+    check('Definições da app DIGI TV: Idioma da app persistiu (Inglês)', S.cfg.digiAppLang === 'Inglês');
     S.cfg.digiAppLang = 'Português';
-    S.digi.l2Idx = 1; press('ok');
-    check('Definições da app DIGI TV: Idioma das legendas abre picker',
-      topView() && topView().type === 'picker' && txt().includes('Idioma das legendas'));
-    press('down'); press('ok');
-    check('Definições da app DIGI TV: Idioma das legendas persistiu', S.cfg.digiSubLang === 'Desligadas');
+    press('left'); press('down'); press('ok'); press('up'); press('up'); press('up'); press('ok');
+    check('Definições da app DIGI TV: Idioma das legendas persistiu (Espanhol)', S.cfg.digiSubLang === 'Espanhol' && S.cfg.subs === true);
     S.cfg.digiSubLang = 'Português';
-    S.digi.l2Idx = 2; press('ok');
-    check('Definições da app DIGI TV: Idioma do áudio abre picker',
-      topView() && topView().type === 'picker' && txt().includes('Idioma do áudio'));
-    press('down'); press('ok');
-    check('Definições da app DIGI TV: Idioma do áudio persistiu (Inglês)', S.cfg.digiAudioLang === 'Inglês');
+    $('#tv [data-tvclick="digi:setsub:2"]').click(); $('#tv [data-tvclick="digi:setval:2"]').click();
+    check('Definições da app DIGI TV: Idioma do áudio persistiu (Romeno) por clique', S.cfg.digiAudioLang === 'Romeno' && S.cfg.audioLang === 'Romeno');
     S.cfg.digiAudioLang = 'Português'; S.cfg.audioLang = 'Português';
+    S.digi.setCol = 0; S.digi.l2Idx = 1; render(); press('ok');
+    check('Definições da app DIGI TV: Controlo Parental pede confirmação (palavra-passe da conta)', topView() && topView().type === 'msg' && txt().includes('Controlo Parental'));
+    press('return');
 
-    // Menu lateral -> PROGRAMA
-    const progSideEl = document.querySelector('#tv [data-tvclick="digi:side:0"]');
-    if (progSideEl) progSideEl.click();
-    check('Menu lateral PROGRAMA abre detalhes do programa atual', S.digi.tab === 6 && txt().includes('PROGRAMA'));
+    // Menu lateral: PROGRAMA já não existe (foto p.123)
+    check('Menu lateral sem item PROGRAMA (não existe na foto p.123)', !DIGI_SIDE_ITEMS.some(s => s.label === 'PROGRAMA') && !txt().includes('PROGRAMA'));
 
     // Barra do leitor em emissão em direto: ícones de áudio e legendas no canto inferior direito
     press('digitv');
     check('Barra do leitor DIGI TV: mostra ícones de áudio e legendas no canto inferior direito',
       S.digi.mode === 'live' && S.digi.infobar && !!$('#tv .ib-media-icons') && txt().includes('🔊') && txt().includes('💬'));
+    S.digi.paused = false; render();
+    check('Barra de reprodução (foto p.123): transporte ⏸ ⏮ ⏭ ⏪ ⏩, progresso com horas, pills Desligar · áudio · Legendas, sem cartões de acções',
+      [...document.querySelectorAll('#tv .ib-t')].map(e => e.textContent).join('') === '⏸⏮⏭⏪⏩' && !!$('#tv .ib-pbar') && $('#tv .ib-times').textContent.match(/\d\d:\d\d/g).length === 2 &&
+      txt().includes('Desligar') && txt().includes('Legendas') && !$('#tv .ib-acts') && !txt().includes('Ver do Início'));
+    $('#tv [data-tvclick="digi:ib:1"]').click();
+    check('Barra de reprodução: ⏮ reproduz o programa desde o início (OK-sobre-programa vive na barra)', S.digi.playback && S.digi.playback.day === 'Do Início' && S.digi.restartPos === 0);
+    $('#tv [data-tvclick="digi:ib:5"]').click();
+    check('Barra de reprodução: «Desligar» desliga as legendas', S.cfg.digiSubLang === 'Desligadas' && S.cfg.subs === false);
+    S.cfg.digiSubLang = 'Português'; S.cfg.subs = true; S.digi.playback = null; S.digi.ibIdx = 0;
 
     // Guia TV: canal #56 Bom Som sem serviço Flashback (manual p.125)
     press('digiguide');
@@ -14575,10 +15017,10 @@ async function runSelfTest() {
 
     // 16c) Todas as 5 marcas de Boxes: DIGI R1A/R2A, Xiaomi, Apple TV, Chromecast, Amazon Fire TV
     // Box DIGI: Definições dentro da app DIGI TV pelo menu lateral (manual p. 123: Idioma da app, Idioma das legendas, Idioma do áudio)
-    selectGen('digi-r1a'); press('digitv'); press('return'); keys('left','down','down','ok');
-    check('Box DIGI: Definições da app DIGI TV incluem Idioma da app, Idioma das legendas, Idioma do áudio, Controlo parental e Terminar sessão (sem Qualidade/Versão inventadas)',
+    selectGen('digi-r1a'); press('digitv'); press('return'); keys('left','down','down','down','ok');
+    check('Box DIGI: Definições da app DIGI TV incluem Idioma da app, Idioma das legendas, Idioma do áudio, Controlo Parental e Terminar Sessão (sem Qualidade/Versão inventadas)',
       txt().includes('Idioma da app') && txt().includes('Idioma das legendas') && txt().includes('Idioma do áudio') &&
-      txt().includes('Controlo parental') && txt().includes('Terminar sessão') &&
+      txt().includes('Controlo Parental') && txt().includes('Terminar Sessão') &&
       !txt().includes('Qualidade de Vídeo') && !txt().includes('Versão da App DIGI TV'));
 
     // Xiaomi Box (ATV + GTV): gestão individual de apps + Resolução + HDR + Privacidade
