@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="pt" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" href="data:," />
+    <title>Tradutor em Tempo Real</title>
+    <script>
+      /* Day/night by the visitor's local time, set before first paint:
+         light 07:00–19:00, dark 19:00–07:00. */
+      (function () {
+        var h = new Date().getHours();
+        var theme = (h >= 7 && h < 19) ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.style.colorScheme = theme;
+      })();
+    </script>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      /* ---- DIGI TV visual language: deep navy, cyan focus, pill buttons ---- */
+      :root, :root[data-theme="dark"] {
+        --bg-1: #082444;
+        --bg-2: #030e1d;
+        --panel: #0b2c50;
+        --panel-soft: #0e3560;
+        --field: #071c36;
+        --ink: #eef6fd;
+        --ink-soft: #9db9d4;
+        --line: #1d4a75;
+        --cyan: #22c8ee;
+        --cyan-strong: #4fd6f5;
+        --cyan-ink: #03263a;
+        --ok: #2fbf71;
+        --err: #ff9d94;
+        --shadow: 0 2px 6px rgba(0, 0, 0, .35), 0 14px 34px rgba(0, 0, 0, .35);
+      }
+      :root[data-theme="light"] {
+        --bg-1: #f4f9fc;
+        --bg-2: #d9e9f4;
+        --panel: #ffffff;
+        --panel-soft: #e9f3fa;
+        --field: #ffffff;
+        --ink: #0a2c4e;
+        --ink-soft: #4c6a86;
+        --line: #b9d2e4;
+        --cyan: #0090c4;
+        --cyan-strong: #0077a8;
+        --cyan-ink: #ffffff;
+        --ok: #177245;
+        --err: #b3261e;
+        --shadow: 0 2px 6px rgba(10, 44, 78, .08), 0 14px 34px rgba(10, 44, 78, .10);
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: linear-gradient(155deg, var(--bg-1) 0%, var(--bg-2) 78%);
+        background-attachment: fixed;
+        color: var(--ink);
+        font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      main {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 14px 16px 40px;
+      }
+
+      /* ---------- Top bar: DIGI TV + clock ---------- */
+      .topbar {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 8px 2px 18px;
+      }
+      .logo {
+        font-size: 1.7rem;
+        font-weight: 800;
+        letter-spacing: .01em;
+        line-height: 1;
+        color: var(--ink);
+        user-select: none;
+      }
+      .logo .tv { color: var(--cyan); }
+      .logo .tag {
+        display: block;
+        margin-top: 5px;
+        font-size: .78rem;
+        font-weight: 600;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+      .clock {
+        text-align: right;
+        line-height: 1.15;
+      }
+      .clock .time {
+        font-size: 1.7rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: var(--ink);
+      }
+      .clock .date {
+        font-size: .82rem;
+        color: var(--ink-soft);
+        text-transform: capitalize;
+      }
+
+      /* ---------- Language picker (pills) ---------- */
+      .langbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+      .langbar .lbl {
+        font-weight: 600;
+        color: var(--ink-soft);
+        margin-right: 2px;
+      }
+      .langopts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .langbtn {
+        appearance: none;
+        border: 1.5px solid var(--line);
+        background: var(--panel);
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 9px 18px;
+        min-height: 44px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .langbtn .code {
+        font-size: .78rem;
+        font-weight: 700;
+        letter-spacing: .04em;
+        opacity: .65;
+        margin-right: 6px;
+      }
+      .langbtn[aria-pressed="true"] {
+        background: var(--cyan);
+        border-color: var(--cyan);
+        color: var(--cyan-ink);
+      }
+      .langbtn[aria-pressed="true"] .code { opacity: .8; }
+      .langbtn:focus-visible, button:focus-visible, textarea:focus-visible {
+        outline: 3px solid var(--cyan);
+        outline-offset: 2px;
+      }
+
+      /* ---------- Panels ---------- */
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        padding: 18px;
+        margin-bottom: 18px;
+      }
+      .panel-head {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 8px 12px;
+        margin-bottom: 12px;
+      }
+      .step {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--cyan);
+        color: var(--cyan-ink);
+        font-weight: 800;
+        font-size: .9rem;
+        flex: none;
+        align-self: center;
+      }
+      .panel-head h2 {
+        margin: 0;
+        font-size: 1.18rem;
+        line-height: 1.25;
+      }
+      .detected {
+        margin-left: auto;
+        font-size: .85rem;
+        color: var(--ink-soft);
+      }
+      .detected strong { color: var(--cyan); }
+
+      label.field-label {
+        display: block;
+        font-size: .88rem;
+        font-weight: 600;
+        color: var(--ink-soft);
+        margin-bottom: 6px;
+      }
+      textarea {
+        width: 100%;
+        min-height: 110px;
+        resize: vertical;
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        background: var(--field);
+        color: var(--ink);
+        font: inherit;
+        padding: 12px 14px;
+      }
+      textarea::placeholder { color: var(--ink-soft); }
+      textarea:focus {
+        border-color: var(--cyan);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--cyan) 30%, transparent);
+        outline: none;
+      }
+      .meta-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 6px;
+        min-height: 1.4em;
+      }
+      .count { font-size: .8rem; color: var(--ink-soft); }
+      .clear-btn {
+        appearance: none;
+        border: 1.5px solid var(--line);
+        background: transparent;
+        color: var(--ink);
+        font: inherit;
+        font-size: .85rem;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 5px 14px;
+        min-height: 36px;
+        border-radius: 999px;
+      }
+      .clear-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
+      .arrow {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 14px 2px 10px;
+        color: var(--cyan);
+        font-size: .88rem;
+        font-weight: 700;
+      }
+      .arrow svg { flex: none; }
+      .arrow .rule { flex: 1; height: 1px; background: var(--line); }
+
+      .output {
+        background: var(--panel-soft);
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 14px;
+        min-height: 96px;
+        white-space: pre-wrap;
+        overflow-wrap: break-word;
+        font-size: 1.05rem;
+      }
+      .output.empty { color: var(--ink-soft); font-size: 1rem; }
+      .status {
+        font-size: .85rem;
+        min-height: 1.3em;
+        margin-top: 8px;
+        color: var(--ink-soft);
+      }
+      .status.busy { color: var(--cyan); }
+      .status.error { color: var(--err); }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .btn {
+        appearance: none;
+        border-radius: 999px;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+        min-height: 48px;
+        padding: 10px 22px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .btn-copy {
+        background: var(--cyan);
+        border: 1.5px solid var(--cyan);
+        color: var(--cyan-ink);
+        font-size: 1.02rem;
+      }
+      .btn-copy:hover { background: var(--cyan-strong); border-color: var(--cyan-strong); }
+      .btn-copy.copied { background: var(--ok); border-color: var(--ok); color: #fff; }
+      .btn:disabled { opacity: .45; cursor: default; }
+
+      /* Reply panel is the main field: bigger writing area. */
+      .panel-main textarea { min-height: 160px; }
+      /* Client-message panel stays fully visible, just more compact. */
+      .panel-compact textarea { min-height: 64px; }
+      .panel-compact .output { min-height: 56px; }
+
+      footer {
+        color: var(--ink-soft);
+        font-size: .85rem;
+        text-align: center;
+        padding: 4px 8px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <!-- DIGI TV top bar -->
+      <div class="topbar">
+        <div class="logo" aria-label="DIGI">DIGI<span class="tag">Tradutor</span></div>
+        <div class="clock" aria-label="Hora atual">
+          <div class="time" id="clock-time">--:--</div>
+          <div class="date" id="clock-date"></div>
+        </div>
+      </div>
+
+      <!-- Client language: drives both directions -->
+      <div class="langbar" role="group" aria-label="Língua do cliente">
+        <span class="lbl" id="langbar-lbl">Língua do cliente:</span>
+        <div class="langopts" role="group" aria-labelledby="langbar-lbl">
+          <button type="button" class="langbtn" data-lang="es" aria-pressed="true"><span class="code">ES</span>Español</button>
+          <button type="button" class="langbtn" data-lang="fr" aria-pressed="false"><span class="code">FR</span>Français</button>
+          <button type="button" class="langbtn" data-lang="en" aria-pressed="false"><span class="code">EN</span>English</button>
+          <button type="button" class="langbtn" data-lang="it" aria-pressed="false"><span class="code">IT</span>Italiano</button>
+        </div>
+      </div>
+
+      <!-- Step 1: client message -> Portuguese -->
+      <section class="panel panel-compact" aria-labelledby="h-in">
+        <div class="panel-head">
+          <span class="step" aria-hidden="true">1</span>
+          <h2 id="h-in">Mensagem</h2>
+          <span class="detected" id="detected" aria-live="polite"></span>
+        </div>
+        <label class="field-label" for="in-text">Cola aqui a mensagem que o cliente te enviou</label>
+        <textarea id="in-text" placeholder="Cola a mensagem do cliente…" autocomplete="off" spellcheck="false"></textarea>
+        <div class="meta-row">
+          <span class="count" id="in-count"></span>
+          <button type="button" class="clear-btn" id="in-clear">Limpar</button>
+        </div>
+        <div class="arrow" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v14"/><path d="m6 13 6 6 6-6"/></svg>
+          <span>Tradução em português</span>
+          <span class="rule"></span>
+        </div>
+        <div class="output empty" id="in-out" aria-live="polite">A tradução aparece aqui, enquanto escreves ou colas.</div>
+        <p class="status" id="in-status" aria-live="polite"></p>
+        <div class="actions">
+          <button type="button" class="btn btn-copy" id="in-copy" disabled>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copiar tradução</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Step 2: reply in Portuguese -> client language -->
+      <section class="panel panel-main" aria-labelledby="h-out">
+        <div class="panel-head">
+          <span class="step" aria-hidden="true">2</span>
+          <h2 id="h-out">Resposta</h2>
+        </div>
+        <label class="field-label" for="out-text">Escreve a resposta em português — sai traduzida, pronta a enviar</label>
+        <textarea id="out-text" lang="pt" placeholder="Escreve aqui a tua resposta em português…" autocomplete="off"></textarea>
+        <div class="meta-row">
+          <span class="count" id="out-count"></span>
+          <button type="button" class="clear-btn" id="out-clear">Limpar</button>
+        </div>
+        <div class="arrow" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v14"/><path d="m6 13 6 6 6-6"/></svg>
+          <span id="out-arrow-label">Tradução em español</span>
+          <span class="rule"></span>
+        </div>
+        <div class="output empty" id="out-out" aria-live="polite">A tradução aparece aqui, enquanto escreves.</div>
+        <p class="status" id="out-status" aria-live="polite"></p>
+        <div class="actions">
+          <button type="button" class="btn btn-copy" id="out-copy" disabled>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copiar tradução para enviar</span>
+          </button>
+        </div>
+      </section>
+
+      <footer>Tradução automática — revê nomes, números e datas antes de enviares a resposta ao cliente.</footer>
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+
+        /* ---------- Clock + automatic day/night (07:00–19:00 = light) ---------- */
+        function applyTheme() {
+          var h = new Date().getHours();
+          var theme = (h >= 7 && h < 19) ? "light" : "dark";
+          if (document.documentElement.getAttribute("data-theme") !== theme) {
+            document.documentElement.setAttribute("data-theme", theme);
+            document.documentElement.style.colorScheme = theme;
+          }
+        }
+        function tickClock() {
+          var now = new Date();
+          var hh = String(now.getHours()).padStart(2, "0");
+          var mm = String(now.getMinutes()).padStart(2, "0");
+          document.getElementById("clock-time").textContent = hh + ":" + mm;
+          try {
+            document.getElementById("clock-date").textContent =
+              now.toLocaleDateString("pt-PT", { weekday: "long", day: "numeric", month: "long" });
+          } catch (e) { /* sem data localizada */ }
+          applyTheme();
+        }
+        tickClock();
+        setInterval(tickClock, 1000);
+
+        /* ---------- Translation ---------- */
+        var LANGS = {
+          es: { name: "español", label: "Español" },
+          fr: { name: "francês", label: "Français" },
+          en: { name: "inglês", label: "English" },
+          it: { name: "italiano", label: "Italiano" },
+          pt: { name: "português", label: "Português" }
+        };
+        var clientLang = "es";
+        var API = "https://translate.googleapis.com/translate_a/single";
+
+        function $(id) { return document.getElementById(id); }
+
+        /* Split long text into chunks the API accepts, at sentence/line breaks. */
+        function chunkText(text, max) {
+          var chunks = [], rest = text;
+          while (rest.length > max) {
+            var slice = rest.slice(0, max);
+            var cut = Math.max(
+              slice.lastIndexOf("\n"),
+              slice.lastIndexOf(". "),
+              slice.lastIndexOf("! "),
+              slice.lastIndexOf("? "),
+              slice.lastIndexOf(" ")
+            );
+            if (cut < max * 0.4) cut = max;
+            chunks.push(rest.slice(0, cut + (cut < rest.length && rest[cut] === " " ? 0 : 1)).trimEnd());
+            rest = rest.slice(cut + 1).trimStart();
+          }
+          if (rest) chunks.push(rest);
+          return chunks.filter(function (c) { return c.length > 0; });
+        }
+
+        function translateChunk(text, sl, tl, signal) {
+          var url = API + "?client=gtx&sl=" + encodeURIComponent(sl) +
+                    "&tl=" + encodeURIComponent(tl) + "&dt=t&q=" + encodeURIComponent(text);
+          return fetch(url, { signal: signal }).then(function (r) {
+            if (!r.ok) throw new Error("http " + r.status);
+            return r.json();
+          }).then(function (data) {
+            var out = "";
+            if (data && data[0]) {
+              for (var i = 0; i < data[0].length; i++) {
+                if (data[0][i] && data[0][i][0]) out += data[0][i][0];
+              }
+            }
+            return { text: out, detected: data && data[2] ? data[2] : null };
+          });
+        }
+
+        function translate(text, sl, tl, signal) {
+          var chunks = chunkText(text, 1200);
+          var detected = null;
+          var jobs = chunks.map(function (c) {
+            return translateChunk(c, sl, tl, signal).then(function (r) {
+              if (!detected && r.detected) detected = r.detected;
+              return r.text;
+            });
+          });
+          return Promise.all(jobs).then(function (parts) {
+            return { text: parts.join(" "), detected: detected };
+          });
+        }
+
+        /* One live-translation controller per panel. */
+        function makePanel(cfg) {
+          var timer = null, seq = 0, ctrl = null;
+          var lastGood = "";
+
+          function setOutput(text) {
+            if (text) {
+              cfg.out.textContent = text;
+              cfg.out.classList.remove("empty");
+              cfg.copy.disabled = false;
+            } else {
+              cfg.out.textContent = cfg.placeholder;
+              cfg.out.classList.add("empty");
+              cfg.copy.disabled = true;
+            }
+          }
+          function setStatus(msg, cls) {
+            cfg.status.textContent = msg || "";
+            cfg.status.className = "status" + (cls ? " " + cls : "");
+          }
+          function updateCount() {
+            var n = cfg.input.value.length;
+            cfg.count.textContent = n ? n + (n === 1 ? " carácter" : " caracteres") : "";
+          }
+          function run() {
+            var text = cfg.input.value.trim();
+            updateCount();
+            if (!text) {
+              seq++;
+              if (ctrl) ctrl.abort();
+              lastGood = "";
+              setOutput("");
+              setStatus("");
+              if (cfg.onEmpty) cfg.onEmpty();
+              return;
+            }
+            setStatus("A traduzir…", "busy");
+            var mySeq = ++seq;
+            if (ctrl) ctrl.abort();
+            ctrl = ("AbortController" in window) ? new AbortController() : null;
+            var pair = cfg.pair();
+            translate(text, pair.sl, pair.tl, ctrl ? ctrl.signal : undefined)
+              .then(function (res) {
+                if (mySeq !== seq) return;
+                lastGood = res.text;
+                setOutput(res.text);
+                setStatus("");
+                if (cfg.onDone) cfg.onDone(res);
+              })
+              .catch(function (err) {
+                if (mySeq !== seq) return;
+                if (err && err.name === "AbortError") return;
+                if (lastGood) setOutput(lastGood);
+                setStatus("Não foi possível traduzir agora — verifica a ligação à internet e continua a escrever.", "error");
+              });
+          }
+          function schedule() {
+            if (timer) clearTimeout(timer);
+            timer = setTimeout(run, 450);
+          }
+          cfg.input.addEventListener("input", schedule);
+          cfg.clear.addEventListener("click", function () {
+            cfg.input.value = "";
+            run();
+            cfg.input.focus();
+          });
+          cfg.copy.addEventListener("click", function () {
+            var text = cfg.out.classList.contains("empty") ? "" : cfg.out.textContent;
+            if (text) copyText(text, cfg.copy);
+          });
+          return { run: run, refresh: schedule };
+        }
+
+        function copyText(text, btn) {
+          function done() {
+            var span = btn.querySelector("span");
+            var old = span.textContent;
+            btn.classList.add("copied");
+            span.textContent = "Copiado";
+            setTimeout(function () {
+              btn.classList.remove("copied");
+              span.textContent = old;
+            }, 1800);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+          } else { fallback(); }
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); } catch (e) { /* sem cópia disponível */ }
+            document.body.removeChild(ta);
+          }
+        }
+
+        var detectedEl = $("detected");
+        makePanel({
+          input: $("in-text"), out: $("in-out"), status: $("in-status"),
+          count: $("in-count"), clear: $("in-clear"), copy: $("in-copy"),
+          placeholder: "A tradução aparece aqui, enquanto escreves ou colas.",
+          pair: function () { return { sl: "auto", tl: "pt" }; },
+          onDone: function (res) {
+            var d = res.detected;
+            if (d && LANGS[d]) {
+              detectedEl.innerHTML = "Detetado: <strong>" + LANGS[d].label + "</strong>";
+            } else {
+              detectedEl.textContent = "";
+            }
+          },
+          onEmpty: function () { detectedEl.textContent = ""; }
+        });
+
+        var outPanel = makePanel({
+          input: $("out-text"), out: $("out-out"), status: $("out-status"),
+          count: $("out-count"), clear: $("out-clear"), copy: $("out-copy"),
+          placeholder: "A tradução aparece aqui, enquanto escreves.",
+          pair: function () { return { sl: "pt", tl: clientLang }; }
+        });
+
+        /* Language picker */
+        var langBtns = document.querySelectorAll(".langbtn");
+        function setLang(code) {
+          clientLang = code;
+          for (var i = 0; i < langBtns.length; i++) {
+            langBtns[i].setAttribute("aria-pressed", langBtns[i].getAttribute("data-lang") === code ? "true" : "false");
+          }
+          $("out-arrow-label").textContent = "Tradução em " + LANGS[code].name;
+          outPanel.refresh();
+        }
+        for (var i = 0; i < langBtns.length; i++) {
+          langBtns[i].addEventListener("click", function () { setLang(this.getAttribute("data-lang")); });
+        }
+      })();
+    </script>
+  </body>
+</html>
