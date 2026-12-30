@@ -1,0 +1,1152 @@
+<!doctype html>
+<html lang="pt" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" href="data:," />
+    <title>Tradutor em Tempo Real</title>
+    <script>
+      /* Day/night by the visitor's local time, set before first paint:
+         light 07:00–19:00, dark 19:00–07:00. */
+      (function () {
+        var h = new Date().getHours();
+        var theme = (h >= 7 && h < 19) ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.style.colorScheme = theme;
+      })();
+    </script>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      /* ---- DIGI TV visual language: deep navy, cyan focus, pill buttons ---- */
+      :root, :root[data-theme="dark"] {
+        --bg-1: #082444;
+        --bg-2: #030e1d;
+        --panel: #0b2c50;
+        --panel-soft: #0e3560;
+        --field: #071c36;
+        --ink: #eef6fd;
+        --ink-soft: #9db9d4;
+        --line: #1d4a75;
+        --cyan: #22c8ee;
+        --cyan-strong: #4fd6f5;
+        --cyan-ink: #03263a;
+        --ok: #2fbf71;
+        --err: #ff9d94;
+        --shadow: 0 2px 6px rgba(0, 0, 0, .35), 0 14px 34px rgba(0, 0, 0, .35);
+      }
+      :root[data-theme="light"] {
+        --bg-1: #f4f9fc;
+        --bg-2: #d9e9f4;
+        --panel: #ffffff;
+        --panel-soft: #e9f3fa;
+        --field: #ffffff;
+        --ink: #0a2c4e;
+        --ink-soft: #4c6a86;
+        --line: #b9d2e4;
+        --cyan: #0090c4;
+        --cyan-strong: #0077a8;
+        --cyan-ink: #ffffff;
+        --ok: #177245;
+        --err: #b3261e;
+        --shadow: 0 2px 6px rgba(10, 44, 78, .08), 0 14px 34px rgba(10, 44, 78, .10);
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: linear-gradient(155deg, var(--bg-1) 0%, var(--bg-2) 78%);
+        background-attachment: fixed;
+        color: var(--ink);
+        font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      main {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 14px 16px 40px;
+      }
+
+      /* ---------- Two panels side by side on wide screens ---------- */
+      .cols { display: block; }
+      @media (min-width: 900px) {
+        main {
+          max-width: 1240px;
+          height: 100vh;
+          height: 100dvh;
+          display: flex;
+          flex-direction: column;
+          padding-bottom: 16px;
+        }
+        .cols {
+          flex: 1;
+          min-height: 0;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 18px;
+          align-items: stretch;
+        }
+        .cols .panel {
+          margin-bottom: 0;
+          display: flex;
+          flex-direction: column;
+          min-height: 0;
+        }
+        /* Both writing areas and outputs share the row height equally. */
+        .cols textarea,
+        .cols .panel-main textarea,
+        .cols .panel-compact textarea {
+          flex: 1 1 0;
+          min-height: 0;
+          resize: none;
+        }
+        .cols .output,
+        .cols .panel-compact .output {
+          flex: 1 1 0;
+          min-height: 0;
+          overflow-y: auto;
+        }
+        .cols .actions { margin-top: auto; padding-top: 12px; }
+        footer { flex: none; }
+      }
+
+      /* ---------- Stacked but compact on narrow screens ---------- */
+      @media (max-width: 899px) {
+        main { padding: 10px 12px 28px; }
+        .topbar { padding-bottom: 12px; }
+        .langbar { margin-bottom: 12px; }
+        .panel { padding: 14px; margin-bottom: 12px; }
+        .panel-main textarea { min-height: 110px; }
+        .panel-compact textarea { min-height: 56px; }
+        .output { min-height: 64px; }
+        .panel-compact .output { min-height: 48px; }
+        .arrow { margin: 10px 2px 8px; }
+      }
+
+      /* ---------- Top bar: DIGI TV + clock ---------- */
+      .topbar {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 8px 2px 18px;
+      }
+      .logo {
+        font-size: 1.7rem;
+        font-weight: 800;
+        letter-spacing: .01em;
+        line-height: 1;
+        color: var(--ink);
+        user-select: none;
+      }
+      .logo .tv { color: var(--cyan); }
+      .logo .tag {
+        display: block;
+        margin-top: 5px;
+        font-size: .78rem;
+        font-weight: 600;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+      .clock {
+        text-align: right;
+        line-height: 1.15;
+      }
+      .clock .time {
+        font-size: 1.7rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: var(--ink);
+      }
+      .clock .date {
+        font-size: .82rem;
+        color: var(--ink-soft);
+        text-transform: capitalize;
+      }
+
+      /* ---------- Language picker (pills) ---------- */
+      .langbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+      .langbar .lbl {
+        font-weight: 600;
+        color: var(--ink-soft);
+        margin-right: 2px;
+      }
+      .langopts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .langbtn {
+        appearance: none;
+        border: 1.5px solid var(--line);
+        background: var(--panel);
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 9px 18px;
+        min-height: 44px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .langbtn .code {
+        font-size: .78rem;
+        font-weight: 700;
+        letter-spacing: .04em;
+        opacity: .65;
+        margin-right: 6px;
+      }
+      .langbtn[aria-pressed="true"] {
+        background: var(--cyan);
+        border-color: var(--cyan);
+        color: var(--cyan-ink);
+      }
+      .langbtn[aria-pressed="true"] .code { opacity: .8; }
+      .langbtn:focus-visible, button:focus-visible, textarea:focus-visible {
+        outline: 3px solid var(--cyan);
+        outline-offset: 2px;
+      }
+
+      /* ---------- Panels ---------- */
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        padding: 18px;
+        margin-bottom: 18px;
+      }
+      .panel-head {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 8px 12px;
+        margin-bottom: 12px;
+      }
+      .step {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--cyan);
+        color: var(--cyan-ink);
+        font-weight: 800;
+        font-size: .9rem;
+        flex: none;
+        align-self: center;
+      }
+      .panel-head h2 {
+        margin: 0;
+        font-size: 1.18rem;
+        line-height: 1.25;
+      }
+      .detected {
+        margin-left: auto;
+        font-size: .85rem;
+        color: var(--ink-soft);
+      }
+      .detected strong { color: var(--cyan); }
+
+      label.field-label {
+        display: block;
+        font-size: .88rem;
+        font-weight: 600;
+        color: var(--ink-soft);
+        margin-bottom: 6px;
+      }
+      textarea {
+        width: 100%;
+        min-height: 110px;
+        resize: vertical;
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        background: var(--field);
+        color: var(--ink);
+        font: inherit;
+        padding: 12px 14px;
+      }
+      textarea::placeholder { color: var(--ink-soft); }
+      textarea:focus {
+        border-color: var(--cyan);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--cyan) 30%, transparent);
+        outline: none;
+      }
+      .meta-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 6px;
+        min-height: 1.4em;
+      }
+      .count { font-size: .8rem; color: var(--ink-soft); }
+      .clear-btn {
+        appearance: none;
+        border: 1.5px solid var(--line);
+        background: transparent;
+        color: var(--ink);
+        font: inherit;
+        font-size: .85rem;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 5px 14px;
+        min-height: 36px;
+        border-radius: 999px;
+      }
+      .clear-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
+      .arrow {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 14px 2px 10px;
+        color: var(--cyan);
+        font-size: .88rem;
+        font-weight: 700;
+      }
+      .arrow svg { flex: none; }
+      .arrow .rule { flex: 1; height: 1px; background: var(--line); }
+
+      .output {
+        background: var(--panel-soft);
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 14px;
+        min-height: 96px;
+        white-space: pre-wrap;
+        overflow-wrap: break-word;
+        font-size: 1.05rem;
+      }
+      .output.empty { color: var(--ink-soft); font-size: 1rem; }
+      .output.updating { opacity: .55; }
+      .status {
+        font-size: .85rem;
+        min-height: 1.3em;
+        margin-top: 8px;
+        color: var(--ink-soft);
+      }
+      .status.busy { color: var(--cyan); }
+      .status.error { color: var(--err); }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .btn {
+        appearance: none;
+        border-radius: 999px;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+        min-height: 48px;
+        padding: 10px 22px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .btn-copy {
+        background: var(--cyan);
+        border: 1.5px solid var(--cyan);
+        color: var(--cyan-ink);
+        font-size: 1.02rem;
+      }
+      .btn-copy:hover { background: var(--cyan-strong); border-color: var(--cyan-strong); }
+      .btn-copy.copied { background: var(--ok); border-color: var(--ok); color: #fff; }
+      .btn:disabled { opacity: .45; cursor: default; }
+
+      /* Reply panel is the main field: bigger writing area. */
+      .panel-main textarea { min-height: 160px; }
+      /* Client-message panel stays fully visible, just more compact. */
+      .panel-compact textarea { min-height: 64px; }
+      .panel-compact .output { min-height: 56px; }
+
+      footer {
+        color: var(--ink-soft);
+        font-size: .85rem;
+        text-align: center;
+        padding: 4px 8px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <!-- DIGI TV top bar -->
+      <div class="topbar">
+        <div class="logo" aria-label="DIGI">DIGI<span class="tag">Tradutor</span></div>
+        <div class="clock" aria-label="Hora atual">
+          <div class="time" id="clock-time">--:--</div>
+          <div class="date" id="clock-date"></div>
+        </div>
+      </div>
+
+      <!-- Client language: drives both directions -->
+      <div class="langbar" role="group" aria-label="Língua do cliente">
+        <span class="lbl" id="langbar-lbl">Língua do cliente:</span>
+        <div class="langopts" role="group" aria-labelledby="langbar-lbl">
+          <button type="button" class="langbtn" data-lang="es" aria-pressed="true"><span class="code">ES</span>Español</button>
+          <button type="button" class="langbtn" data-lang="fr" aria-pressed="false"><span class="code">FR</span>Français</button>
+          <button type="button" class="langbtn" data-lang="en" aria-pressed="false"><span class="code">EN</span>English</button>
+          <button type="button" class="langbtn" data-lang="it" aria-pressed="false"><span class="code">IT</span>Italiano</button>
+        </div>
+      </div>
+
+      <div class="cols">
+      <!-- Step 1: client message -> Portuguese -->
+      <section class="panel panel-compact" aria-labelledby="h-in">
+        <div class="panel-head">
+          <span class="step" aria-hidden="true">1</span>
+          <h2 id="h-in">Mensagem</h2>
+          <span class="detected" id="detected" aria-live="polite"></span>
+        </div>
+        <label class="field-label" for="in-text">Cola aqui a mensagem que o cliente te enviou</label>
+        <textarea id="in-text" placeholder="Cola a mensagem do cliente…" autocomplete="off" spellcheck="false"></textarea>
+        <div class="meta-row">
+          <span class="count" id="in-count"></span>
+          <button type="button" class="clear-btn" id="in-clear">Limpar</button>
+        </div>
+        <div class="arrow" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v14"/><path d="m6 13 6 6 6-6"/></svg>
+          <span>Tradução em português</span>
+          <span class="rule"></span>
+        </div>
+        <div class="output empty" id="in-out" aria-live="polite">A tradução aparece aqui, enquanto escreves ou colas.</div>
+        <p class="status" id="in-status" aria-live="polite"></p>
+        <div class="actions">
+          <button type="button" class="btn btn-copy" id="in-copy" disabled>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copiar tradução</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Step 2: reply in Portuguese -> client language -->
+      <section class="panel panel-main" aria-labelledby="h-out">
+        <div class="panel-head">
+          <span class="step" aria-hidden="true">2</span>
+          <h2 id="h-out">Resposta</h2>
+        </div>
+        <label class="field-label" for="out-text">Escreve a resposta em português — sai traduzida, pronta a enviar</label>
+        <textarea id="out-text" lang="pt" placeholder="Escreve aqui a tua resposta em português…" autocomplete="off"></textarea>
+        <div class="meta-row">
+          <span class="count" id="out-count"></span>
+          <button type="button" class="clear-btn" id="out-clear">Limpar</button>
+        </div>
+        <div class="arrow" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v14"/><path d="m6 13 6 6 6-6"/></svg>
+          <span id="out-arrow-label">Tradução em español</span>
+          <span class="rule"></span>
+        </div>
+        <div class="output empty" id="out-out" aria-live="polite">A tradução aparece aqui, enquanto escreves.</div>
+        <p class="status" id="out-status" aria-live="polite"></p>
+        <div class="actions">
+          <button type="button" class="btn btn-copy" id="out-copy" disabled>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copiar tradução para enviar</span>
+          </button>
+        </div>
+      </section>
+      </div>
+
+      <footer>Tradução automática — revê nomes, números e datas antes de enviares a resposta ao cliente.</footer>
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+
+        /* ---------- Clock + automatic day/night (07:00–19:00 = light) ---------- */
+        function applyTheme() {
+          var h = new Date().getHours();
+          var theme = (h >= 7 && h < 19) ? "light" : "dark";
+          if (document.documentElement.getAttribute("data-theme") !== theme) {
+            document.documentElement.setAttribute("data-theme", theme);
+            document.documentElement.style.colorScheme = theme;
+          }
+        }
+        function tickClock() {
+          var now = new Date();
+          var hh = String(now.getHours()).padStart(2, "0");
+          var mm = String(now.getMinutes()).padStart(2, "0");
+          document.getElementById("clock-time").textContent = hh + ":" + mm;
+          try {
+            document.getElementById("clock-date").textContent =
+              now.toLocaleDateString("pt-PT", { weekday: "long", day: "numeric", month: "long" });
+          } catch (e) { /* sem data localizada */ }
+          applyTheme();
+        }
+        tickClock();
+        setInterval(tickClock, 1000);
+
+        /* ---------- Translation ---------- */
+        var LANGS = {
+          es: { name: "español", label: "Español" },
+          fr: { name: "francês", label: "Français" },
+          en: { name: "inglês", label: "English" },
+          it: { name: "italiano", label: "Italiano" },
+          pt: { name: "português", label: "Português" }
+        };
+        var clientLang = "es";
+        var API = "https://translate.googleapis.com/translate_a/single";
+        var MM_API = "https://api.mymemory.translated.net/get";
+
+        function $(id) { return document.getElementById(id); }
+
+        /* Remove surrogates UTF-16 isolados (ex.: um emoji colado a meio),
+           que fariam encodeURIComponent lançar URIError e matar o painel
+           em silêncio. Chamado uma vez, antes de qualquer motor correr. */
+        function sanitizeText(s) {
+          var out = "", i, c, n;
+          for (i = 0; i < s.length; i++) {
+            c = s.charCodeAt(i);
+            if (c >= 0xD800 && c <= 0xDBFF) {
+              n = (i + 1 < s.length) ? s.charCodeAt(i + 1) : 0;
+              if (n >= 0xDC00 && n <= 0xDFFF) { out += s[i] + s[i + 1]; i++; }
+              /* surrogate alto isolado: descarta */
+            } else if (c >= 0xDC00 && c <= 0xDFFF) {
+              /* surrogate baixo isolado: descarta */
+            } else {
+              out += s[i];
+            }
+          }
+          return out;
+        }
+
+        /* fetch com timeout próprio (~8s) combinado com o sinal do painel.
+           Se o NOSSO timeout disparar, rejeita com um Error normal: o motor
+           falha e a cadeia avança. Se for o painel a abortar (o utilizador
+           voltou a escrever), propaga o AbortError original e tudo pára —
+           é essa distinção que mantém a cadeia viva sem cancelar o que
+           não deve. */
+        var REQUEST_TIMEOUT = 8000;
+        function fetchT(url, options, panelSignal) {
+          options = options || {};
+          if (typeof AbortSignal !== "undefined" &&
+              typeof AbortSignal.any === "function" &&
+              typeof AbortSignal.timeout === "function") {
+            var tSig = AbortSignal.timeout(REQUEST_TIMEOUT);
+            options.signal = panelSignal ? AbortSignal.any([panelSignal, tSig]) : tSig;
+            return fetch(url, options).catch(function (err) {
+              if (tSig.aborted && !(panelSignal && panelSignal.aborted)) {
+                throw new Error("timeout");
+              }
+              throw err;
+            });
+          }
+          if (!("AbortController" in window)) {
+            options.signal = panelSignal;
+            return fetch(url, options);
+          }
+          var ctrl = new AbortController();
+          var timedOut = false;
+          var timer = setTimeout(function () { timedOut = true; ctrl.abort(); }, REQUEST_TIMEOUT);
+          function onPanelAbort() { ctrl.abort(); }
+          if (panelSignal) {
+            if (panelSignal.aborted) ctrl.abort();
+            else if (panelSignal.addEventListener) panelSignal.addEventListener("abort", onPanelAbort);
+          }
+          options.signal = ctrl.signal;
+          function cleanup() {
+            clearTimeout(timer);
+            if (panelSignal && panelSignal.removeEventListener) {
+              panelSignal.removeEventListener("abort", onPanelAbort);
+            }
+          }
+          return fetch(url, options).then(function (r) {
+            cleanup();
+            return r;
+          }, function (err) {
+            cleanup();
+            if (timedOut && !(panelSignal && panelSignal.aborted)) {
+              throw new Error("timeout");
+            }
+            throw err;
+          });
+        }
+
+        /* Split long text into chunks the API accepts, at sentence/line breaks.
+           Devolve [{t, sep}]: sep é o separador a repor ANTES do bloco ao
+           juntar as traduções — "\n\n" preserva os parágrafos, "\n" as
+           linhas, " " os espaços; um corte duro a meio de uma palavra
+           junta com "" para não nascer um espaço dentro da palavra. */
+        function chunkText(text, max) {
+          var chunks = [], rest = text, sep = "";
+          while (rest.length > max) {
+            var slice = rest.slice(0, max);
+            var cutNl = slice.lastIndexOf("\n");
+            var cut = Math.max(
+              cutNl,
+              slice.lastIndexOf(". "),
+              slice.lastIndexOf("! "),
+              slice.lastIndexOf("? "),
+              slice.lastIndexOf(" ")
+            );
+            var piece, nextSep;
+            if (cut < max * 0.4) {
+              /* Corte duro, possivelmente a meio de uma palavra. */
+              piece = rest.slice(0, max);
+              rest = rest.slice(max);
+              nextSep = "";
+            } else if (cut === cutNl) {
+              piece = rest.slice(0, cut);
+              var nls = 0;
+              while (rest[cut + nls] === "\n") nls++;
+              rest = rest.slice(cut + nls);
+              nextSep = nls >= 2 ? "\n\n" : "\n";
+            } else {
+              piece = rest.slice(0, cut + 1).trimEnd();
+              rest = rest.slice(cut + 1).trimStart();
+              nextSep = " ";
+            }
+            if (piece) chunks.push({ t: piece, sep: sep });
+            sep = nextSep;
+          }
+          if (rest) chunks.push({ t: rest, sep: sep });
+          return chunks;
+        }
+
+        /* Corre uma função de bloco sobre o texto inteiro e junta as partes
+           repondo os separadores originais entre blocos. */
+        function runChunks(text, max, chunkFn, signal) {
+          var chunks = chunkText(text, max);
+          var detected = null, presumed = false;
+          var jobs = chunks.map(function (c) {
+            return chunkFn(c.t, signal).then(function (r) {
+              if (!detected && r.detected) {
+                detected = r.detected;
+                presumed = !!r.presumed;
+              }
+              return r.text;
+            });
+          });
+          return Promise.all(jobs).then(function (parts) {
+            var joined = "";
+            for (var i = 0; i < parts.length; i++) {
+              if (i > 0) joined += chunks[i].sep;
+              joined += parts[i];
+            }
+            if (!joined.trim()) throw new Error("empty result");
+            return { text: joined, detected: detected, presumed: presumed };
+          });
+        }
+
+        /* ---- Motor 1: Google (endpoint web gratuito, client=gtx) ---- */
+        function translateChunkGoogleAt(base, text, sl, tl, signal) {
+          var url = base + "?client=gtx&sl=" + encodeURIComponent(sl) +
+                    "&tl=" + encodeURIComponent(tl) + "&dt=t&q=" + encodeURIComponent(text);
+          return fetchT(url, {}, signal).then(function (r) {
+            if (!r.ok) throw new Error("google http " + r.status);
+            return r.json();
+          }).then(function (data) {
+            var out = "";
+            if (data && data[0]) {
+              for (var i = 0; i < data[0].length; i++) {
+                if (data[0][i] && data[0][i][0]) out += data[0][i][0];
+              }
+            }
+            if (!out) throw new Error("google empty");
+            return { text: out, detected: data && data[2] ? data[2] : null };
+          });
+        }
+
+        function translateChunkGoogle(text, sl, tl, signal) {
+          return translateChunkGoogleAt(API, text, sl, tl, signal);
+        }
+
+        function translateGoogle(text, sl, tl, signal) {
+          return runChunks(text, 1200, function (c, sig) {
+            return translateChunkGoogle(c, sl, tl, sig);
+          }, signal);
+        }
+
+        /* ---- Motor: Google no host translate.google.com ----
+           Mesmo endpoint e mesmo formato de resposta do motor 1, mas
+           noutro host: se um host estiver bloqueado na rede do cliente,
+           o outro pode passar. */
+        var API_COM = "https://translate.google.com/translate_a/single";
+        function translateGoogleCom(text, sl, tl, signal) {
+          return runChunks(text, 1200, function (c, sig) {
+            return translateChunkGoogleAt(API_COM, c, sl, tl, sig);
+          }, signal);
+        }
+
+        /* ---- Motor: Google alternativo (clients5, dict-chrome-ex) ----
+           Resposta real: array com a tradução em [0] (string ou segmentos),
+           ou objecto com campo sentences[].trans e língua em .src. */
+        var API_ALT = "https://clients5.google.com/translate_a/t";
+        function translateChunkGoogleAlt(text, sl, tl, signal) {
+          var url = API_ALT + "?client=dict-chrome-ex&sl=" + encodeURIComponent(sl) +
+                    "&tl=" + encodeURIComponent(tl) + "&q=" + encodeURIComponent(text);
+          return fetchT(url, {}, signal).then(function (r) {
+            if (!r.ok) throw new Error("google-alt http " + r.status);
+            return r.json();
+          }).then(function (data) {
+            var out = "", detected = null, i;
+            if (Array.isArray(data)) {
+              if (typeof data[0] === "string") {
+                out = data[0];
+              } else if (Array.isArray(data[0])) {
+                for (i = 0; i < data[0].length; i++) {
+                  var seg = data[0][i];
+                  if (typeof seg === "string") out += seg;
+                  else if (Array.isArray(seg) && seg[0]) out += seg[0];
+                }
+              }
+              if (typeof data[2] === "string") detected = data[2];
+            } else if (data && Array.isArray(data.sentences)) {
+              for (i = 0; i < data.sentences.length; i++) {
+                if (data.sentences[i] && data.sentences[i].trans) out += data.sentences[i].trans;
+              }
+              if (typeof data.src === "string") detected = data.src;
+            }
+            if (!out) throw new Error("google-alt empty");
+            return { text: out, detected: detected };
+          });
+        }
+
+        function translateGoogleAlt(text, sl, tl, signal) {
+          return runChunks(text, 1200, function (c, sig) {
+            return translateChunkGoogleAlt(c, sl, tl, sig);
+          }, signal);
+        }
+
+        /* ---- Motor: Microsoft (o do Edge, sem chave) ----
+           Token JWT de edge.microsoft.com/translate/auth, guardado em
+           memória e renovado quando expira ou a API responde 401.
+           Sem origem ("auto") omite o parâmetro from e a API deteta. */
+        var MS_AUTH = "https://edge.microsoft.com/translate/auth";
+        var MS_API = "https://api.cognitive.microsofttranslator.com/translate";
+        var msToken = null, msTokenExp = 0;
+
+        function msDecodeExp(token) {
+          try {
+            var part = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+            while (part.length % 4) part += "=";
+            var payload = JSON.parse(atob(part));
+            return payload && payload.exp ? payload.exp * 1000 : 0;
+          } catch (e) { return 0; }
+        }
+        function getMsToken(signal, force) {
+          if (!force && msToken && msTokenExp && Date.now() < msTokenExp - 30000) {
+            return Promise.resolve(msToken);
+          }
+          return fetchT(MS_AUTH, {}, signal).then(function (r) {
+            if (!r.ok) throw new Error("ms auth http " + r.status);
+            return r.text();
+          }).then(function (t) {
+            t = (t || "").trim();
+            if (!t) throw new Error("ms auth empty");
+            msToken = t;
+            msTokenExp = msDecodeExp(t) || (Date.now() + 8 * 60 * 1000);
+            return msToken;
+          });
+        }
+        function msPost(text, sl, tl, token, signal, apiBase) {
+          var url = (apiBase || MS_API) + "?api-version=3.0&to=" + encodeURIComponent(tl);
+          if (sl && sl !== "auto") url += "&from=" + encodeURIComponent(sl);
+          return fetchT(url, {
+            method: "POST",
+            headers: {
+              "Authorization": "Bearer " + token,
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify([{ "Text": text }])
+          }, signal);
+        }
+        function translateChunkMicrosoftAt(apiBase, text, sl, tl, signal) {
+          return getMsToken(signal, false).then(function (token) {
+            return msPost(text, sl, tl, token, signal, apiBase).then(function (r) {
+              if (r.status === 401) {
+                return getMsToken(signal, true).then(function (fresh) {
+                  return msPost(text, sl, tl, fresh, signal, apiBase);
+                });
+              }
+              return r;
+            });
+          }).then(function (r) {
+            if (!r.ok) throw new Error("ms http " + r.status);
+            return r.json();
+          }).then(function (data) {
+            var item = data && data[0];
+            var out = item && item.translations && item.translations[0]
+              ? item.translations[0].text : "";
+            if (!out) throw new Error("ms empty");
+            var det = item.detectedLanguage && item.detectedLanguage.language
+              ? item.detectedLanguage.language : null;
+            return { text: out, detected: det };
+          });
+        }
+
+        function translateChunkMicrosoft(text, sl, tl, signal) {
+          return translateChunkMicrosoftAt(MS_API, text, sl, tl, signal);
+        }
+
+        function translateMicrosoft(text, sl, tl, signal) {
+          return runChunks(text, 1200, function (c, sig) {
+            return translateChunkMicrosoft(c, sl, tl, sig);
+          }, signal);
+        }
+
+        /* ---- Motor: Microsoft no host Edge (api-edge) ----
+           Mesmo token de edge.microsoft.com/translate/auth e mesmo
+           formato de resposta do motor Microsoft, noutro host da API. */
+        var MS_API_EDGE = "https://api-edge.cognitive.microsofttranslator.com/translate";
+        function translateMicrosoftEdge(text, sl, tl, signal) {
+          return runChunks(text, 1200, function (c, sig) {
+            return translateChunkMicrosoftAt(MS_API_EDGE, c, sl, tl, sig);
+          }, signal);
+        }
+
+        /* ---- Motor: MyMemory ----
+           Sem deteção automática: quando a origem é "auto" (mensagem do
+           cliente), usa a língua escolhida nos botões como origem provável
+           e aceita o resultado tal como vem — marcado presumed, para a UI
+           mostrar "Língua presumida" em vez de "Detetado". Sem email nos
+           parâmetros. */
+        function translateChunkMyMemory(text, sl, tl, signal) {
+          var src = (sl === "auto" || !sl) ? clientLang : sl;
+          var url = MM_API + "?q=" + encodeURIComponent(text) +
+                    "&langpair=" + encodeURIComponent(src) + "|" + encodeURIComponent(tl);
+          return fetchT(url, {}, signal).then(function (r) {
+            if (!r.ok) throw new Error("mymemory http " + r.status);
+            return r.json();
+          }).then(function (data) {
+            var out = data && data.responseData ? data.responseData.translatedText : "";
+            var status = data && data.responseStatus != null ? String(data.responseStatus) : "";
+            var upper = out ? out.toUpperCase() : "";
+            var bad = !out ||
+              status === "403" || status === "429" ||
+              upper.indexOf("MYMEMORY WARNING") !== -1 ||
+              upper.indexOf("YOU USED ALL AVAILABLE FREE TRANSLATIONS") !== -1 ||
+              upper.indexOf("QUERY LENGTH LIMIT EXCEEDED") !== -1 ||
+              upper.indexOf("NO QUERY SPECIFIED") !== -1 ||
+              upper.indexOf("INVALID EMAIL") !== -1 ||
+              upper.indexOf("INVALID SOURCE") !== -1 ||
+              upper.indexOf("INVALID TARGET") !== -1 ||
+              upper.indexOf("INVALID LANGPAIR") !== -1;
+            if (bad) throw new Error("mymemory unavailable");
+            return { text: out, detected: src, presumed: (sl === "auto" || !sl) };
+          });
+        }
+
+        function translateMyMemory(text, sl, tl, signal) {
+          return runChunks(text, 500, function (c, sig) {
+            return translateChunkMyMemory(c, sl, tl, sig);
+          }, signal);
+        }
+
+        /* ---- Motor: Lingva (instâncias públicas, por ordem) ----
+           Tal como o MyMemory, sem deteção: origem "auto" usa a língua
+           escolhida nos botões como origem provável (resultado presumed). */
+        var LINGVA_HOSTS = ["https://lingva.ml", "https://translate.plausibility.cloud",
+                            "https://lingva.garudalinux.org", "https://translate.jae.fi"];
+        function translateChunkLingvaAt(host, text, sl, tl, signal) {
+          var src = (sl === "auto" || !sl) ? clientLang : sl;
+          var url = host + "/api/v1/" + encodeURIComponent(src) + "/" +
+                    encodeURIComponent(tl) + "/" + encodeURIComponent(text);
+          return fetchT(url, {}, signal).then(function (r) {
+            if (!r.ok) throw new Error("lingva http " + r.status);
+            return r.json();
+          }).then(function (data) {
+            var out = data && !data.error ? data.translation : "";
+            if (!out) throw new Error("lingva empty");
+            return { text: out, detected: src, presumed: (sl === "auto" || !sl) };
+          });
+        }
+        function translateChunkLingva(text, sl, tl, signal) {
+          function attempt(i) {
+            return translateChunkLingvaAt(LINGVA_HOSTS[i], text, sl, tl, signal)
+              .catch(function (err) {
+                if (err && err.name === "AbortError") throw err;
+                if (i + 1 < LINGVA_HOSTS.length) return attempt(i + 1);
+                throw err;
+              });
+          }
+          return attempt(0);
+        }
+
+        function translateLingva(text, sl, tl, signal) {
+          return runChunks(text, 400, function (c, sig) {
+            return translateChunkLingva(c, sl, tl, sig);
+          }, signal);
+        }
+
+        /* ---- Motor: LibreTranslate (instâncias públicas, por ordem) ----
+           POST JSON {q, source, target, format} -> .translatedText.
+           Aceita source "auto" (deteção) e pode devolver a língua
+           detetada em .detectedLanguage.language. Sem chave nestas
+           instâncias; se uma pedir chave ou estiver em baixo, falha
+           e a cadeia avança. */
+        var LIBRE_HOSTS = ["https://translate.terraprint.co/translate",
+                           "https://libretranslate.de/translate"];
+        function translateChunkLibreAt(url, text, sl, tl, signal) {
+          return fetchT(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              q: text, source: sl || "auto", target: tl, format: "text"
+            })
+          }, signal).then(function (r) {
+            if (!r.ok) throw new Error("libre http " + r.status);
+            return r.json();
+          }).then(function (data) {
+            var out = data ? data.translatedText : "";
+            if (!out) throw new Error("libre empty");
+            var det = data.detectedLanguage && data.detectedLanguage.language
+              ? data.detectedLanguage.language : null;
+            return { text: out, detected: det };
+          });
+        }
+        function translateChunkLibre(text, sl, tl, signal) {
+          function attempt(i) {
+            return translateChunkLibreAt(LIBRE_HOSTS[i], text, sl, tl, signal)
+              .catch(function (err) {
+                if (err && err.name === "AbortError") throw err;
+                if (i + 1 < LIBRE_HOSTS.length) return attempt(i + 1);
+                throw err;
+              });
+          }
+          return attempt(0);
+        }
+
+        function translateLibre(text, sl, tl, signal) {
+          return runChunks(text, 500, function (c, sig) {
+            return translateChunkLibre(c, sl, tl, sig);
+          }, signal);
+        }
+
+        /* ---- Motor: Apertium (open source, pares limitados) ----
+           GET apy/translate?q=&langpair=<origem>|<destino> com códigos
+           de 3 letras; resposta em .responseData.translatedText.
+           Só entra quando o par está instalado no APy público —
+           verificado em /apy/listPairs: dos nossos idiomas, só existe
+           espanhol<->português (os pares com francês, inglês e italiano
+           passam por espanhol e não estão instalados). Par inexistente
+           = motor saltado sem fazer pedido. No painel 1 (origem auto)
+           usa a língua escolhida nos botões como origem provável. */
+        var APY = "https://www.apertium.org/apy/translate";
+        var APY3 = { es: "spa", pt: "por", fr: "fra", en: "eng", it: "ita" };
+        var APY_PAIRS = { "spa|por": true, "por|spa": true };
+        function translateChunkApertium(text, sl, tl, signal) {
+          var src = (sl === "auto" || !sl) ? clientLang : sl;
+          var url = APY + "?q=" + encodeURIComponent(text) +
+                    "&langpair=" + encodeURIComponent(APY3[src] + "|" + APY3[tl]);
+          return fetchT(url, {}, signal).then(function (r) {
+            if (!r.ok) throw new Error("apertium http " + r.status);
+            return r.json();
+          }).then(function (data) {
+            var out = data && data.responseData ? data.responseData.translatedText : "";
+            if (!out || String(data.responseStatus) !== "200") {
+              throw new Error("apertium unavailable");
+            }
+            return { text: out, detected: src, presumed: (sl === "auto" || !sl) };
+          });
+        }
+
+        function translateApertium(text, sl, tl, signal) {
+          var src = (sl === "auto" || !sl) ? clientLang : sl;
+          if (!APY3[src] || !APY3[tl] || !APY_PAIRS[APY3[src] + "|" + APY3[tl]]) {
+            return Promise.reject(new Error("apertium pair not installed"));
+          }
+          return runChunks(text, 400, function (c, sig) {
+            return translateChunkApertium(c, sl, tl, sig);
+          }, signal);
+        }
+
+        /* Cadeia de motores, por ordem: usa o primeiro que responder.
+           Só rejeita (e o painel mostra o erro) se TODOS falharem. */
+        var ENGINES = [translateGoogle, translateGoogleCom, translateGoogleAlt,
+                       translateMicrosoft, translateMicrosoftEdge, translateMyMemory,
+                       translateLibre, translateLingva, translateApertium];
+        function translate(text, sl, tl, signal) {
+          function attempt(i) {
+            /* Promise.resolve().then(...): uma exceção síncrona dentro de
+               um motor (ex.: URIError) vira rejeição apanhada pela cadeia,
+               em vez de escapar e deixar o painel pendurado. */
+            return Promise.resolve().then(function () {
+              return ENGINES[i](text, sl, tl, signal);
+            }).catch(function (err) {
+              if (err && err.name === "AbortError") throw err;
+              if (i + 1 < ENGINES.length) return attempt(i + 1);
+              throw err;
+            });
+          }
+          return attempt(0);
+        }
+
+        /* One live-translation controller per panel. */
+        function makePanel(cfg) {
+          var timer = null, seq = 0, ctrl = null;
+          var lastGood = "";
+
+          function setOutput(text) {
+            if (text) {
+              cfg.out.textContent = text;
+              cfg.out.classList.remove("empty");
+              cfg.copy.disabled = false;
+            } else {
+              cfg.out.textContent = cfg.placeholder;
+              cfg.out.classList.add("empty");
+              cfg.copy.disabled = true;
+            }
+          }
+          function setStatus(msg, cls) {
+            cfg.status.textContent = msg || "";
+            cfg.status.className = "status" + (cls ? " " + cls : "");
+          }
+          function updateCount() {
+            var n = cfg.input.value.length;
+            cfg.count.textContent = n ? n + (n === 1 ? " carácter" : " caracteres") : "";
+          }
+          function run() {
+            var text = sanitizeText(cfg.input.value.trim());
+            updateCount();
+            if (!text) {
+              seq++;
+              if (ctrl) ctrl.abort();
+              lastGood = "";
+              cfg.out.classList.remove("updating");
+              setOutput("");
+              setStatus("");
+              if (cfg.onEmpty) cfg.onEmpty();
+              return;
+            }
+            setStatus("A traduzir…", "busy");
+            /* Resultado anterior fica visível mas marcado como a atualizar
+               e NÃO copiável até chegar o novo — evita copiar texto
+               desatualizado para o cliente. */
+            cfg.out.classList.add("updating");
+            cfg.copy.disabled = true;
+            var mySeq = ++seq;
+            if (ctrl) ctrl.abort();
+            ctrl = ("AbortController" in window) ? new AbortController() : null;
+            var pair = cfg.pair();
+            translate(text, pair.sl, pair.tl, ctrl ? ctrl.signal : undefined)
+              .then(function (res) {
+                if (mySeq !== seq) return;
+                cfg.out.classList.remove("updating");
+                lastGood = res.text;
+                setOutput(res.text);
+                setStatus("");
+                if (cfg.onDone) cfg.onDone(res);
+              })
+              .catch(function (err) {
+                if (mySeq !== seq) return;
+                if (err && err.name === "AbortError") return;
+                cfg.out.classList.remove("updating");
+                if (lastGood) {
+                  setOutput(lastGood);
+                  /* Continua visível, mas não copiável: é a tradução
+                     anterior, não a do texto actual (ver estado). */
+                  cfg.copy.disabled = true;
+                }
+                setStatus("Não foi possível traduzir agora — verifica a ligação à internet e continua a escrever.", "error");
+              });
+          }
+          function schedule() {
+            if (timer) clearTimeout(timer);
+            timer = setTimeout(run, 450);
+          }
+          cfg.input.addEventListener("input", schedule);
+          cfg.clear.addEventListener("click", function () {
+            cfg.input.value = "";
+            run();
+            cfg.input.focus();
+          });
+          cfg.copy.addEventListener("click", function () {
+            var text = cfg.out.classList.contains("empty") ? "" : cfg.out.textContent;
+            if (text) copyText(text, cfg.copy);
+          });
+          return { run: run, refresh: schedule };
+        }
+
+        function copyText(text, btn) {
+          function done() {
+            var span = btn.querySelector("span");
+            var old = span.textContent;
+            btn.classList.add("copied");
+            span.textContent = "Copiado";
+            setTimeout(function () {
+              btn.classList.remove("copied");
+              span.textContent = old;
+            }, 1800);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+          } else { fallback(); }
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); } catch (e) { /* sem cópia disponível */ }
+            document.body.removeChild(ta);
+          }
+        }
+
+        var detectedEl = $("detected");
+        var inPanel = makePanel({
+          input: $("in-text"), out: $("in-out"), status: $("in-status"),
+          count: $("in-count"), clear: $("in-clear"), copy: $("in-copy"),
+          placeholder: "A tradução aparece aqui, enquanto escreves ou colas.",
+          pair: function () { return { sl: "auto", tl: "pt" }; },
+          onDone: function (res) {
+            var d = res.detected;
+            if (d && LANGS[d]) {
+              /* Só é "Detetado" quando um motor detetou mesmo; os motores
+                 sem deteção (MyMemory/Lingva/Apertium) devolvem a língua
+                 dos botões marcada presumed — etiqueta honesta. */
+              if (res.presumed) {
+                detectedEl.innerHTML = "Língua presumida: <strong>" + LANGS[d].label + "</strong>";
+              } else {
+                detectedEl.innerHTML = "Detetado: <strong>" + LANGS[d].label + "</strong>";
+              }
+            } else {
+              detectedEl.textContent = "";
+            }
+          },
+          onEmpty: function () { detectedEl.textContent = ""; }
+        });
+
+        var outPanel = makePanel({
+          input: $("out-text"), out: $("out-out"), status: $("out-status"),
+          count: $("out-count"), clear: $("out-clear"), copy: $("out-copy"),
+          placeholder: "A tradução aparece aqui, enquanto escreves.",
+          pair: function () { return { sl: "pt", tl: clientLang }; }
+        });
+
+        /* Language picker */
+        var langBtns = document.querySelectorAll(".langbtn");
+        function setLang(code) {
+          clientLang = code;
+          for (var i = 0; i < langBtns.length; i++) {
+            langBtns[i].setAttribute("aria-pressed", langBtns[i].getAttribute("data-lang") === code ? "true" : "false");
+          }
+          $("out-arrow-label").textContent = "Tradução em " + LANGS[code].name;
+          /* Os dois painéis: corrigir a língua do cliente também
+             retraduz a mensagem dele no painel 1 (a origem presumida
+             dos motores sem deteção depende destes botões). */
+          inPanel.refresh();
+          outPanel.refresh();
+        }
+        for (var i = 0; i < langBtns.length; i++) {
+          langBtns[i].addEventListener("click", function () { setLang(this.getAttribute("data-lang")); });
+        }
+      })();
+    </script>
+  </body>
+</html>
