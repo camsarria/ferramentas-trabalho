@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Estante do Ano</title>
 <meta name="description" content="A tua estante de livros do ano, pronta a partilhar.">
-<meta name="theme-color" content="#d9ccf0">
+<meta name="theme-color" content="#e9e1f8">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
 <meta name="application-name" content="Estante do Ano">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -13,37 +15,75 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
   :root { --roxo:#3b2a5a; --lav:#e9e1f8; --lav2:#d9ccf0; --acento:#7a5bc4; --perigo:#b83a4b; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html,body { margin:0; background:var(--lav); color:var(--roxo);
-    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  body { padding-bottom:calc(92px + env(safe-area-inset-bottom)); }
-  header.topo { padding:calc(10px + env(safe-area-inset-top)) 16px 6px; text-align:center; }
-  header.topo h1 { margin:0; font:700 20px/1.2 Georgia,"Iowan Old Style",serif; letter-spacing:.3px; }
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    overscroll-behavior:none; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  /* comportamento de app: sem selecção de texto nem menu de toque longo na UI */
+  body { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; touch-action:manipulation;
+    padding-bottom:calc(92px + env(safe-area-inset-bottom));
+    padding-left:env(safe-area-inset-left); padding-right:env(safe-area-inset-right); }
+  input, textarea { -webkit-user-select:text; user-select:text; -webkit-touch-callout:default; }
+  img, canvas { -webkit-user-drag:none; }
+  #previa img { -webkit-touch-callout:default; -webkit-user-select:auto; user-select:auto; } /* toque longo → Guardar imagem */
+  header.topo { position:sticky; top:0; z-index:4; display:flex; align-items:center; gap:10px;
+    padding:calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 10px calc(16px + env(safe-area-inset-left));
+    margin:0 calc(-1 * env(safe-area-inset-right)) 0 calc(-1 * env(safe-area-inset-left));
+    background:rgba(233,225,248,.88); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px);
+    transition:box-shadow .2s; }
+  header.topo.rolou { box-shadow:0 1px 0 rgba(59,42,90,.10), 0 6px 18px rgba(59,42,90,.10); }
+  header.topo h1 { margin:0; flex:1; min-width:0; font:700 20px/1.2 Georgia,"Iowan Old Style",serif; letter-spacing:.3px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  button.instalar { flex:0 0 auto; min-height:38px; padding:8px 14px 8px 11px; border-radius:999px; font-size:14.5px;
+    background:var(--acento); color:#fff; box-shadow:0 2px 8px rgba(122,91,196,.35); display:inline-flex; align-items:center; gap:6px;
+    animation:surgir .35s ease-out both; }
+  button.instalar svg { width:18px; height:18px; }
+  @keyframes surgir { from { opacity:0; transform:scale(.85); } to { opacity:1; transform:none; } }
+  html.standalone .so-browser { display:none !important; }
+  @media (display-mode: standalone), (display-mode: fullscreen) { .so-browser { display:none !important; } }
   .dica { margin:4px auto 10px; font-size:13.5px; opacity:.8; max-width:520px; padding:0 14px; text-align:center; }
   main { max-width:560px; margin:0 auto; padding:0 10px; }
   #cartaz { display:block; width:100%; height:auto; border-radius:14px;
     box-shadow:0 6px 24px rgba(59,42,90,.18); background:#d9ccf0; touch-action:manipulation; cursor:pointer; }
   .barra { position:fixed; left:0; right:0; bottom:0; display:flex; gap:10px;
-    padding:10px 12px calc(10px + env(safe-area-inset-bottom)); background:rgba(233,225,248,.94);
-    backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-top:1px solid rgba(59,42,90,.12); z-index:5; }
-  .barra > * { flex:1; }
+    padding:10px calc(12px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+    background:rgba(240,234,251,.78); backdrop-filter:saturate(1.5) blur(16px); -webkit-backdrop-filter:saturate(1.5) blur(16px);
+    border-top:1px solid rgba(255,255,255,.7); box-shadow:0 -1px 0 rgba(59,42,90,.08), 0 -8px 24px rgba(59,42,90,.12); z-index:5; }
+  .barra > * { flex:1; max-width:300px; }
+  .barra { justify-content:center; }
   button, .botao { font:600 16px/1.2 inherit; font-family:inherit; border:0; border-radius:12px; min-height:48px;
     padding:12px 14px; background:#fff; color:var(--roxo); box-shadow:0 1px 3px rgba(59,42,90,.18); cursor:pointer; }
   button.primario { background:var(--acento); color:#fff; }
   button.perigo { color:var(--perigo); }
+  button { transition:transform .12s ease, filter .12s ease, box-shadow .12s ease, background-color .15s; }
+  button:active:not(:disabled) { transform:scale(.96); filter:brightness(.93); box-shadow:0 0 0 rgba(0,0,0,0); }
+  button:focus-visible { outline:2px solid var(--acento); outline-offset:2px; }
   button:disabled { opacity:.55; }
-  .rodape { text-align:center; margin:18px auto 10px; font-size:13px; }
-  .rodape button { min-height:40px; font-size:13.5px; padding:8px 12px; margin:4px; background:transparent; box-shadow:none; text-decoration:underline; }
+  .rodape { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:18px auto 12px; }
+  .rodape button { min-height:58px; font-size:12.5px; font-weight:600; padding:8px 6px; background:rgba(255,255,255,.6);
+    box-shadow:none; border:1px solid rgba(59,42,90,.10); display:flex; flex-direction:column; align-items:center; gap:3px; line-height:1.15; }
+  .rodape button .ic { font-size:18px; line-height:1; }
   /* janelas */
-  .fundo { position:fixed; inset:0; background:rgba(30,20,50,.45); display:none; align-items:flex-end; justify-content:center; z-index:10; }
-  .fundo.aberto { display:flex; }
-  .janela { background:#fff; width:100%; max-width:560px; max-height:92vh; overflow:auto; border-radius:18px 18px 0 0;
-    padding:16px 16px calc(18px + env(safe-area-inset-bottom)); box-shadow:0 -8px 30px rgba(0,0,0,.2); }
-  @media (min-width:600px) { .fundo { align-items:center; } .janela { border-radius:18px; } }
+  .fundo { position:fixed; inset:0; background:rgba(30,20,50,.45); display:flex; align-items:flex-end; justify-content:center; z-index:10;
+    opacity:0; visibility:hidden; pointer-events:none; transition:opacity .22s ease, visibility 0s linear .28s; }
+  .fundo.aberto { opacity:1; visibility:visible; pointer-events:auto; transition:opacity .22s ease, visibility 0s; }
+  .janela { background:#fff; width:100%; max-width:560px; max-height:calc(92vh - env(safe-area-inset-top)); overflow:auto; overscroll-behavior:contain;
+    border-radius:20px 20px 0 0; position:relative;
+    padding:22px calc(16px + env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+    box-shadow:0 -8px 30px rgba(0,0,0,.2); transform:translateY(100%); transition:transform .28s cubic-bezier(.2,.8,.2,1); }
+  .janela::before { content:""; position:absolute; top:8px; left:50%; width:38px; height:5px; margin-left:-19px; border-radius:3px; background:rgba(59,42,90,.18); }
+  .fundo.aberto .janela { transform:none; }
+  @media (min-width:600px) { .fundo { align-items:center; } .janela { border-radius:20px; transform:translateY(24px) scale(.97); }
+    .janela::before { display:none; } }
+  @media (prefers-reduced-motion: reduce) { .fundo, .janela, button { transition:none !important; animation:none !important; } }
+  .passos { margin:4px 0 14px; padding-left:22px; font-size:15.5px; line-height:1.5; }
+  .passos li { margin:6px 0; }
+  .passos .sim { display:inline-flex; vertical-align:-4px; width:22px; height:22px; color:var(--acento); }
   .janela h2 { margin:0 0 12px; font:700 19px/1.25 Georgia,serif; display:flex; align-items:center; }
   .janela h2 .fechar { margin-left:auto; min-height:40px; min-width:40px; padding:0; font-size:22px; box-shadow:none; background:var(--lav); }
   label { display:block; font-size:14px; font-weight:600; margin:10px 0 4px; }
@@ -78,16 +118,20 @@
 </style>
 </head>
 <body>
-<header class="topo">
+<header class="topo" id="topo">
   <h1>📚 Estante do Ano</h1>
+  <button id="bInstalar" class="instalar so-browser oculto" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+    Instalar a app
+  </button>
 </header>
 <p class="dica">Toca num livro para o mover, trocar a capa ou remover. Toca no título para o mudar.</p>
 <main>
   <canvas id="cartaz" width="1080" height="1920" aria-label="Cartaz com a estante de livros"></canvas>
   <div class="rodape">
-    <button id="bCopia">Cópia de segurança</button>
-    <button id="bRestaurar">Restaurar cópia</button>
-    <button id="bApagar" class="perigo">Apagar tudo</button>
+    <button id="bCopia"><span class="ic" aria-hidden="true">💾</span>Cópia de segurança</button>
+    <button id="bRestaurar"><span class="ic" aria-hidden="true">📂</span>Restaurar cópia</button>
+    <button id="bApagar" class="perigo"><span class="ic" aria-hidden="true">🗑</span>Apagar tudo</button>
     <input type="file" id="fRestaurar" accept="application/json,.json" class="oculto">
   </div>
 </main>
@@ -172,6 +216,24 @@
     <h2><span id="tPrevia">A tua imagem</span><button class="fechar" data-fechar aria-label="Fechar">×</button></h2>
     <p class="estado">Se não ficou guardada, carrega na imagem com o dedo até aparecer «Guardar imagem».</p>
     <div id="previa"></div>
+  </div>
+</div>
+
+<!-- Instalar (iPhone/iPad, ou browsers sem instalação automática) -->
+<div class="fundo" id="jInstalar">
+  <div class="janela" role="dialog" aria-modal="true" aria-labelledby="tInstalar">
+    <h2><span id="tInstalar">Instalar a app</span><button class="fechar" data-fechar aria-label="Fechar">×</button></h2>
+    <ol class="passos" id="passosIOS">
+      <li>Toca em <b>Partilhar</b> <span class="sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg></span> na barra do Safari.</li>
+      <li>Escolhe <b>Adicionar ao ecrã principal</b>.</li>
+      <li>Toca em <b>Adicionar</b>. A Estante do Ano fica com ícone próprio e abre em ecrã inteiro.</li>
+    </ol>
+    <ol class="passos oculto" id="passosOutro">
+      <li>Abre o menu do browser <b>⋮</b> (canto superior direito).</li>
+      <li>Escolhe <b>Instalar app</b> ou <b>Adicionar ao ecrã principal</b>.</li>
+      <li>Confirma. A Estante do Ano fica com ícone próprio e abre em ecrã inteiro.</li>
+    </ol>
+    <div class="acoes"><button class="primario inteiro" data-fechar>Percebi</button></div>
   </div>
 </div>
 
@@ -561,8 +623,24 @@ cartaz.addEventListener('click', ev => {
 });
 
 /* ---------- janelas ---------- */
-function abrir(id) { $(id).classList.add('aberto'); document.body.style.overflow = 'hidden'; }
-function fechar(id) { $(id).classList.remove('aberto'); if (!document.querySelector('.fundo.aberto')) document.body.style.overflow = ''; }
+/* Cada janela aberta ocupa uma entrada no histórico: o gesto/botão «voltar» do Android fecha a janela
+   em vez de sair da app. */
+function haJanela() { return !!document.querySelector('.fundo.aberto'); }
+function abrir(id) {
+  if (!haJanela() && !(history.state && history.state.janela)) { try { history.pushState({ janela: 1 }, ''); } catch (e) {} }
+  $(id).classList.add('aberto'); document.body.style.overflow = 'hidden';
+}
+function fechar(id) {
+  $(id).classList.remove('aberto');
+  if (!haJanela()) {
+    document.body.style.overflow = '';
+    setTimeout(() => { if (!haJanela() && history.state && history.state.janela) history.back(); }, 0);
+  }
+}
+window.addEventListener('popstate', () => {
+  document.querySelectorAll('.fundo.aberto').forEach(f => { if (f.id === 'jLivro') gravarLivro(); f.classList.remove('aberto'); });
+  document.body.style.overflow = '';
+});
 document.querySelectorAll('.fundo').forEach(f => {
   f.addEventListener('click', e => { if (e.target === f || e.target.hasAttribute('data-fechar')) fecharJanela(f.id); });
 });
@@ -760,8 +838,44 @@ window.addEventListener('storage', e => { if (e.key === CHAVE) { estado = carreg
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(pedirDesenho);
 desenhar(cartaz, false);
 
+/* ---------- modo app: instalação, standalone, service worker ---------- */
+const mqStandalone = matchMedia('(display-mode: standalone)'), mqFull = matchMedia('(display-mode: fullscreen)');
+function emStandalone() { return mqStandalone.matches || mqFull.matches || navigator.standalone === true; }
+const ehIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let pedidoInstalar = null, instalada = false;
+function actualizarInstalar() {
+  const sa = emStandalone();
+  document.documentElement.classList.toggle('standalone', sa);
+  // visível: fora do modo app e (há pedido de instalação do Chrome, ou é iPhone/iPad, ou é telemóvel → instruções do menu)
+  const ver = !sa && !instalada && (!!pedidoInstalar || ehIOS || telemovel());
+  $('bInstalar').classList.toggle('oculto', !ver);
+}
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedidoInstalar = e; instalada = false; actualizarInstalar(); });
+window.addEventListener('appinstalled', () => { pedidoInstalar = null; instalada = true; actualizarInstalar(); aviso('App instalada ✔ Abre-a pelo ícone no ecrã principal.', 5000); });
+[mqStandalone, mqFull].forEach(m => m.addEventListener ? m.addEventListener('change', actualizarInstalar) : m.addListener(actualizarInstalar));
+$('bInstalar').addEventListener('click', async () => {
+  if (pedidoInstalar) {
+    const p = pedidoInstalar; pedidoInstalar = null;
+    try { await p.prompt(); const r = await p.userChoice; if (r && r.outcome === 'accepted') instalada = true; }
+    catch (e) { /* o prompt só pode ser usado uma vez */ }
+    actualizarInstalar(); return;
+  }
+  $('passosIOS').classList.toggle('oculto', !ehIOS); $('passosOutro').classList.toggle('oculto', ehIOS);
+  abrir('jInstalar');
+});
+actualizarInstalar();
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => {}));
+}
+// sombra no cabeçalho quando se faz scroll
+const topo = $('topo');
+window.addEventListener('scroll', () => topo.classList.toggle('rolou', scrollY > 4), { passive: true });
+// em modo app, o menu de contexto do browser não faz sentido na UI (o toque longo na pré-visualização continua a funcionar)
+document.addEventListener('contextmenu', e => { if (emStandalone() && !e.target.closest('#previa, input, textarea')) e.preventDefault(); });
+
 // gancho para testes automáticos (inofensivo)
-window.__estante = { get estado() { return estado; }, gerarPNG, blobParaCapa, capaOpenLibrary };
+window.__estante = { get estado() { return estado; }, gerarPNG, blobParaCapa, capaOpenLibrary, emStandalone, actualizarInstalar, ehIOS,
+  get temPedidoInstalar() { return !!pedidoInstalar; }, esquecerPedidoInstalar() { pedidoInstalar = null; actualizarInstalar(); } };
 })();
 </script>
 </body>

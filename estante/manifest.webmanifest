@@ -1,15 +1,26 @@
 {
+  "id": "./",
   "name": "Estante do Ano",
   "short_name": "Estante do Ano",
+  "description": "A tua estante de livros do ano, pronta a partilhar.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#e6dcf8",
-  "theme_color": "#d9ccf0",
+  "orientation": "portrait",
+  "background_color": "#e9e1f8",
+  "theme_color": "#e9e1f8",
   "lang": "pt-PT",
+  "dir": "ltr",
+  "categories": ["books", "lifestyle"],
+  "prefer_related_applications": false,
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "screenshots": [
+    { "src": "screenshot-1.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "A estante com os livros do ano" }
   ]
 }
